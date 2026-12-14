@@ -227,31 +227,6 @@
                     </p>
                 </div>
             </div>
-
-            <!-- Glosario sencillo para vecinos y vecinas -->
-            <div class="rounded-2xl bg-slate-50 border border-slate-200/90 p-5">
-                <div class="text-xs font-extrabold uppercase tracking-wider text-slate-800 mb-3">
-                    Guía rápida para entender los números (en palabras simples)
-                </div>
-                <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-4 text-xs sm:text-sm text-slate-700">
-                    <div class="bg-white p-3.5 rounded-xl border border-slate-200/70">
-                        <strong class="text-slate-900 block mb-1">Estimado / Previsto original</strong>
-                        Es el monto de referencia o presupuesto calculado originalmente para la iniciativa u obra.
-                    </div>
-                    <div class="bg-white p-3.5 rounded-xl border border-slate-200/70">
-                        <strong class="text-parana-greenDark block mb-1">Utilizado (Imputado)</strong>
-                        Es lo que ya se avanzó o comprometió en certificados de obra, adecuaciones/redeterminaciones o compras/contrataciones registradas.
-                    </div>
-                    <div class="bg-white p-3.5 rounded-xl border border-slate-200/70">
-                        <strong class="text-parana-magentaDark block mb-1">Reservado</strong>
-                        Es el dinero apartado preventivamente para trámites, compras o etapas de obra en curso.
-                    </div>
-                    <div class="bg-white p-3.5 rounded-xl border border-slate-200/70">
-                        <strong class="text-sky-900 block mb-1">Saldo general del programa</strong>
-                        Es lo que queda disponible del crédito total del año (<strong>$1.569.889.221,54</strong>).
-                    </div>
-                </div>
-            </div>
         </div>
     </section>
 
@@ -383,30 +358,35 @@
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
                 <div>
                     <span class="text-xs font-extrabold uppercase tracking-wider text-parana-green">Registro visual</span>
-                    <h3 class="text-xl font-black text-slate-900">Galería de Programas y Registro Fotográfico</h3>
+                    <h3 class="text-xl font-black text-slate-900">Galería de Programas y Subida de Fotos</h3>
                 </div>
                 <div class="flex flex-wrap items-center gap-2">
-                    <label for="input-fotos-local" class="cursor-pointer inline-flex items-center gap-1.5 bg-parana-green hover:bg-parana-greenDark text-white text-xs font-bold px-3.5 py-2 rounded-full shadow-sm transition-all">
-                        <span>Elegir fotos desde tu PC</span>
+                    <label for="input-fotos-local" class="cursor-pointer inline-flex items-center gap-1.5 bg-parana-green hover:bg-parana-greenDark text-white text-xs font-bold px-4 py-2 rounded-full shadow-sm transition-all">
+                        <span>Subir / Elegir fotos desde tu PC</span>
                     </label>
                     <input id="input-fotos-local" type="file" accept="image/*" multiple class="hidden">
-                    <button id="btn-toggle-asistente-fotos" type="button" class="inline-flex items-center gap-1.5 bg-slate-900 hover:bg-parana-magenta text-white text-xs font-bold px-3.5 py-2 rounded-full shadow-sm transition-all">
-                        <span>Asignar a obras</span>
+                    <button id="btn-toggle-asistente-fotos" type="button" class="inline-flex items-center gap-1.5 bg-slate-900 hover:bg-parana-magenta text-white text-xs font-bold px-4 py-2 rounded-full shadow-sm transition-all">
+                        <span>Seleccionar archivos</span>
                     </button>
                     <span class="text-xs font-bold text-slate-500">Carpeta fotos/</span>
                 </div>
             </div>
-            <p class="text-sm text-slate-600 leading-relaxed mb-4">
-                Registro fotográfico de los programas y actividades territoriales desde la carpeta <strong>fotos/</strong>. Podés tocar <strong>Elegir fotos desde tu PC</strong> para verlas acá mismo y <strong>Asignar a obras</strong> para ubicar cada foto en su bloque editorial al instante.
-            </p>
+            <div id="zona-drop-fotos" class="mb-5 rounded-2xl border-2 border-dashed border-slate-300 hover:border-parana-green bg-slate-50/80 p-4 sm:p-5 text-center transition-colors">
+                <p class="text-sm font-semibold text-slate-700">
+                    Arrastrá tus fotos acá o usá <strong>Subir / Elegir fotos desde tu PC</strong> para verlas al instante, asignarlas a cada obra y copiar las rutas <code class="text-xs bg-white px-1.5 py-0.5 rounded border border-slate-200">fotos/...</code> para subirlas a tu carpeta <code class="text-xs bg-white px-1.5 py-0.5 rounded border border-slate-200">fotos/</code> en GitHub.
+                </p>
+            </div>
             <div id="preview-fotos-locales" class="hidden mb-6 rounded-2xl bg-slate-50 border border-slate-200 p-4 space-y-4">
                 <div class="flex flex-wrap items-center justify-between gap-2">
                     <div>
                         <span class="text-xs font-extrabold uppercase tracking-wider text-parana-magenta">Fotos cargadas desde tu dispositivo</span>
                         <p id="estado-asignacion-fotos" class="text-xs text-slate-500 mt-0.5">Elegí a qué obra asignar cada imagen para verla en su bloque y copiar el mapeo.</p>
                     </div>
-                    <div class="flex items-center gap-2">
-                        <button id="btn-copiar-mapeo-fotos" type="button" class="text-xs font-bold bg-white hover:bg-slate-100 text-slate-800 border border-slate-300 px-3 py-1.5 rounded-full transition-colors">
+                    <div class="flex flex-wrap items-center gap-2">
+                        <button id="btn-descargar-mapeo-fotos" type="button" class="text-xs font-bold bg-white hover:bg-slate-100 text-slate-800 border border-slate-300 px-3 py-1.5 rounded-full transition-colors">
+                            Descargar listado (.txt)
+                        </button>
+                        <button id="btn-copiar-mapeo-fotos" type="button" class="text-xs font-bold bg-slate-900 hover:bg-parana-green text-white px-3.5 py-1.5 rounded-full transition-colors">
                             Copiar rutas fotos/...
                         </button>
                         <button id="limpiar-fotos-locales" type="button" class="text-xs font-bold text-slate-600 hover:text-slate-900 underline px-2">Limpiar</button>
@@ -414,7 +394,7 @@
                 </div>
                 <div id="grid-fotos-locales" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
                 <div id="box-copiar-mapeo" class="hidden">
-                    <textarea id="textarea-mapeo-fotos" rows="3" readonly class="w-full text-xs font-mono bg-white border border-slate-300 rounded-xl p-2.5 text-slate-700"></textarea>
+                    <textarea id="textarea-mapeo-fotos" rows="4" readonly class="w-full text-xs font-mono bg-white border border-slate-300 rounded-xl p-2.5 text-slate-700"></textarea>
                 </div>
             </div>
 
@@ -811,7 +791,7 @@
             const activas = asignacionesManuales.filter(item => item.obraId > 0);
             if (!activas.length) {
                 box.classList.add('hidden');
-                if (estado) estado.textContent = 'Elegí a qué obra asignar cada imagen para verla en su tarjeta y copiar el mapeo.';
+                if (estado) estado.textContent = 'Elegí a qué obra asignar cada imagen para verla en su bloque y copiar las rutas.';
                 return;
             }
 
@@ -822,6 +802,24 @@
             ta.value = lineas.join('\n');
             box.classList.remove('hidden');
             if (estado) estado.textContent = activas.length + ' foto(s) asignada(s) en la vista actual.';
+        }
+
+        function procesarArchivosSubidos(archivos) {
+            if (!archivos || !archivos.length) return;
+            archivos.forEach(archivo => {
+                if (!archivo.type || !archivo.type.startsWith('image/')) return;
+                const urlTemporal = URL.createObjectURL(archivo);
+                const obraDetectada = detectarObraPorNombre(archivo.name);
+                asignacionesManuales.push({
+                    nombre: archivo.name,
+                    urlTemporal: urlTemporal,
+                    obraId: obraDetectada
+                });
+                if (obraDetectada > 0) {
+                    aplicarFotoEnObra(obraDetectada, urlTemporal, archivo.name);
+                }
+            });
+            renderGaleriaLocal();
         }
 
         function renderGaleriaLocal() {
@@ -1048,6 +1046,8 @@
             // Carga directa de fotos desde la PC y asignación rápida a obras
             const inputFotos = document.getElementById('input-fotos-local');
             const btnAsistente = document.getElementById('btn-toggle-asistente-fotos');
+            const zonaDrop = document.getElementById('zona-drop-fotos');
+            const btnDescargarMapeo = document.getElementById('btn-descargar-mapeo-fotos');
             const btnCopiarMapeo = document.getElementById('btn-copiar-mapeo-fotos');
             const btnLimpiar = document.getElementById('limpiar-fotos-locales');
 
@@ -1060,22 +1060,44 @@
             if (inputFotos) {
                 inputFotos.addEventListener('change', function(e) {
                     const archivos = Array.from(e.target.files || []);
-                    if (!archivos.length) return;
+                    procesarArchivosSubidos(archivos);
+                });
+            }
 
-                    archivos.forEach(archivo => {
-                        const urlTemporal = URL.createObjectURL(archivo);
-                        const obraDetectada = detectarObraPorNombre(archivo.name);
-                        asignacionesManuales.push({
-                            nombre: archivo.name,
-                            urlTemporal: urlTemporal,
-                            obraId: obraDetectada
-                        });
-                        if (obraDetectada > 0) {
-                            aplicarFotoEnObra(obraDetectada, urlTemporal, archivo.name);
-                        }
+            if (zonaDrop) {
+                ['dragenter', 'dragover'].forEach(evtName => {
+                    zonaDrop.addEventListener(evtName, function(e) {
+                        e.preventDefault();
+                        e.stopPropagation();
+                        zonaDrop.classList.add('border-parana-green', 'bg-emerald-50/40');
                     });
+                });
+                ['dragleave', 'drop'].forEach(evtName => {
+                    zonaDrop.addEventListener(evtName, function(e) {
+                        e.preventDefault();
+                        e.stopPropagation();
+                        zonaDrop.classList.remove('border-parana-green', 'bg-emerald-50/40');
+                    });
+                });
+                zonaDrop.addEventListener('drop', function(e) {
+                    const archivos = Array.from((e.dataTransfer && e.dataTransfer.files) || []);
+                    procesarArchivosSubidos(archivos);
+                });
+            }
 
-                    renderGaleriaLocal();
+            if (btnDescargarMapeo) {
+                btnDescargarMapeo.addEventListener('click', function() {
+                    const ta = document.getElementById('textarea-mapeo-fotos');
+                    if (!ta || !ta.value) return;
+                    const blob = new Blob([ta.value], { type: 'text/plain;charset=utf-8' });
+                    const url = URL.createObjectURL(blob);
+                    const link = document.createElement('a');
+                    link.href = url;
+                    link.download = 'mapeo_fotos_obras_2026.txt';
+                    document.body.appendChild(link);
+                    link.click();
+                    document.body.removeChild(link);
+                    URL.revokeObjectURL(url);
                 });
             }
 
