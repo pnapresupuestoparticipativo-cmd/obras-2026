@@ -419,7 +419,15 @@
     </div>
 
     <script>
-        // 9 fichas principales de obras e iniciativas del Balance 2026
+        // Helper para construir rutas de la carpeta "fotos/" con respaldo automático
+        function rutaFoto(archivo, respaldo) {
+            return {
+                src: 'fotos/' + archivo,
+                fallback: respaldo
+            };
+        }
+
+        // 9 fichas principales de obras e iniciativas del Balance 2026 (38 fotos distribuidas según cada obra en "fotos/")
         const obrasParticipativas2026 = [
             {
                 id: 1,
@@ -436,7 +444,13 @@
                 reservado: '$45.005.594,24',
                 notaFinanciera: 'El monto utilizado acumulado incluye anticipo, certificados hasta el N.º 8 de octubre, adecuaciones, redeterminaciones y equipamiento como bancos y cestos.',
                 resumen: 'Obra finalizada e inaugurada que brinda un espacio deportivo y recreativo renovado para los vecinos y vecinas del barrio.',
-                foto: 'https://images.unsplash.com/photo-1546519638-68e109498ffc?auto=format&fit=crop&w=1200&q=80',
+                fotos: [
+                    rutaFoto('playon-jardines-del-sur-1.jpg', 'https://images.unsplash.com/photo-1546519638-68e109498ffc?auto=format&fit=crop&w=1200&q=80'),
+                    rutaFoto('playon-jardines-del-sur-2.jpg', 'https://images.unsplash.com/photo-1546519638-68e109498ffc?auto=format&fit=crop&w=1200&q=80'),
+                    rutaFoto('playon-jardines-del-sur-3.jpg', 'https://images.unsplash.com/photo-1546519638-68e109498ffc?auto=format&fit=crop&w=1200&q=80'),
+                    rutaFoto('playon-jardines-del-sur-4.jpg', 'https://images.unsplash.com/photo-1546519638-68e109498ffc?auto=format&fit=crop&w=1200&q=80'),
+                    rutaFoto('playon-jardines-del-sur-5.jpg', 'https://images.unsplash.com/photo-1546519638-68e109498ffc?auto=format&fit=crop&w=1200&q=80')
+                ],
                 destacados: [
                     'Estado confirmado: Finalizada / Inaugurada',
                     'Utilizado (Imputado al 10/12/2026): $194.289.354,21',
@@ -459,7 +473,13 @@
                 reservado: 'A completar según planilla de expediente',
                 notaFinanciera: 'Espacio preparado para incorporar el monto estimado y utilizado de su expediente cuando se complete la carga.',
                 resumen: 'Espacio público inaugurado en 2026 mediante el trabajo conjunto con la comunidad y el impulso participativo del barrio.',
-                foto: 'https://images.unsplash.com/photo-1585320806297-9794b3e4eeae?auto=format&fit=crop&w=1200&q=80',
+                fotos: [
+                    rutaFoto('plaza-primera-junta-1.jpg', 'https://images.unsplash.com/photo-1585320806297-9794b3e4eeae?auto=format&fit=crop&w=1200&q=80'),
+                    rutaFoto('plaza-primera-junta-2.jpg', 'https://images.unsplash.com/photo-1585320806297-9794b3e4eeae?auto=format&fit=crop&w=1200&q=80'),
+                    rutaFoto('plaza-primera-junta-3.jpg', 'https://images.unsplash.com/photo-1585320806297-9794b3e4eeae?auto=format&fit=crop&w=1200&q=80'),
+                    rutaFoto('plaza-primera-junta-4.jpg', 'https://images.unsplash.com/photo-1585320806297-9794b3e4eeae?auto=format&fit=crop&w=1200&q=80'),
+                    rutaFoto('plaza-primera-junta-5.jpg', 'https://images.unsplash.com/photo-1585320806297-9794b3e4eeae?auto=format&fit=crop&w=1200&q=80')
+                ],
                 destacados: [
                     'Estado confirmado: Finalizada / Inaugurada en 2026',
                     'Trabajo comunitario y barrial destacado',
@@ -481,7 +501,13 @@
                 reservado: '$314.968.238,28',
                 notaFinanciera: 'Este expediente agrupa intervenciones de la Zona Este y Sureste (El Trébol, VICOER 46 Viviendas y 20 de Junio). Lo utilizado incluye certificados de obra, adecuaciones, obra complementaria de efluentes pluviales y materiales para cloacas VICOER al 11/12/2026.',
                 resumen: 'Intervenciones de infraestructura vial, desagües pluviales y saneamiento con asamblea de inicio en El Trébol el 17/11/2026.',
-                foto: 'https://images.unsplash.com/photo-1581094794329-c8112a89af12?auto=format&fit=crop&w=1200&q=80',
+                fotos: [
+                    rutaFoto('zona-este-sureste-1.jpg', 'https://images.unsplash.com/photo-1581094794329-c8112a89af12?auto=format&fit=crop&w=1200&q=80'),
+                    rutaFoto('zona-este-sureste-2.jpg', 'https://images.unsplash.com/photo-1581094794329-c8112a89af12?auto=format&fit=crop&w=1200&q=80'),
+                    rutaFoto('zona-este-sureste-3.jpg', 'https://images.unsplash.com/photo-1581094794329-c8112a89af12?auto=format&fit=crop&w=1200&q=80'),
+                    rutaFoto('zona-este-sureste-4.jpg', 'https://images.unsplash.com/photo-1581094794329-c8112a89af12?auto=format&fit=crop&w=1200&q=80'),
+                    rutaFoto('zona-este-sureste-5.jpg', 'https://images.unsplash.com/photo-1581094794329-c8112a89af12?auto=format&fit=crop&w=1200&q=80')
+                ],
                 destacados: [
                     'Utilizado (Imputado al 10/12/2026): $385.973.545,22',
                     'Reservado al 10/12/2026: $314.968.238,28',
@@ -504,7 +530,12 @@
                 reservado: '$5.541.861,71',
                 notaFinanciera: 'El monto utilizado incluye certificados hasta el N.º 5 de octubre, adecuaciones, pinturas, reductores de velocidad y arbolado/plantas.',
                 resumen: 'Mejoras integrales de espacio público, seguridad vial con reductores de velocidad, pintura y puesta en valor con arbolado y plantas.',
-                foto: 'https://images.unsplash.com/photo-1519331379826-f10be5486c6f?auto=format&fit=crop&w=1200&q=80',
+                fotos: [
+                    rutaFoto('puerto-viejo-1.jpg', 'https://images.unsplash.com/photo-1519331379826-f10be5486c6f?auto=format&fit=crop&w=1200&q=80'),
+                    rutaFoto('puerto-viejo-2.jpg', 'https://images.unsplash.com/photo-1519331379826-f10be5486c6f?auto=format&fit=crop&w=1200&q=80'),
+                    rutaFoto('puerto-viejo-3.jpg', 'https://images.unsplash.com/photo-1519331379826-f10be5486c6f?auto=format&fit=crop&w=1200&q=80'),
+                    rutaFoto('puerto-viejo-4.jpg', 'https://images.unsplash.com/photo-1519331379826-f10be5486c6f?auto=format&fit=crop&w=1200&q=80')
+                ],
                 destacados: [
                     'Estado: En ejecución',
                     'Utilizado (Imputado al 10/12/2026): $164.769.693,01',
@@ -527,7 +558,12 @@
                 reservado: '$350.000,00',
                 notaFinanciera: 'Proyecto readecuado para poner en valor las piletas (Etapa 1). Incluye movimiento de suelos/maquinaria, sala de bombas, elevador hidráulico, insumos y mano de obra para preparación y sellado de piletas al 11/12/2026. Nota técnica: verificar marca "sin efecto" en fila principal del expediente.',
                 resumen: 'Recuperación y puesta en valor de la Etapa 1 del Complejo de Piletas "El Sol" con trabajos técnicos y de equipamiento.',
-                foto: 'https://images.unsplash.com/photo-1576013551627-0cc20b96c2a7?auto=format&fit=crop&w=1200&q=80',
+                fotos: [
+                    rutaFoto('complejo-piletas-el-sol-1.jpg', 'https://images.unsplash.com/photo-1576013551627-0cc20b96c2a7?auto=format&fit=crop&w=1200&q=80'),
+                    rutaFoto('complejo-piletas-el-sol-2.jpg', 'https://images.unsplash.com/photo-1576013551627-0cc20b96c2a7?auto=format&fit=crop&w=1200&q=80'),
+                    rutaFoto('complejo-piletas-el-sol-3.jpg', 'https://images.unsplash.com/photo-1576013551627-0cc20b96c2a7?auto=format&fit=crop&w=1200&q=80'),
+                    rutaFoto('complejo-piletas-el-sol-4.jpg', 'https://images.unsplash.com/photo-1576013551627-0cc20b96c2a7?auto=format&fit=crop&w=1200&q=80')
+                ],
                 destacados: [
                     'Utilizado (Imputado al 10/12/2026): $123.548.591,03',
                     'Reservado al 10/12/2026: $350.000,00',
@@ -550,7 +586,12 @@
                 reservado: '$106.072.344,34',
                 notaFinanciera: 'Monto originalmente estimado de $165.786.913,89. A la fecha de corte se registran $13.779.478,78 utilizados en insumos de construcción, pinturería y ferretería, y $106.072.344,34 reservados.',
                 resumen: 'Avance en la puesta en valor del Salón de Usos Múltiples de Paraná XX con compras de materiales e insumos.',
-                foto: 'https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=1200&q=80',
+                fotos: [
+                    rutaFoto('sum-parana-xx-1.jpg', 'https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=1200&q=80'),
+                    rutaFoto('sum-parana-xx-2.jpg', 'https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=1200&q=80'),
+                    rutaFoto('sum-parana-xx-3.jpg', 'https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=1200&q=80'),
+                    rutaFoto('sum-parana-xx-4.jpg', 'https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=1200&q=80')
+                ],
                 destacados: [
                     'Estimado / referencia previa: $165.786.913,89',
                     'Utilizado (Imputado al 10/12/2026): $13.779.478,78 (construcción, pinturería y ferretería)',
@@ -572,7 +613,12 @@
                 reservado: 'A completar según avance de readecuación',
                 notaFinanciera: 'Monto originalmente estimado de $461.834.974,40. Se encuentra en readecuación participativa para la puesta en valor y mejoramiento integral del Polideportivo.',
                 resumen: 'Readecuación participativa orientada a mejorar de manera integral el Polideportivo de Lomas del Sur junto a la comunidad.',
-                foto: 'https://images.unsplash.com/photo-1526232761682-d26e03ac148e?auto=format&fit=crop&w=1200&q=80',
+                fotos: [
+                    rutaFoto('polideportivo-lomas-del-sur-1.jpg', 'https://images.unsplash.com/photo-1526232761682-d26e03ac148e?auto=format&fit=crop&w=1200&q=80'),
+                    rutaFoto('polideportivo-lomas-del-sur-2.jpg', 'https://images.unsplash.com/photo-1526232761682-d26e03ac148e?auto=format&fit=crop&w=1200&q=80'),
+                    rutaFoto('polideportivo-lomas-del-sur-3.jpg', 'https://images.unsplash.com/photo-1526232761682-d26e03ac148e?auto=format&fit=crop&w=1200&q=80'),
+                    rutaFoto('polideportivo-lomas-del-sur-4.jpg', 'https://images.unsplash.com/photo-1526232761682-d26e03ac148e?auto=format&fit=crop&w=1200&q=80')
+                ],
                 destacados: [
                     'Estimado / referencia previa: $461.834.974,40',
                     'Readecuación participativa para puesta en valor y mejoramiento integral del Polideportivo',
@@ -594,7 +640,12 @@
                 reservado: '$0,00 / A confirmar en cierre',
                 notaFinanciera: 'Diferencia aclaratoria: en el encabezado de la ficha figura $294.957.586,91, mientras que el presupuesto oficial ajustado tras el proyecto ejecutivo de marzo de 2023 es de $133.346.085,43.',
                 resumen: 'Obra de integración vial y cordón cuneta con el 100% de ejecución cumplida según el informe técnico de obra.',
-                foto: 'https://images.unsplash.com/photo-1513828583688-c52646db42da?auto=format&fit=crop&w=1200&q=80',
+                fotos: [
+                    rutaFoto('integracion-vial-las-rosas-1.jpg', 'https://images.unsplash.com/photo-1513828583688-c52646db42da?auto=format&fit=crop&w=1200&q=80'),
+                    rutaFoto('integracion-vial-las-rosas-2.jpg', 'https://images.unsplash.com/photo-1513828583688-c52646db42da?auto=format&fit=crop&w=1200&q=80'),
+                    rutaFoto('integracion-vial-las-rosas-3.jpg', 'https://images.unsplash.com/photo-1513828583688-c52646db42da?auto=format&fit=crop&w=1200&q=80'),
+                    rutaFoto('integracion-vial-las-rosas-4.jpg', 'https://images.unsplash.com/photo-1513828583688-c52646db42da?auto=format&fit=crop&w=1200&q=80')
+                ],
                 destacados: [
                     'Estado: 100% de ejecución cumplida según informe de obra',
                     'Encabezado de ficha: $294.957.586,91',
@@ -616,7 +667,12 @@
                 reservado: 'A actualizar al cierre de 2026',
                 notaFinanciera: 'Monto de referencia de $293.860.754. Trabajos iniciados en febrero de 2025 sobre 750 metros lineales.',
                 resumen: 'Construcción de cordón cuneta y mejorado vial en 750 metros lineales abarcando Bajada Grande, Barrio Aceitero y Calle H.',
-                foto: 'https://images.unsplash.com/photo-1541888946425-d81bb19240f5?auto=format&fit=crop&w=1200&q=80',
+                fotos: [
+                    rutaFoto('cordon-cuneta-bajada-grande-1.jpg', 'https://images.unsplash.com/photo-1541888946425-d81bb19240f5?auto=format&fit=crop&w=1200&q=80'),
+                    rutaFoto('cordon-cuneta-bajada-grande-2.jpg', 'https://images.unsplash.com/photo-1541888946425-d81bb19240f5?auto=format&fit=crop&w=1200&q=80'),
+                    rutaFoto('cordon-cuneta-bajada-grande-3.jpg', 'https://images.unsplash.com/photo-1541888946425-d81bb19240f5?auto=format&fit=crop&w=1200&q=80'),
+                    rutaFoto('cordon-cuneta-bajada-grande-4.jpg', 'https://images.unsplash.com/photo-1541888946425-d81bb19240f5?auto=format&fit=crop&w=1200&q=80')
+                ],
                 destacados: [
                     'Monto de referencia: $293.860.754',
                     'Inicio de trabajos en febrero de 2025 (750 m lineales)',
@@ -624,6 +680,29 @@
                 ]
             }
         ];
+
+        // Estado de foto activa por obra para cambiar miniaturas al tocarlas
+        const fotoActivaPorObra = {};
+
+        function cambiarFotoObra(obraId, indice) {
+            fotoActivaPorObra[obraId] = indice;
+            const obra = obrasParticipativas2026.find(function (item) {
+                return item.id === obraId;
+            });
+            if (!obra || !Array.isArray(obra.fotos) || !obra.fotos[indice]) return;
+
+            const imgPrincipal = document.getElementById('foto-principal-' + obraId);
+            if (imgPrincipal) {
+                imgPrincipal.src = obra.fotos[indice].src;
+                imgPrincipal.setAttribute('data-fallback', obra.fotos[indice].fallback);
+            }
+
+            document.querySelectorAll('.thumb-obra-' + obraId).forEach(function (thumb, idx) {
+                thumb.classList.toggle('ring-2', idx === indice);
+                thumb.classList.toggle('ring-parana-green', idx === indice);
+                thumb.classList.toggle('opacity-60', idx !== indice);
+            });
+        }
 
         function escaparHTML(texto) {
             return String(texto || '')
@@ -650,6 +729,20 @@
                     const ordenImagen = index % 2 !== 0 ? 'lg:order-2' : '';
                     const ordenTexto = index % 2 !== 0 ? 'lg:order-1' : '';
 
+                    const fotos = Array.isArray(obra.fotos) && obra.fotos.length > 0
+                        ? obra.fotos
+                        : [{ src: 'https://placehold.co/1200x800/439A38/FFFFFF?text=Parana+2026', fallback: 'https://placehold.co/1200x800/439A38/FFFFFF?text=Parana+2026' }];
+
+                    const idxActivo = fotoActivaPorObra[obra.id] || 0;
+                    const fotoPrincipal = fotos[idxActivo] || fotos[0];
+
+                    const miniaturas = fotos.map(function (f, idx) {
+                        const activaClass = idx === idxActivo ? 'ring-2 ring-parana-green' : 'opacity-65 hover:opacity-100';
+                        return '<button type="button" onclick="cambiarFotoObra(' + Number(obra.id) + ', ' + idx + ')" class="thumb-obra-' + Number(obra.id) + ' w-14 h-12 rounded-xl overflow-hidden bg-white shadow ' + activaClass + ' transition-all shrink-0">' +
+                            '<img src="' + escaparHTML(f.src) + '" data-fallback="' + escaparHTML(f.fallback) + '" onerror="this.onerror=null;this.src=this.getAttribute(\'data-fallback\');" alt="Foto ' + (idx + 1) + ' - ' + escaparHTML(obra.titulo) + '" class="w-full h-full object-cover">' +
+                            '</button>';
+                    }).join('');
+
                     const items = (obra.destacados || []).map(function (item) {
                         return '<li class="flex items-start gap-2">' +
                             '<i class="ph-fill ph-check-circle text-parana-green text-base shrink-0 mt-0.5"></i>' +
@@ -659,11 +752,14 @@
 
                     return '<article class="bg-white rounded-[2.25rem] border border-slate-200/80 obra-card-shadow overflow-hidden">' +
                         '<div class="grid grid-cols-1 lg:grid-cols-12 items-stretch">' +
-                        '<div class="lg:col-span-5 relative min-h-[260px] sm:min-h-[340px] ' + ordenImagen + '">' +
-                        '<img src="' + escaparHTML(obra.foto) + '" onerror="this.src=\'https://placehold.co/1200x800/439A38/FFFFFF?text=Parana+2026\'" alt="' + escaparHTML(obra.titulo) + '" class="w-full h-full object-cover">' +
+                        '<div class="lg:col-span-5 relative min-h-[280px] sm:min-h-[360px] flex flex-col justify-between bg-slate-100 ' + ordenImagen + '">' +
+                        '<img id="foto-principal-' + Number(obra.id) + '" src="' + escaparHTML(fotoPrincipal.src) + '" data-fallback="' + escaparHTML(fotoPrincipal.fallback) + '" onerror="this.onerror=null;this.src=this.getAttribute(\'data-fallback\');" alt="' + escaparHTML(obra.titulo) + '" class="w-full h-full object-cover flex-1">' +
                         '<div class="absolute top-4 left-4 flex flex-wrap gap-2">' +
                         '<span class="px-3.5 py-1.5 rounded-full text-xs font-extrabold shadow ' + badgeClass + '">' + escaparHTML(obra.categoriaEtiqueta) + '</span>' +
                         '<span class="px-3 py-1.5 rounded-full text-xs font-bold bg-white/95 text-slate-800 shadow-xs">' + escaparHTML(obra.fecha) + '</span>' +
+                        '</div>' +
+                        '<div class="p-3 bg-gradient-to-t from-slate-950/75 via-slate-950/35 to-transparent flex items-center gap-2 overflow-x-auto">' +
+                        miniaturas +
                         '</div>' +
                         '</div>' +
                         '<div class="lg:col-span-7 p-6 sm:p-8 flex flex-col justify-between ' + ordenTexto + '">' +
@@ -735,6 +831,12 @@
             const contenido = document.getElementById('modal-contenido');
             if (!modal || !contenido) return;
 
+            const idxActivo = fotoActivaPorObra[obra.id] || 0;
+            const fotos = Array.isArray(obra.fotos) && obra.fotos.length > 0
+                ? obra.fotos
+                : [{ src: 'https://placehold.co/1200x800/439A38/FFFFFF?text=Parana+2026', fallback: 'https://placehold.co/1200x800/439A38/FFFFFF?text=Parana+2026' }];
+            const fotoActual = fotos[idxActivo] || fotos[0];
+
             const lista = (obra.destacados || []).map(function (d) {
                 return '<li class="flex items-start gap-2 text-xs sm:text-sm text-slate-700"><i class="ph-fill ph-check-circle text-parana-green mt-0.5 shrink-0"></i><span>' + escaparHTML(d) + '</span></li>';
             }).join('');
@@ -742,7 +844,7 @@
             contenido.innerHTML = '<div class="text-xs font-extrabold uppercase tracking-wider text-parana-magenta mb-1">' + escaparHTML(obra.vecinal) + '</div>' +
                 '<h3 class="text-2xl font-black text-slate-900 mb-1">' + escaparHTML(obra.titulo) + '</h3>' +
                 '<p class="text-xs font-semibold text-slate-500 mb-4">' + escaparHTML(obra.expediente) + '</p>' +
-                '<img src="' + escaparHTML(obra.foto) + '" onerror="this.src=\'https://placehold.co/1200x800/439A38/FFFFFF?text=Parana+2026\'" alt="' + escaparHTML(obra.titulo) + '" class="w-full h-56 object-cover rounded-2xl mb-4">' +
+                '<img src="' + escaparHTML(fotoActual.src) + '" data-fallback="' + escaparHTML(fotoActual.fallback) + '" onerror="this.onerror=null;this.src=this.getAttribute(\'data-fallback\');" alt="' + escaparHTML(obra.titulo) + '" class="w-full h-56 object-cover rounded-2xl mb-4">' +
                 '<p class="text-sm text-slate-700 leading-relaxed mb-4">' + escaparHTML(obra.resumen) + '</p>' +
                 '<div class="bg-slate-50 rounded-2xl p-4 border border-slate-200 mb-4 space-y-1.5 text-xs sm:text-sm">' +
                 '<div><strong>Estimado / Referencia:</strong> ' + escaparHTML(obra.estimadoOriginal) + '</div>' +
