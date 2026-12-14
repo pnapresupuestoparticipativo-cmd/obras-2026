@@ -7,7 +7,946 @@
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleap<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Balance de Gestión 2026 – Presupuesto Participativo | Paraná</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        parana: {
+                            green: '#439A38',
+                            greenDark: '#2F7526',
+                            magenta: '#A3238E',
+                            magentaDark: '#7D176C',
+                            sky: '#EBF5FC',
+                            ink: '#0F172A'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
+        .obra-card-shadow {
+            box-shadow: 0 12px 32px -12px rgba(15, 23, 42, 0.12), 0 4px 12px -4px rgba(15, 23, 42, 0.05);
+        }
+        .obra-card-shadow:hover {
+            box-shadow: 0 22px 44px -14px rgba(15, 23, 42, 0.18), 0 8px 18px -6px rgba(67, 154, 56, 0.16);
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-parana-ink font-sans antialiased selection:bg-parana-green selection:text-white">
+
+    <!-- Barra superior de navegación institucional -->
+    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
+            <!-- Marca Paraná Municipio -->
+            <a href="#inicio" class="flex items-center gap-2.5 shrink-0">
+                <div class="flex flex-col leading-none">
+                    <span class="text-xl sm:text-2xl font-black tracking-tight text-parana-green">Paraná</span>
+                    <span class="text-[11px] font-semibold text-slate-600 tracking-wide">Municipio</span>
+                </div>
+                <svg class="w-5 h-5 text-parana-green -mt-2" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M12 2C9.5 6.5 6 9.5 6 13.5C6 16.8 8.7 19.5 12 19.5C15.3 19.5 18 16.8 18 13.5C18 9.5 14.5 6.5 12 2Z" opacity="0.85"/>
+                </svg>
+            </a>
+
+            <!-- Enlaces de navegación -->
+            <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-slate-700">
+                <a href="#inicio" class="hover:text-parana-green transition-colors">Inicio</a>
+                <a href="#balance-2026" class="hover:text-parana-green transition-colors">Balance 2026</a>
+                <a href="#obras-ejecutadas" class="hover:text-parana-green transition-colors">Obras e Iniciativas</a>
+                <a href="#programas-ejes" class="hover:text-parana-green transition-colors">Programas y Ejes</a>
+            </nav>
+
+            <!-- Acciones derechas -->
+            <div class="flex items-center gap-3 sm:gap-4 shrink-0">
+                <div class="hidden sm:flex flex-col items-end leading-none select-none">
+                    <span class="text-[10px] font-extrabold tracking-widest text-slate-800 uppercase">PARANÁ</span>
+                    <svg class="w-11 h-3 text-sky-500 mt-0.5" viewBox="0 0 48 12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+                        <path d="M2 3C8 1 14 5 20 3C26 1 32 5 38 3C41 2 44 2.5 46 3"/>
+                        <path d="M2 8C8 6 14 10 20 8C26 6 32 10 38 8C41 7 44 7.5 46 8"/>
+                    </svg>
+                </div>
+                <a href="#obras-ejecutadas" class="inline-flex items-center gap-1.5 bg-parana-green hover:bg-parana-greenDark text-white text-xs sm:text-sm font-semibold px-4 py-2 rounded-full shadow-sm transition-all active:scale-95">
+                    <span>Ver Obras</span>
+                    <span aria-hidden="true">↓</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Portada principal sin difuminado sobre la foto -->
+    <section id="inicio" class="relative overflow-hidden bg-slate-900">
+        <div class="relative min-h-[540px] sm:min-h-[590px] flex items-center">
+            <!-- Imagen principal limpia, sin capas de color difuminado encima -->
+            <img
+                src="https://images.unsplash.com/photo-1500534314209-a25ddb2bd429?auto=format&fit=crop&w=1920&q=85"
+                onerror="this.onerror=null;this.src='https://placehold.co/1920x900/1E293B/FFFFFF?text=Parana+Presupuesto+Participativo+2026';"
+                alt="Paisaje natural y espacios verdes de Paraná"
+                class="absolute inset-0 w-full h-full object-cover object-center"
+            >
+
+            <!-- Contenido de portada con etiquetas sólidas de alto contraste -->
+            <div class="relative z-10 max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-14 sm:py-20">
+                <div class="max-w-3xl space-y-4">
+                    <div class="inline-flex items-center gap-2 bg-parana-green text-white text-xs sm:text-sm font-bold px-3.5 py-1.5 rounded-md shadow">
+                        <span>BALANCE DE GESTIÓN 2026 • CORTE AL 10/12/2026</span>
+                    </div>
+
+                    <div class="space-y-1.5">
+                        <div>
+                            <span class="inline-block bg-parana-green text-white text-3xl sm:text-5xl md:text-6xl font-black tracking-tight px-4 py-1.5 rounded-md shadow">
+                                Balance de Gestión 2026
+                            </span>
+                        </div>
+                        <div>
+                            <span class="inline-block bg-parana-green text-white text-2xl sm:text-4xl md:text-5xl font-black tracking-tight px-4 py-1.5 rounded-md shadow">
+                                Presupuesto Participativo
+                            </span>
+                        </div>
+                    </div>
+
+                    <div>
+                        <span class="inline-block bg-parana-magenta text-white text-sm sm:text-lg font-bold px-4 py-1.5 rounded-md shadow">
+                            Obras, readecuaciones participativas y encuentro comunitario en Paraná
+                        </span>
+                    </div>
+
+                    <div class="bg-slate-950/75 text-white p-4 rounded-xl max-w-2xl border border-white/15">
+                        <p class="text-sm sm:text-base leading-relaxed font-medium">
+                            Durante 2026 avanzamos en territorio junto a vecinos, vecinas y jóvenes para transformar iniciativas votadas por la comunidad en espacios públicos más seguros, accesibles y de encuentro.
+                        </p>
+                    </div>
+
+                    <div class="pt-2 flex flex-wrap items-center gap-3">
+                        <a href="#obras-ejecutadas" class="inline-flex items-center gap-2 bg-white hover:bg-slate-100 text-slate-900 font-bold text-sm px-6 py-3 rounded-full shadow-md transition-all">
+                            <span>Recorrer las obras 2026</span>
+                            <span aria-hidden="true">↗</span>
+                        </a>
+                        <a href="#balance-2026" class="inline-flex items-center gap-2 bg-slate-900/85 hover:bg-slate-900 text-white font-semibold text-sm px-5 py-3 rounded-full border border-white/25 transition-all">
+                            <span>Ver balance y glosario</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Onda decorativa inferior en magenta -->
+            <div class="absolute bottom-0 inset-x-0 z-10 pointer-events-none leading-none">
+                <svg viewBox="0 0 1440 90" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-12 sm:h-20" preserveAspectRatio="none">
+                    <path d="M0 42C260 88 540 8 840 46C1100 78 1290 28 1440 16V90H0V42Z" fill="#A3238E"/>
+                    <path d="M0 62C300 94 620 26 920 58C1180 86 1330 48 1440 40V90H0V62Z" fill="#F8FAFC"/>
+                </svg>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección de Balance General, Cierre Confirmado y Glosario Ciudadano -->
+    <section id="balance-2026" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-8">
+        <div class="bg-white rounded-[2rem] p-6 sm:p-8 border border-slate-200/80 obra-card-shadow space-y-6">
+            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-slate-100 pb-5">
+                <div>
+                    <span class="text-xs font-extrabold uppercase tracking-wider text-parana-green">Transparencia y cuentas claras al 10/12/2026</span>
+                    <h2 class="text-2xl sm:text-3xl font-black text-slate-900 mt-1">Resumen del Balance de Gestión 2026</h2>
+                </div>
+                <div class="bg-parana-sky text-slate-800 text-xs sm:text-sm font-semibold px-4 py-2.5 rounded-2xl border border-sky-200">
+                    Corte de control: <strong>10/12/2026</strong> (frente a corte anterior)
+                </div>
+            </div>
+
+            <!-- Métricas del Crédito Total y Saldo General del Programa -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                <div class="rounded-2xl bg-slate-50 border border-slate-200/80 p-4">
+                    <div class="text-xs font-bold uppercase tracking-wider text-slate-500">Crédito Total del Año</div>
+                    <div class="text-xl sm:text-2xl font-black text-slate-900 mt-1">$3.033.970.655,00</div>
+                    <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">
+                        Crédito Anual <strong>$1.766.960.140,00</strong> + Ampliación de Mayo <strong>$1.267.010.515,00</strong>.
+                    </p>
+                </div>
+
+                <div class="rounded-2xl bg-emerald-50/70 border border-emerald-200/80 p-4">
+                    <div class="text-xs font-bold uppercase tracking-wider text-parana-greenDark">Utilizado (Imputado)</div>
+                    <div class="text-xl sm:text-2xl font-black text-parana-greenDark mt-1">$992.143.394,89</div>
+                    <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">
+                        Avances, certificados de obra, adecuaciones y compras registradas al 10/12/2026.
+                    </p>
+                </div>
+
+                <div class="rounded-2xl bg-fuchsia-50/70 border border-fuchsia-200/80 p-4">
+                    <div class="text-xs font-bold uppercase tracking-wider text-parana-magentaDark">Reservado</div>
+                    <div class="text-xl sm:text-2xl font-black text-parana-magentaDark mt-1">$471.938.038,57</div>
+                    <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">
+                        Dinero apartado preventivamente para trámites o etapas en curso al 10/12/2026.
+                    </p>
+                </div>
+
+                <div class="rounded-2xl bg-sky-50 border border-sky-200/80 p-4">
+                    <div class="text-xs font-bold uppercase tracking-wider text-sky-900">Saldo General Disponible</div>
+                    <div class="text-xl sm:text-2xl font-black text-sky-950 mt-1">$1.569.889.221,54</div>
+                    <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">
+                        Lo que queda disponible del crédito total del año al corte del 10/12/2026.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Obras finalizadas/inauguradas confirmadas + actividad territorial -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+                <div class="rounded-2xl bg-emerald-50/60 border border-emerald-200 p-5">
+                    <div class="text-xs font-extrabold uppercase tracking-wider text-parana-greenDark mb-2">
+                        Obras Finalizadas / Inauguradas confirmadas
+                    </div>
+                    <ul class="space-y-2 text-sm text-slate-700 font-medium">
+                        <li class="flex items-start gap-2">
+                            <span class="text-parana-green font-black">✓</span>
+                            <span><strong>Playón multideportivo – Bº Jardines del Sur</strong> (finalizada e inaugurada).</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <span class="text-parana-green font-black">✓</span>
+                            <span><strong>Plaza "Primera Junta" – Bº Mariano Moreno</strong> (finalizada e inaugurada en 2026).</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <span class="text-parana-green font-black">✓</span>
+                            <span><strong>Integración Vial – Bº Las Rosas</strong> (100% de ejecución cumplida según informe de obra).</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="rounded-2xl bg-slate-50 border border-slate-200 p-5">
+                    <div class="text-xs font-extrabold uppercase tracking-wider text-parana-magenta mb-2">
+                        Asambleas, relevamientos y movimientos en 2026
+                    </div>
+                    <p class="text-sm text-slate-700 leading-relaxed">
+                        Se registraron al menos <strong>3 asambleas barriales</strong>, <strong>1 relevamiento territorial</strong> para firmas de conformidad, <strong>2 inicios de obra</strong> y <strong>1 obra próxima a comenzar</strong> en el corte del informe, sumando instancias como la asamblea de coordinación en <strong>Jardines del Sur (12/11/2026)</strong> y la asamblea de inicio en <strong>El Trébol (17/11/2026)</strong>.
+                        <span class="block mt-1.5 text-xs text-slate-500 italic">Dato pendiente de confirmar: número total cerrado de asambleas/encuentros de todo 2026.</span>
+                    </p>
+                </div>
+            </div>
+
+            <!-- Glosario sencillo para vecinos y vecinas -->
+            <div class="rounded-2xl bg-slate-50 border border-slate-200/90 p-5">
+                <div class="text-xs font-extrabold uppercase tracking-wider text-slate-800 mb-3">
+                    Guía rápida para entender los números (en palabras simples)
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-4 text-xs sm:text-sm text-slate-700">
+                    <div class="bg-white p-3.5 rounded-xl border border-slate-200/70">
+                        <strong class="text-slate-900 block mb-1">Estimado / Previsto original</strong>
+                        Es el monto de referencia o presupuesto calculado originalmente para la iniciativa u obra.
+                    </div>
+                    <div class="bg-white p-3.5 rounded-xl border border-slate-200/70">
+                        <strong class="text-parana-greenDark block mb-1">Utilizado (Imputado)</strong>
+                        Es lo que ya se avanzó o comprometió en certificados de obra, adecuaciones/redeterminaciones o compras/contrataciones registradas hasta el corte del <strong>10/12/2026</strong>.
+                    </div>
+                    <div class="bg-white p-3.5 rounded-xl border border-slate-200/70">
+                        <strong class="text-parana-magentaDark block mb-1">Reservado</strong>
+                        Es el dinero apartado preventivamente para trámites, compras o etapas de obra en curso al <strong>10/12/2026</strong>.
+                    </div>
+                    <div class="bg-white p-3.5 rounded-xl border border-slate-200/70">
+                        <strong class="text-sky-900 block mb-1">Saldo general del programa</strong>
+                        Es lo que queda disponible del crédito total del año (<strong>$1.569.889.221,54</strong> al 10/12/2026).
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Catálogo de las 9 Fichas de Obras e Iniciativas -->
+    <section id="obras-ejecutadas" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+            <div>
+                <span class="text-xs font-extrabold uppercase tracking-wider text-parana-green">Comparativa Estimado vs. Utilizado (Imputado) al 10/12/2026</span>
+                <h2 class="text-2xl sm:text-4xl font-black text-slate-900 mt-1">Obras e Iniciativas del Balance 2026</h2>
+                <p class="text-sm sm:text-base text-slate-600 mt-1.5 max-w-2xl">
+                    Consultá cada ficha con su estado actualizado, cuánto estaba estimado o de referencia, cuánto se lleva utilizado (imputado) y cuánto queda reservado.
+                </p>
+            </div>
+
+            <!-- Filtros por estado -->
+            <div class="flex flex-wrap items-center gap-2" role="group" aria-label="Filtrar obras">
+                <button type="button" data-filter="todas" class="filter-btn active-filter bg-parana-green text-white text-xs sm:text-sm font-bold px-4 py-2 rounded-full shadow-sm transition-all">
+                    Todas (9)
+                </button>
+                <button type="button" data-filter="finalizada" class="filter-btn bg-white hover:bg-slate-100 text-slate-700 border border-slate-200 text-xs sm:text-sm font-semibold px-4 py-2 rounded-full transition-all">
+                    Finalizadas / 100%
+                </button>
+                <button type="button" data-filter="ejecucion" class="filter-btn bg-white hover:bg-slate-100 text-slate-700 border border-slate-200 text-xs sm:text-sm font-semibold px-4 py-2 rounded-full transition-all">
+                    En ejecución / Gestión / Readecuación
+                </button>
+            </div>
+        </div>
+
+        <!-- Contenedor de las 9 fichas -->
+        <div id="contenedor-obras" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-7"></div>
+
+        <!-- Otras iniciativas con movimientos o sin efecto en el ejercicio 2026 -->
+        <div class="mt-10 bg-white rounded-[2rem] p-6 sm:p-8 border border-slate-200/80 obra-card-shadow">
+            <div class="mb-5">
+                <span class="text-xs font-extrabold uppercase tracking-wider text-parana-magenta">Registro complementario de planilla (corte 10/12/2026)</span>
+                <h3 class="text-xl sm:text-2xl font-black text-slate-900 mt-1">Otras iniciativas con movimientos en 2026 o sin efecto</h3>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <div class="rounded-2xl bg-slate-50 border border-slate-200 p-4">
+                    <div class="text-xs font-extrabold uppercase text-parana-greenDark">Zona Comunal Oeste</div>
+                    <h4 class="font-bold text-slate-900 text-base mt-1">Infraestructura Sanitaria Barrio San Martín</h4>
+                    <div class="mt-3 space-y-1 text-xs sm:text-sm text-slate-700">
+                        <div><strong>Utilizado (Imputado al 10/12/2026):</strong> $77.749.554,40</div>
+                        <div><strong>Reservado:</strong> $0,00</div>
+                    </div>
+                </div>
+
+                <div class="rounded-2xl bg-slate-50 border border-slate-200 p-4">
+                    <div class="text-xs font-extrabold uppercase text-parana-greenDark">Vecinal Villa María</div>
+                    <h4 class="font-bold text-slate-900 text-base mt-1">Pavimentación Calle Estado de Palestina (Daniel Barón S.A.)</h4>
+                    <div class="mt-3 space-y-1 text-xs sm:text-sm text-slate-700">
+                        <div><strong>Utilizado (Imputado al 10/12/2026):</strong> $32.033.178,24</div>
+                        <div><strong>Reservado:</strong> $0,00</div>
+                    </div>
+                </div>
+
+                <div class="rounded-2xl bg-slate-50 border border-slate-200 p-4">
+                    <div class="text-xs font-extrabold uppercase text-slate-500">Expte. E. 30608/23</div>
+                    <h4 class="font-bold text-slate-900 text-base mt-1">Iniciativa N.º 17 "S.U.M El Sol"</h4>
+                    <div class="mt-3 space-y-1 text-xs sm:text-sm text-slate-700">
+                        <div><strong>Estado:</strong> Consignada como <strong>sin efecto</strong></div>
+                        <div><strong>Monto registrado:</strong> $0,00</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Programas, Criterios Técnicos, Galería Visual y Proyección -->
+    <section id="programas-ejes" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6">
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            <!-- #YoParticipoEnComunidad -->
+            <div class="bg-white rounded-[2rem] p-6 border border-slate-200/80 obra-card-shadow flex flex-col justify-between">
+                <div>
+                    <span class="inline-block bg-parana-magenta/10 text-parana-magenta text-xs font-extrabold uppercase px-3 py-1 rounded-full">
+                        Participación Juvenil
+                    </span>
+                    <h3 class="text-xl font-black text-slate-900 mt-3">#YoParticipoEnComunidad</h3>
+                    <p class="text-sm text-slate-600 mt-2 leading-relaxed">
+                        Programa de participación ciudadana juvenil en escuelas secundarias de Paraná. Cuenta con antecedente de 10 talleres con ~300 estudiantes y en 2026 sumó escuelas y el encuentro de cierre en Sala Mayo con más de 300 estudiantes.
+                    </p>
+                </div>
+                <p class="text-xs text-slate-500 italic mt-4 pt-3 border-t border-slate-100">
+                    Pendiente confirmar: cantidad total de talleres/escuelas de 2026 y si se suman acciones posteriores (como streaming o continuidad).
+                </p>
+            </div>
+
+            <!-- Elegí el Nombre -->
+            <div class="bg-white rounded-[2rem] p-6 border border-slate-200/80 obra-card-shadow flex flex-col justify-between">
+                <div>
+                    <span class="inline-block bg-parana-green/10 text-parana-greenDark text-xs font-extrabold uppercase px-3 py-1 rounded-full">
+                        Identidad Barrial
+                    </span>
+                    <h3 class="text-xl font-black text-slate-900 mt-3">Elegí el Nombre</h3>
+                    <p class="text-sm text-slate-600 mt-2 leading-relaxed">
+                        Procesos participativos de nomenclatura de calles y espacios públicos. En el informe base figuran 9 espacios nombrados (Bajada Grande con 5 calles, El Trébol con Plaza "Esperanza", Las Rosas con Plaza "Poetas de Las Rosas" y San Jorge con 2 calles) y procesos en planificación (Mosconi II y Circundante, Villa María y 4 de Junio).
+                    </p>
+                </div>
+                <p class="text-xs text-slate-500 italic mt-4 pt-3 border-t border-slate-100">
+                    Pendiente confirmar: qué nomenclaturas se cerraron efectivamente durante 2026.
+                </p>
+            </div>
+
+            <!-- Criterio sobre SUM / Readecuaciones y Proyección 2027 -->
+            <div class="bg-white rounded-[2rem] p-6 border border-slate-200/80 obra-card-shadow flex flex-col justify-between">
+                <div>
+                    <span class="inline-block bg-sky-100 text-sky-900 text-xs font-extrabold uppercase px-3 py-1 rounded-full">
+                        Criterio Técnico y Proyección
+                    </span>
+                    <h3 class="text-xl font-black text-slate-900 mt-3">SUM, Readecuaciones y 2027</h3>
+                    <p class="text-sm text-slate-600 mt-2 leading-relaxed">
+                        Análisis técnico y normativo (Ordenanzas N.º 9040 y N.º 9911) sobre el sostenimiento operativo permanente de nuevos SUM y la readecuación de propuestas como el Complejo de Piletas "El Sol".
+                    </p>
+                </div>
+                <p class="text-xs text-slate-500 italic mt-4 pt-3 border-t border-slate-100">
+                    Espacio preparado para el texto exacto de cierre o proyección 2027 a confirmar.
+                </p>
+            </div>
+        </div>
+
+        <!-- Galería Visual y Comparativas Antes / Después -->
+        <div class="bg-white rounded-[2rem] p-6 sm:p-8 border border-slate-200/80 obra-card-shadow">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+                <div>
+                    <span class="text-xs font-extrabold uppercase tracking-wider text-parana-green">Registro visual</span>
+                    <h3 class="text-xl font-black text-slate-900">Galería de Fotos y Comparativas Antes / Después</h3>
+                </div>
+                <div class="flex flex-wrap items-center gap-2">
+                    <label for="input-fotos-local" class="cursor-pointer inline-flex items-center gap-1.5 bg-parana-green hover:bg-parana-greenDark text-white text-xs font-bold px-3.5 py-2 rounded-full shadow-sm transition-all">
+                        <span>Elegir fotos desde tu PC</span>
+                    </label>
+                    <input id="input-fotos-local" type="file" accept="image/*" multiple class="hidden">
+                    <span class="text-xs font-bold text-slate-500">Carpeta fotos/</span>
+                </div>
+            </div>
+            <p class="text-sm text-slate-600 leading-relaxed mb-4">
+                Registro fotográfico de los programas y comparativas desde la carpeta <strong>fotos/</strong>, con espacios listos para sumar el Antes y Después del Centro Comunitario San Roque (23/07/2024) y capturas adicionales cuando se confirmen. Podés tocar <strong>Elegir fotos desde tu PC</strong> para verlas acá mismo en la previsualización.
+            </p>
+            <div id="preview-fotos-locales" class="hidden mb-6 rounded-2xl bg-slate-50 border border-slate-200 p-4">
+                <div class="flex items-center justify-between gap-2 mb-3">
+                    <span class="text-xs font-extrabold uppercase tracking-wider text-parana-magenta">Fotos cargadas desde tu dispositivo</span>
+                    <button id="limpiar-fotos-locales" type="button" class="text-xs font-bold text-slate-600 hover:text-slate-900 underline">Limpiar</button>
+                </div>
+                <div id="grid-fotos-locales" class="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-6 gap-3"></div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+                <div class="rounded-2xl border border-slate-200/80 p-4 bg-slate-50">
+                    <div class="text-xs font-extrabold uppercase text-parana-magenta mb-2">#YoParticipoEnComunidad y Cierre</div>
+                    <div class="grid grid-cols-2 gap-2">
+                        <img src="fotos/yoparticipo1.jpg" onerror="this.onerror=null;this.src='https://placehold.co/600x400/A3238E/FFFFFF?text=YoParticipo+1';" alt="YoParticipo 1" class="w-full h-24 object-cover rounded-xl bg-white">
+                        <img src="fotos/yoparticipo2.png" onerror="this.onerror=null;this.src='https://placehold.co/600x400/A3238E/FFFFFF?text=YoParticipo+2';" alt="YoParticipo 2" class="w-full h-24 object-cover rounded-xl bg-white">
+                        <img src="fotos/cierreeyoparticipo1.png" onerror="this.onerror=null;this.src='https://placehold.co/600x400/439A38/FFFFFF?text=Cierre+1';" alt="Cierre YoParticipo 1" class="w-full h-24 object-cover rounded-xl bg-white">
+                        <img src="fotos/cierreeyoparticipo2.png" onerror="this.onerror=null;this.src='https://placehold.co/600x400/439A38/FFFFFF?text=Cierre+2';" alt="Cierre YoParticipo 2" class="w-full h-24 object-cover rounded-xl bg-white">
+                    </div>
+                </div>
+
+                <div class="rounded-2xl border border-slate-200/80 p-4 bg-slate-50">
+                    <div class="text-xs font-extrabold uppercase text-parana-greenDark mb-2">Elegí el Nombre (Nomenclatura)</div>
+                    <div class="grid grid-cols-2 gap-2">
+                        <img src="fotos/nomenclatura1.jpg" onerror="this.onerror=null;this.src='https://placehold.co/600x400/439A38/FFFFFF?text=Nomenclatura+1';" alt="Nomenclatura 1" class="w-full h-24 object-cover rounded-xl bg-white">
+                        <img src="fotos/nomenclatura2.jpg" onerror="this.onerror=null;this.src='https://placehold.co/600x400/439A38/FFFFFF?text=Nomenclatura+2';" alt="Nomenclatura 2" class="w-full h-24 object-cover rounded-xl bg-white">
+                        <img src="fotos/nomenclatura3.jpg" onerror="this.onerror=null;this.src='https://placehold.co/600x400/439A38/FFFFFF?text=Nomenclatura+3';" alt="Nomenclatura 3" class="w-full h-24 object-cover rounded-xl bg-white">
+                        <img src="fotos/nomenclatura4.jpg" onerror="this.onerror=null;this.src='https://placehold.co/600x400/439A38/FFFFFF?text=Nomenclatura+4';" alt="Nomenclatura 4" class="w-full h-24 object-cover rounded-xl bg-white">
+                    </div>
+                </div>
+
+                <div class="rounded-2xl border border-slate-200/80 p-4 bg-slate-50">
+                    <div class="text-xs font-extrabold uppercase text-slate-800 mb-2">Antes / Después y Registros</div>
+                    <div class="grid grid-cols-2 gap-2">
+                        <img src="fotos/complejo-el-sol-antes.jpg" onerror="this.onerror=null;this.src='https://placehold.co/600x400/64748B/FFFFFF?text=Antes+El+Sol';" alt="Antes Complejo El Sol" class="w-full h-24 object-cover rounded-xl bg-white">
+                        <img src="fotos/Complejo-el-sol-avance.jpg" onerror="this.onerror=null;this.src='https://placehold.co/600x400/439A38/FFFFFF?text=Avance+El+Sol';" alt="Avance Complejo El Sol" class="w-full h-24 object-cover rounded-xl bg-white">
+                        <img src="fotos/image3.jpg" onerror="this.onerror=null;this.src='https://placehold.co/600x400/1E293B/FFFFFF?text=Registro+3';" alt="Registro 3" class="w-full h-24 object-cover rounded-xl bg-white">
+                        <img src="fotos/image4.jpg" onerror="this.onerror=null;this.src='https://placehold.co/600x400/1E293B/FFFFFF?text=Registro+4';" alt="Registro 4" class="w-full h-24 object-cover rounded-xl bg-white">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pie de página institucional -->
+    <footer class="bg-slate-900 text-white mt-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
+            <div>
+                <div class="text-lg font-black tracking-tight text-white">Dirección de Presupuesto Participativo</div>
+                <p class="text-sm text-slate-300 mt-1">Municipalidad de Paraná • Entre Ríos, Argentina</p>
+                <p class="text-xs text-slate-400 mt-1 italic">Datos de contacto y canales oficiales del área listos para completar.</p>
+            </div>
+            <a href="#inicio" class="inline-flex items-center gap-2 bg-white/10 hover:bg-white/20 text-white text-xs font-bold px-4 py-2.5 rounded-full transition-colors">
+                <span>Volver arriba</span>
+                <span aria-hidden="true">↑</span>
+            </a>
+        </div>
+    </footer>
+
+    <!-- Modal de detalle ampliado de cada obra -->
+    <div id="modal-obra" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/75 backdrop-blur-sm p-4" role="dialog" aria-modal="true" aria-labelledby="modal-titulo">
+        <div class="bg-white rounded-3xl max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-2xl border border-slate-200">
+            <div class="relative">
+                <img id="modal-imagen" src="" alt="" class="w-full h-60 sm:h-72 object-cover rounded-t-3xl bg-slate-100">
+                <button id="cerrar-modal" type="button" aria-label="Cerrar detalle" class="absolute top-4 right-4 bg-slate-900/80 hover:bg-slate-900 text-white w-10 h-10 rounded-full flex items-center justify-center font-bold text-lg shadow-lg transition-colors">
+                    ✕
+                </button>
+                <span id="modal-badge" class="absolute bottom-4 left-4 text-white text-xs font-bold px-3.5 py-1.5 rounded-full shadow"></span>
+            </div>
+            <div class="p-6 sm:p-8 space-y-4">
+                <div>
+                    <div id="modal-ubicacion" class="text-xs font-bold uppercase tracking-wider text-parana-green"></div>
+                    <h3 id="modal-titulo" class="text-2xl font-black text-slate-900 mt-1"></h3>
+                    <p id="modal-expediente" class="text-xs text-slate-500 mt-1 font-medium"></p>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 bg-slate-50 p-4 rounded-2xl border border-slate-200/80 text-xs">
+                    <div>
+                        <span class="text-slate-500 font-bold uppercase block">Estimado / Referencia</span>
+                        <span id="modal-estimado" class="text-slate-900 font-extrabold text-sm mt-0.5 block"></span>
+                    </div>
+                    <div>
+                        <span class="text-parana-greenDark font-bold uppercase block">Utilizado (Imputado)</span>
+                        <span id="modal-utilizado" class="text-parana-greenDark font-extrabold text-sm mt-0.5 block"></span>
+                    </div>
+                    <div>
+                        <span class="text-parana-magentaDark font-bold uppercase block">Reservado</span>
+                        <span id="modal-reservado" class="text-parana-magentaDark font-extrabold text-sm mt-0.5 block"></span>
+                    </div>
+                </div>
+
+                <p id="modal-resumen" class="text-slate-700 text-sm sm:text-base leading-relaxed"></p>
+                <p id="modal-nota" class="text-slate-600 text-xs sm:text-sm bg-sky-50/80 p-3.5 rounded-xl border border-sky-200/70"></p>
+
+                <div>
+                    <h4 class="text-xs font-extrabold uppercase tracking-wider text-slate-500 mb-2.5">Puntos clave de la iniciativa</h4>
+                    <ul id="modal-destacados" class="space-y-2"></ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function rutaFoto(nombreArchivo, fallbackUrl) {
+            return {
+                archivo: 'fotos/' + nombreArchivo,
+                src: 'fotos/' + nombreArchivo,
+                fallback: fallbackUrl
+            };
+        }
+
+        const obrasParticipativas2026 = [
+            {
+                id: 1,
+                categoria: 'finalizada',
+                categoriaEtiqueta: 'Finalizada / Inaugurada',
+                titulo: 'Playón Multideportivo – Comisión Vecinal Jardines del Sur',
+                vecinal: 'Comisión Vecinal Jardines del Sur',
+                ubicacion: 'Bº Jardines del Sur, Paraná',
+                expediente: 'Expte. E. 30618/23 / 793/26 — GC Ingeniería S.A.S. (120 días)',
+                fecha: 'Corte 10/12/2026',
+                estado: 'Finalizada / Inaugurada (asamblea de coordinación el 12/11/2026)',
+                estimadoOriginal: 'Espacio listo para consignar monto estimado/referencia inicial',
+                utilizadoImputado: '$194.289.354,21',
+                reservado: '$45.005.594,24',
+                notaFinanciera: 'El monto utilizado acumulado incluye anticipo, certificados hasta el N.º 8 de octubre, adecuaciones, redeterminaciones y equipamiento como bancos y cestos.',
+                resumen: 'Obra finalizada e inaugurada que brinda un espacio deportivo y recreativo renovado para los vecinos y vecinas del barrio.',
+                fotos: [
+                    rutaFoto('jardines-del-sur0.jpg', 'https://images.unsplash.com/photo-1546519638-68e109498ffc?auto=format&fit=crop&w=1200&q=80'),
+                    rutaFoto('jardines-del-sur-1.jpg', 'https://images.unsplash.com/photo-1546519638-68e109498ffc?auto=format&fit=crop&w=1200&q=80'),
+                    rutaFoto('jardines-del-sur3.jpg', 'https://images.unsplash.com/photo-1546519638-68e109498ffc?auto=format&fit=crop&w=1200&q=80'),
+                    rutaFoto('jardines-del-sur4.jpg', 'https://images.unsplash.com/photo-1546519638-68e109498ffc?auto=format&fit=crop&w=1200&q=80'),
+                    rutaFoto('jardines-del-sur-5.jpg', 'https://images.unsplash.com/photo-1546519638-68e109498ffc?auto=format&fit=crop&w=1200&q=80'),
+                    rutaFoto('jardines-del-sur-6.jpg', 'https://images.unsplash.com/photo-1546519638-68e109498ffc?auto=format&fit=crop&w=1200&q=80'),
+                    rutaFoto('jardines-del-sur-7.jpg', 'https://images.unsplash.com/photo-1546519638-68e109498ffc?auto=format&fit=crop&w=1200&q=80'),
+                    rutaFoto('jardines-del-sur-8.jpg', 'https://images.unsplash.com/photo-1546519638-68e109498ffc?auto=format&fit=crop&w=1200&q=80'),
+                    rutaFoto('jardines-del-sur-9.jpg', 'https://images.unsplash.com/photo-1546519638-68e109498ffc?auto=format&fit=crop&w=1200&q=80')
+                ],
+                destacados: [
+                    'Estado confirmado: Finalizada / Inaugurada',
+                    'Utilizado (Imputado al 10/12/2026): $194.289.354,21',
+                    'Reservado al 10/12/2026: $45.005.594,24',
+                    'Incluye anticipo, certificados hasta N.º 8 (octubre), adecuaciones, redeterminaciones y equipamiento'
+                ]
+            },
+            {
+                id: 2,
+                categoria: 'finalizada',
+                categoriaEtiqueta: 'Finalizada / Inaugurada',
+                titulo: 'Plaza "Primera Junta" – Barrio Mariano Moreno',
+                vecinal: 'Comisión Vecinal Mariano Moreno',
+                ubicacion: 'Bº Mariano Moreno, Paraná',
+                expediente: 'Presupuesto Participativo 2026 – Paraná',
+                fecha: 'Inaugurada en 2026',
+                estado: 'Finalizada / Inaugurada',
+                estimadoOriginal: 'Espacio listo para cargar monto estimado inicial de expediente',
+                utilizadoImputado: 'Espacio listo para cargar monto utilizado de expediente',
+                reservado: 'A completar según planilla',
+                notaFinanciera: 'Espacio preparado para incorporar el monto estimado y utilizado de su expediente cuando se complete la carga.',
+                resumen: 'Espacio público inaugurado en 2026 mediante el trabajo comunitario y el impulso participativo del barrio.',
+                fotos: [
+                    rutaFoto('plazaprimerajunta1.jpg', 'https://images.unsplash.com/photo-1585320806297-9794b3e4eeae?auto=format&fit=crop&w=1200&q=80'),
+                    rutaFoto('plazaprimerajunta2.jpg', 'https://images.unsplash.com/photo-1585320806297-9794b3e4eeae?auto=format&fit=crop&w=1200&q=80'),
+                    rutaFoto('plazaprimerajunta3.jpg', 'https://images.unsplash.com/photo-1585320806297-9794b3e4eeae?auto=format&fit=crop&w=1200&q=80')
+                ],
+                destacados: [
+                    'Estado confirmado: Finalizada / Inaugurada en 2026',
+                    'Trabajo comunitario y barrial destacado',
+                    'Slot listo para cargar monto estimado y utilizado de su expediente'
+                ]
+            },
+            {
+                id: 3,
+                categoria: 'ejecucion',
+                categoriaEtiqueta: 'En ejecución / Gestión',
+                titulo: 'Iniciativas Barriales – Zona Este y Sureste (El Trébol, VICOER 46 Viv. y 20 de Junio)',
+                vecinal: 'Barrios El Trébol, VICOER (46 Viv.) y 20 de Junio',
+                ubicacion: 'Zona Este y Sureste, Paraná',
+                expediente: 'Expte. E. 2638/26 — Norvial Arg S.A. (180 días)',
+                fecha: 'Asamblea inicio 17/11/2026 • Corte 10/12/2026',
+                estado: 'En ejecución / gestión',
+                estimadoOriginal: 'Espacio listo para estimación inicial por iniciativa',
+                utilizadoImputado: '$385.973.545,22',
+                reservado: '$314.968.238,28',
+                notaFinanciera: 'Agrupa intervenciones de la Zona Este y Sureste (El Trébol, VICOER 46 Viviendas y 20 de Junio). Incluye certificados de obra, adecuaciones, obra complementaria de efluentes pluviales y materiales para cloacas VICOER al 11/12/2026.',
+                resumen: 'Intervenciones de infraestructura vial, desagües pluviales y saneamiento con asamblea de inicio en El Trébol el 17/11/2026.',
+                fotos: [
+                    rutaFoto('Vicoer1.jpg', 'https://images.unsplash.com/photo-1581094794329-c8112a89af12?auto=format&fit=crop&w=1200&q=80'),
+                    rutaFoto('Vicoer2.jpg', 'https://images.unsplash.com/photo-1581094794329-c8112a89af12?auto=format&fit=crop&w=1200&q=80'),
+                    rutaFoto('vicoer3.jpg', 'https://images.unsplash.com/photo-1581094794329-c8112a89af12?auto=format&fit=crop&w=1200&q=80'),
+                    rutaFoto('vicoer4.jpg', 'https://images.unsplash.com/photo-1581094794329-c8112a89af12?auto=format&fit=crop&w=1200&q=80'),
+                    rutaFoto('vicoer5.jpg', 'https://images.unsplash.com/photo-1581094794329-c8112a89af12?auto=format&fit=crop&w=1200&q=80')
+                ],
+                destacados: [
+                    'Utilizado (Imputado al 10/12/2026): $385.973.545,22',
+                    'Reservado al 10/12/2026: $314.968.238,28',
+                    'Incluye certificados, adecuaciones, efluentes pluviales y materiales de cloacas VICOER al 11/12/2026',
+                    'Asamblea de inicio en El Trébol el 17/11/2026'
+                ]
+            },
+            {
+                id: 4,
+                categoria: 'ejecucion',
+                categoriaEtiqueta: 'En ejecución',
+                titulo: 'Mejora de Espacio Público – Barrio Puerto Viejo',
+                vecinal: 'Comisión Vecinal Puerto Viejo',
+                ubicacion: 'Bº Puerto Viejo, Paraná',
+                expediente: 'Expte. E. 30605/23 — CEMYC S.R.L. (120 días)',
+                fecha: 'Corte 10/12/2026',
+                estado: 'En ejecución',
+                estimadoOriginal: 'Espacio listo para consignar monto estimado/referencia inicial',
+                utilizadoImputado: '$164.769.693,01',
+                reservado: '$5.541.861,71',
+                notaFinanciera: 'Incluye certificados hasta el N.º 5 de octubre, adecuaciones, pinturas, reductores de velocidad y arbolado/plantas.',
+                resumen: 'Mejoras integrales de espacio público, seguridad vial con reductores de velocidad, pintura y puesta en valor con arbolado y plantas.',
+                fotos: [
+                    rutaFoto('puertoviejo1.jpeg', 'https://images.unsplash.com/photo-1519331379826-f10be5486c6f?auto=format&fit=crop&w=1200&q=80'),
+                    rutaFoto('puertoviejo2.jpeg', 'https://images.unsplash.com/photo-1519331379826-f10be5486c6f?auto=format&fit=crop&w=1200&q=80')
+                ],
+                destacados: [
+                    'Estado: En ejecución',
+                    'Utilizado (Imputado al 10/12/2026): $164.769.693,01',
+                    'Reservado al 10/12/2026: $5.541.861,71',
+                    'Incluye certificados hasta N.º 5 (octubre), adecuaciones, pinturas, reductores y arbolado/plantas'
+                ]
+            },
+            {
+                id: 5,
+                categoria: 'ejecucion',
+                categoriaEtiqueta: 'En ejecución / Readecuación',
+                titulo: 'Puesta en Valor del Complejo de Piletas "El Sol" – Etapa 1',
+                vecinal: 'Zona Comunal Oeste / Complejo El Sol',
+                ubicacion: 'Bº El Sol, Paraná',
+                expediente: 'Expte. E. 16856/26 (vinculado a Expte. E. 30608/23)',
+                fecha: 'Movimientos hasta 11/12/2026',
+                estado: 'En ejecución / readecuación',
+                estimadoOriginal: 'Campo listo para presupuesto estimado inicial de la Etapa 1',
+                utilizadoImputado: '$123.548.591,03',
+                reservado: '$350.000,00',
+                notaFinanciera: 'Proyecto readecuado para poner en valor las piletas (Etapa 1). Incluye movimiento de suelos/maquinaria, sala de bombas, elevador hidráulico, insumos y mano de obra para preparación y sellado de piletas al 11/12/2026. Nota técnica: verificar marca "sin efecto" en fila principal del expediente.',
+                resumen: 'Recuperación y puesta en valor de la Etapa 1 del Complejo de Piletas "El Sol" con trabajos técnicos y de equipamiento.',
+                fotos: [
+                    rutaFoto('Complejo-el-sol-avance.jpg', 'https://images.unsplash.com/photo-1576013551627-0cc20b96c2a7?auto=format&fit=crop&w=1200&q=80'),
+                    rutaFoto('Complejo-el-sol-avance (2).jpg', 'https://images.unsplash.com/photo-1576013551627-0cc20b96c2a7?auto=format&fit=crop&w=1200&q=80'),
+                    rutaFoto('complejo-el-sol-antes.jpg', 'https://images.unsplash.com/photo-1576013551627-0cc20b96c2a7?auto=format&fit=crop&w=1200&q=80'),
+                    rutaFoto('complejo-el-sol-antes2.jpg', 'https://images.unsplash.com/photo-1576013551627-0cc20b96c2a7?auto=format&fit=crop&w=1200&q=80')
+                ],
+                destacados: [
+                    'Utilizado (Imputado al 10/12/2026): $123.548.591,03',
+                    'Reservado al 10/12/2026: $350.000,00',
+                    'Incluye movimiento de suelos/maquinaria, sala de bombas, elevador hidráulico y sellado de piletas al 11/12/2026',
+                    'Nota interna/técnica: revisar marca "sin efecto" en fila principal del expediente'
+                ]
+            },
+            {
+                id: 6,
+                categoria: 'ejecucion',
+                categoriaEtiqueta: 'En gestión / Insumos',
+                titulo: 'Puesta en Valor SUM Paraná XX – Iniciativa N.º 106',
+                vecinal: 'Barrio Paraná XX',
+                ubicacion: 'Bº Paraná XX, Paraná',
+                expediente: 'Expte. E. 30631/23 / P. 1572/26 — Iniciativa N.º 106',
+                fecha: 'Corte 10/12/2026',
+                estado: 'En gestión / con compra de insumos',
+                estimadoOriginal: '$165.786.913,89',
+                utilizadoImputado: '$13.779.478,78',
+                reservado: '$106.072.344,34',
+                notaFinanciera: 'Monto originalmente estimado de $165.786.913,89. A la fecha de corte se registran $13.779.478,78 utilizados en insumos de construcción, pinturería y ferretería, y $106.072.344,34 reservados.',
+                resumen: 'Avance en la puesta en valor del Salón de Usos Múltiples de Paraná XX con compras de materiales e insumos.',
+                fotos: [
+                    rutaFoto('image3.jpg', 'https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=1200&q=80'),
+                    rutaFoto('image4.jpg', 'https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=1200&q=80')
+                ],
+                destacados: [
+                    'Estimado / referencia previa: $165.786.913,89',
+                    'Utilizado (Imputado al 10/12/2026): $13.779.478,78 (construcción, pinturería y ferretería)',
+                    'Reservado al 10/12/2026: $106.072.344,34'
+                ]
+            },
+            {
+                id: 7,
+                categoria: 'ejecucion',
+                categoriaEtiqueta: 'Readecuación participativa',
+                titulo: 'Iniciativa N.º 60 "Nuestro Sueño" – Polideportivo Barrio Lomas del Sur',
+                vecinal: 'Barrio Lomas del Sur',
+                ubicacion: 'Bº Lomas del Sur, Paraná',
+                expediente: 'Expte. E. 30633/23 — Iniciativa N.º 60 "Nuestro Sueño"',
+                fecha: 'Balance 2026',
+                estado: 'Readecuación participativa para puesta en valor y mejoramiento integral',
+                estimadoOriginal: '$461.834.974,40',
+                utilizadoImputado: 'Espacio listo para cargar lo ejecutado/imputado',
+                reservado: 'A completar según avance',
+                notaFinanciera: 'Monto originalmente estimado de $461.834.974,40. Se encuentra en readecuación participativa para la puesta en valor y mejoramiento integral del Polideportivo.',
+                resumen: 'Readecuación participativa orientada a mejorar de manera integral el Polideportivo de Lomas del Sur junto a la comunidad.',
+                fotos: [
+                    rutaFoto('image6.jpg', 'https://images.unsplash.com/photo-1526232761682-d26e03ac148e?auto=format&fit=crop&w=1200&q=80')
+                ],
+                destacados: [
+                    'Estimado / referencia previa: $461.834.974,40',
+                    'Readecuación participativa para puesta en valor y mejoramiento integral del Polideportivo',
+                    'Espacio listo para actualizar monto ejecutado/imputado'
+                ]
+            },
+            {
+                id: 8,
+                categoria: 'finalizada',
+                categoriaEtiqueta: '100% Ejecución Cumplida',
+                titulo: 'Integración Vial en Barrio Las Rosas (Cordón Cuneta)',
+                vecinal: 'Barrio Las Rosas',
+                ubicacion: 'Bº Las Rosas, Paraná',
+                expediente: 'Expte. E. 25.671/2022 — Daniel Barón S.A.',
+                fecha: 'Proyecto ejecutivo: marzo 2023',
+                estado: '100% de ejecución cumplida según informe de obra',
+                estimadoOriginal: '$294.957.586,91 encabezado / $133.346.085,43 ajustado (marzo 2023)',
+                utilizadoImputado: '100% de ejecución cumplida según informe de obra',
+                reservado: '$0,00 / A confirmar en cierre',
+                notaFinanciera: 'En el encabezado de la ficha figura $294.957.586,91, mientras que el presupuesto oficial ajustado tras el proyecto ejecutivo de marzo de 2023 es de $133.346.085,43.',
+                resumen: 'Obra de integración vial y cordón cuneta con el 100% de ejecución cumplida según el informe técnico de obra.',
+                fotos: [
+                    rutaFoto('cierreeyoparticipo3.png', 'https://images.unsplash.com/photo-1513828583688-c52646db42da?auto=format&fit=crop&w=1200&q=80')
+                ],
+                destacados: [
+                    'Estado: 100% de ejecución cumplida según informe de obra',
+                    'Encabezado de ficha: $294.957.586,91',
+                    'Presupuesto oficial ajustado (marzo 2023): $133.346.085,43'
+                ]
+            },
+            {
+                id: 9,
+                categoria: 'ejecucion',
+                categoriaEtiqueta: 'Obra Vial / Referencia',
+                titulo: 'Cordón Cuneta y Mejorado – Bajada Grande, Barrio Aceitero y Calle H',
+                vecinal: 'Bajada Grande, Barrio Aceitero y Calle H',
+                ubicacion: 'Bajada Grande / Zona Noroeste, Paraná',
+                expediente: 'Expte. E. 25.716/2022 — Demartin Hermanos',
+                fecha: 'Inicio trabajos: febrero 2025',
+                estado: 'Inicio de trabajos en febrero de 2025 (750 m lineales)',
+                estimadoOriginal: '$293.860.754 (monto de referencia)',
+                utilizadoImputado: 'Espacio listo para actualizar al cierre de 2026',
+                reservado: 'A actualizar al cierre de 2026',
+                notaFinanciera: 'Monto de referencia de $293.860.754. Trabajos iniciados en febrero de 2025 sobre 750 metros lineales.',
+                resumen: 'Construcción de cordón cuneta y mejorado vial en 750 metros lineales abarcando Bajada Grande, Barrio Aceitero y Calle H.',
+                fotos: [
+                    rutaFoto('cierreeyoparticipo4.png', 'https://images.unsplash.com/photo-1541888946425-d81bb19240f5?auto=format&fit=crop&w=1200&q=80'),
+                    rutaFoto('cierreeyoparticipo5.png', 'https://images.unsplash.com/photo-1541888946425-d81bb19240f5?auto=format&fit=crop&w=1200&q=80')
+                ],
+                destacados: [
+                    'Monto de referencia: $293.860.754',
+                    'Inicio de trabajos en febrero de 2025 (750 m lineales)',
+                    'Espacio listo para actualizar monto utilizado al cierre de 2026'
+                ]
+            }
+        ];
+
+        const fotoActivaPorObra = {};
+        obrasParticipativas2026.forEach(o => {
+            fotoActivaPorObra[o.id] = 0;
+        });
+
+        let filtroActual = 'todas';
+
+        function escapeHTML(str) {
+            return String(str || '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;');
+        }
+
+        function renderObras() {
+            const contenedor = document.getElementById('contenedor-obras');
+            if (!contenedor) return;
+
+            const filtradas = obrasParticipativas2026.filter(obra => {
+                if (filtroActual === 'todas') return true;
+                return obra.categoria === filtroActual;
+            });
+
+            contenedor.innerHTML = filtradas.map(obra => {
+                const idxFoto = fotoActivaPorObra[obra.id] || 0;
+                const fotoActual = obra.fotos[idxFoto] || obra.fotos[0];
+                const badgeColor = obra.categoria === 'finalizada' ? 'bg-parana-green' : 'bg-parana-magenta';
+
+                const miniaturasHTML = obra.fotos.map((f, idx) => {
+                    const activa = idx === idxFoto ? 'ring-2 ring-parana-green border-parana-green' : 'border-slate-200 opacity-75 hover:opacity-100';
+                    return '<button type="button" onclick="seleccionarFoto(' + obra.id + ', ' + idx + ')" class="w-11 h-11 rounded-lg overflow-hidden border ' + activa + ' shrink-0 bg-slate-100 transition-all" aria-label="Ver foto ' + (idx + 1) + '">' +
+                        '<img src="' + escapeHTML(f.src) + '" onerror="this.onerror=null;this.src=\'' + escapeHTML(f.fallback) + '\';" alt="Miniatura ' + (idx + 1) + '" class="w-full h-full object-cover">' +
+                        '</button>';
+                }).join('');
+
+                return '<article class="bg-white rounded-3xl overflow-hidden border border-slate-200/80 obra-card-shadow flex flex-col justify-between transition-all">' +
+                    '<div>' +
+                        '<div class="relative h-52 bg-slate-100">' +
+                            '<img id="img-obra-' + obra.id + '" src="' + escapeHTML(fotoActual.src) + '" onerror="this.onerror=null;this.src=\'' + escapeHTML(fotoActual.fallback) + '\';" alt="' + escapeHTML(obra.titulo) + '" class="w-full h-full object-cover">' +
+                            '<span class="absolute top-3.5 left-3.5 ' + badgeColor + ' text-white text-xs font-bold px-3 py-1 rounded-full shadow">' + escapeHTML(obra.categoriaEtiqueta) + '</span>' +
+                            '<span class="absolute bottom-3 right-3 bg-slate-950/75 text-white text-[11px] font-semibold px-2.5 py-1 rounded-md">' + escapeHTML(obra.fecha) + '</span>' +
+                        '</div>' +
+                        '<div class="p-5 sm:p-6 space-y-4">' +
+                            '<div class="flex items-center gap-1.5 overflow-x-auto pb-1">' + miniaturasHTML + '</div>' +
+                            '<div>' +
+                                '<div class="text-xs font-bold uppercase tracking-wider text-parana-green">' + escapeHTML(obra.ubicacion) + '</div>' +
+                                '<h3 class="text-lg sm:text-xl font-black text-slate-900 mt-1 leading-snug">' + escapeHTML(obra.titulo) + '</h3>' +
+                                '<p class="text-xs text-slate-500 mt-1">' + escapeHTML(obra.expediente) + '</p>' +
+                            '</div>' +
+                            '<p class="text-sm text-slate-600 leading-relaxed">' + escapeHTML(obra.resumen) + '</p>' +
+                            '<div class="rounded-2xl bg-slate-50 border border-slate-200/80 p-3.5 space-y-2 text-xs">' +
+                                '<div class="flex justify-between gap-2">' +
+                                    '<span class="text-slate-500 font-semibold">Estimado / Ref.:</span>' +
+                                    '<span class="text-slate-900 font-bold text-right">' + escapeHTML(obra.estimadoOriginal) + '</span>' +
+                                '</div>' +
+                                '<div class="flex justify-between gap-2">' +
+                                    '<span class="text-parana-greenDark font-semibold">Utilizado (Imputado):</span>' +
+                                    '<span class="text-parana-greenDark font-extrabold text-right">' + escapeHTML(obra.utilizadoImputado) + '</span>' +
+                                '</div>' +
+                                '<div class="flex justify-between gap-2">' +
+                                    '<span class="text-parana-magentaDark font-semibold">Reservado:</span>' +
+                                    '<span class="text-parana-magentaDark font-bold text-right">' + escapeHTML(obra.reservado) + '</span>' +
+                                '</div>' +
+                            '</div>' +
+                        '</div>' +
+                    '</div>' +
+                    '<div class="px-5 sm:px-6 pb-5 sm:pb-6">' +
+                        '<button type="button" onclick="abrirModal(' + obra.id + ')" class="w-full py-2.5 px-4 rounded-xl bg-slate-900 hover:bg-parana-green text-white text-xs sm:text-sm font-bold transition-colors">' +
+                            'Ver detalle completo y notas' +
+                        '</button>' +
+                    '</div>' +
+                '</article>';
+            }).join('');
+        }
+
+        function seleccionarFoto(obraId, indice) {
+            fotoActivaPorObra[obraId] = indice;
+            renderObras();
+        }
+
+        function abrirModal(obraId) {
+            const obra = obrasParticipativas2026.find(o => o.id === obraId);
+            if (!obra) return;
+
+            const idxFoto = fotoActivaPorObra[obra.id] || 0;
+            const foto = obra.fotos[idxFoto] || obra.fotos[0];
+
+            const modal = document.getElementById('modal-obra');
+            const img = document.getElementById('modal-imagen');
+            img.src = foto.src;
+            img.alt = obra.titulo;
+            img.onerror = function() {
+                this.onerror = null;
+                this.src = foto.fallback;
+            };
+
+            const badge = document.getElementById('modal-badge');
+            badge.textContent = obra.categoriaEtiqueta;
+            badge.className = 'absolute bottom-4 left-4 text-white text-xs font-bold px-3.5 py-1.5 rounded-full shadow ' + (obra.categoria === 'finalizada' ? 'bg-parana-green' : 'bg-parana-magenta');
+
+            document.getElementById('modal-ubicacion').textContent = obra.ubicacion + ' • ' + obra.estado;
+            document.getElementById('modal-titulo').textContent = obra.titulo;
+            document.getElementById('modal-expediente').textContent = obra.expediente;
+            document.getElementById('modal-estimado').textContent = obra.estimadoOriginal;
+            document.getElementById('modal-utilizado').textContent = obra.utilizadoImputado;
+            document.getElementById('modal-reservado').textContent = obra.reservado;
+            document.getElementById('modal-resumen').textContent = obra.resumen;
+            document.getElementById('modal-nota').textContent = obra.notaFinanciera;
+
+            const listaDestacados = document.getElementById('modal-destacados');
+            listaDestacados.innerHTML = obra.destacados.map(item =>
+                '<li class="flex items-start gap-2.5 text-sm text-slate-700">' +
+                    '<span class="text-parana-green font-black mt-0.5">•</span>' +
+                    '<span>' + escapeHTML(item) + '</span>' +
+                '</li>'
+            ).join('');
+
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function cerrarModal() {
+            const modal = document.getElementById('modal-obra');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        document.addEventListener('DOMContentLoaded', function() {
+            renderObras();
+
+            // Carga directa de fotos desde la PC para verlas en la previsualización
+            const inputFotos = document.getElementById('input-fotos-local');
+            const contenedorLocal = document.getElementById('preview-fotos-locales');
+            const gridLocal = document.getElementById('grid-fotos-locales');
+            const btnLimpiar = document.getElementById('limpiar-fotos-locales');
+
+            if (inputFotos && contenedorLocal && gridLocal) {
+                inputFotos.addEventListener('change', function(e) {
+                    const archivos = Array.from(e.target.files || []);
+                    if (!archivos.length) return;
+
+                    gridLocal.innerHTML = '';
+                    archivos.forEach(archivo => {
+                        const urlTemporal = URL.createObjectURL(archivo);
+                        const tarjeta = document.createElement('div');
+                        tarjeta.className = 'bg-white rounded-xl border border-slate-200 p-1.5 shadow-sm';
+
+                        const img = document.createElement('img');
+                        img.src = urlTemporal;
+                        img.alt = archivo.name;
+                        img.className = 'w-full h-24 object-cover rounded-lg bg-slate-100';
+
+                        const caption = document.createElement('div');
+                        caption.className = 'text-[11px] font-semibold text-slate-700 truncate mt-1 px-1';
+                        caption.textContent = archivo.name;
+
+                        tarjeta.appendChild(img);
+                        tarjeta.appendChild(caption);
+                        gridLocal.appendChild(tarjeta);
+                    });
+
+                    contenedorLocal.classList.remove('hidden');
+                });
+            }
+
+            if (btnLimpiar && contenedorLocal && gridLocal && inputFotos) {
+                btnLimpiar.addEventListener('click', function() {
+                    inputFotos.value = '';
+                    gridLocal.innerHTML = '';
+                    contenedorLocal.classList.add('hidden');
+                });
+            }
+
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    filtroActual = this.getAttribute('data-filter');
+                    document.querySelectorAll('.filter-btn').forEach(b => {
+                        b.className = 'filter-btn bg-white hover:bg-slate-100 text-slate-700 border border-slate-200 text-xs sm:text-sm font-semibold px-4 py-2 rounded-full transition-all';
+                    });
+                    this.className = 'filter-btn active-filter bg-parana-green text-white text-xs sm:text-sm font-bold px-4 py-2 rounded-full shadow-sm transition-all';
+                    renderObras();
+                });
+            });
+
+            document.getElementById('cerrar-modal').addEventListener('click', cerrarModal);
+            document.getElementById('modal-obra').addEventListener('click', function(e) {
+                if (e.target === this) cerrarModal();
+            });
+            document.addEventListener('keydown', function(e) {
+                if (e.key === 'Escape') cerrarModal();
+            });
+        });
+    </script>
+</body>
+</html>is.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
     <script>
         tailwind.config = {
             theme: {
