@@ -112,51 +112,48 @@
 
     <!-- PORTADA HERO FULL-SCREEN CON FOTO DE FONDO -->
     <section id="inicio" class="relative min-h-[92vh] pt-20 flex items-center overflow-hidden bg-slate-900">
-        <!-- Imagen de fondo -->
+        <!-- Imagen de fondo limpia sin difuminado -->
         <img 
             src="https://images.unsplash.com/photo-1588714477688-cf28a50e94f7?auto=format&fit=crop&w=1920&q=85" 
             onerror="this.src='https://placehold.co/1920x1080/439A38/FFFFFF?text=Parana+Municipio+2026'"
             alt="Espacio público recuperado en Paraná" 
-            class="absolute inset-0 w-full h-full object-cover object-center scale-105 opacity-75"
+            class="absolute inset-0 w-full h-full object-cover object-center"
         >
-        <!-- Degradado verde institucional -->
-        <div class="absolute inset-0 bg-gradient-to-r from-parana-greenDark/95 via-parana-green/85 to-slate-900/60"></div>
 
         <!-- Onda Magenta decorativa característica de Paraná -->
-        <svg class="absolute bottom-0 left-0 right-0 w-full h-24 sm:h-36 pointer-events-none" viewBox="0 0 1440 160" preserveAspectRatio="none" fill="none">
+        <svg class="absolute bottom-0 left-0 right-0 w-full h-24 sm:h-36 pointer-events-none z-10" viewBox="0 0 1440 160" preserveAspectRatio="none" fill="none">
             <path d="M-40 110C240 20 480 150 780 90C1080 30 1280 110 1480 50" stroke="#B84499" stroke-width="26" stroke-linecap="round"/>
             <path d="M0 160V125C360 155 1080 155 1440 125V160H0Z" fill="#FFFFFF"/>
         </svg>
 
         <!-- Contenido Principal -->
         <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 w-full">
-            <div class="max-w-3xl text-white">
+            <div class="max-w-3xl text-white drop-shadow-[0_2px_10px_rgba(0,0,0,0.65)]">
                 <!-- Etiqueta superior -->
-                <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/15 backdrop-blur-md border border-white/25 text-xs sm:text-sm font-bold tracking-wide uppercase mb-6">
-                    <span class="w-2.5 h-2.5 rounded-full bg-parana-magenta animate-pulse"></span>
-                    <span>Balance de Gestión 2026 • Paraná Municipio</span>
+                <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-parana-green text-white text-xs sm:text-sm font-extrabold tracking-wide uppercase mb-5 shadow-md">
+                    <span>HACIA UNA CIUDAD SOSTENIBLE • BALANCE 2026</span>
                 </div>
 
                 <!-- Título de Impacto -->
-                <h1 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-[1.08] mb-5">
+                <h1 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-[1.08] mb-4">
                     Balance de Gestión 2026 – <span class="inline-block bg-parana-magenta px-4 py-1 rounded-2xl mt-1 shadow-lg">Presupuesto Participativo</span>
                 </h1>
 
-                <p class="text-lg sm:text-2xl font-bold text-white/95 mb-4">
+                <p class="text-lg sm:text-2xl font-bold text-white mb-4">
                     Consolidación de obras, readecuaciones participativas y encuentro comunitario en Paraná
                 </p>
 
-                <p class="text-base sm:text-lg text-white/90 leading-relaxed mb-9 max-w-2xl font-medium">
+                <p class="text-base sm:text-lg text-white leading-relaxed mb-8 max-w-2xl font-medium">
                     “Durante 2026 avanzamos en territorio junto a vecinos, vecinas y jóvenes para transformar iniciativas votadas por la comunidad en espacios públicos más seguros, accesibles y de encuentro.”
                 </p>
 
                 <!-- Botones CTA -->
-                <div class="flex flex-wrap items-center gap-4 pb-12">
+                <div class="flex flex-wrap items-center gap-4 pb-12 drop-shadow-none">
                     <a href="#recorrido-obras" class="px-8 py-4 rounded-full bg-white text-parana-green hover:bg-parana-greenLight font-extrabold text-base transition-all shadow-xl flex items-center gap-2.5">
                         <span>Recorrer las obras 2026</span>
                         <i class="ph-bold ph-arrow-down-right text-parana-magenta text-lg"></i>
                     </a>
-                    <a href="#mapa-obras" class="px-7 py-4 rounded-full bg-white/15 hover:bg-white/25 backdrop-blur-md border border-white/30 text-white font-bold text-base transition-all flex items-center gap-2">
+                    <a href="#mapa-obras" class="px-7 py-4 rounded-full bg-slate-900/80 hover:bg-slate-900 backdrop-blur-sm border border-white/30 text-white font-bold text-base transition-all flex items-center gap-2">
                         <i class="ph-bold ph-map-trifold text-lg"></i>
                         <span>Ver mapa de Paraná</span>
                     </a>
