@@ -39,63 +39,84 @@
         .obra-card-shadow:hover {
             box-shadow: 0 22px 44px -14px rgba(15, 23, 42, 0.18), 0 8px 18px -6px rgba(67, 154, 56, 0.16);
         }
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
     </style>
 </head>
-<body class="bg-slate-50 text-parana-ink font-sans antialiased selection:bg-parana-green selection:text-white">
-
-    <!-- Barra superior de navegación institucional -->
-    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200/80">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
-            <!-- Marca Paraná Municipio -->
-            <a href="#inicio" class="flex items-center gap-2.5 shrink-0">
-                <div class="flex flex-col leading-none">
-                    <span class="text-xl sm:text-2xl font-black tracking-tight text-parana-green">Paraná</span>
-                    <span class="text-[11px] font-semibold text-slate-600 tracking-wide">Municipio</span>
+    <!-- Portada principal con tira panorámica desplazable de fotos reales -->
+    <section id="inicio" class="relative overflow-hidden bg-slate-950">
+        <div class="relative min-h-[560px] sm:min-h-[620px] flex items-center">
+            <!-- Carrusel / tira horizontal desplazable de fotos reales -->
+            <div id="hero-carousel-track" class="absolute inset-0 flex overflow-x-auto snap-x snap-mandatory scroll-smooth no-scrollbar">
+                <!-- Panel 1: Tira combinada #YoParticipoEnComunidad + Cierre + Jardines del Sur + Plaza Primera Junta -->
+                <div class="min-w-full h-full snap-start grid grid-cols-2 md:grid-cols-4 gap-0.5 bg-slate-950 shrink-0">
+                    <div class="relative h-full overflow-hidden">
+                        <img src="fotos/yoparticipo1.jpg" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=900&q=80';" alt="#YoParticipoEnComunidad en escuelas" class="w-full h-full object-cover object-center">
+                        <span class="hidden sm:inline-block absolute top-3 left-3 bg-slate-950/70 text-white text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-md border border-white/15">#YoParticipoEnComunidad</span>
+                    </div>
+                    <div class="relative h-full overflow-hidden">
+                        <img src="fotos/cierreeyoparticipo1.png" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1511632765486-a01980e01a18?auto=format&fit=crop&w=900&q=80';" alt="Encuentro de cierre en Sala Mayo" class="w-full h-full object-cover object-center">
+                        <span class="hidden sm:inline-block absolute top-3 left-3 bg-slate-950/70 text-white text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-md border border-white/15">Cierre Sala Mayo</span>
+                    </div>
+                    <div class="relative h-full overflow-hidden">
+                        <img src="fotos/jardines-del-sur0.jpg" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1546519638-68e109498ffc?auto=format&fit=crop&w=900&q=80';" alt="Playón Multideportivo Jardines del Sur" class="w-full h-full object-cover object-center">
+                        <span class="hidden sm:inline-block absolute top-3 left-3 bg-slate-950/70 text-white text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-md border border-white/15">Playón Jardines del Sur</span>
+                    </div>
+                    <div class="relative h-full overflow-hidden">
+                        <img src="fotos/plazaprimerajunta1.jpg" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1585320806297-9794b3e4eeae?auto=format&fit=crop&w=900&q=80';" alt="Plaza Primera Junta Mariano Moreno" class="w-full h-full object-cover object-center">
+                        <span class="hidden sm:inline-block absolute top-3 left-3 bg-slate-950/70 text-white text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-md border border-white/15">Plaza Primera Junta</span>
+                    </div>
                 </div>
-                <svg class="w-5 h-5 text-parana-green -mt-2" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                    <path d="M12 2C9.5 6.5 6 9.5 6 13.5C6 16.8 8.7 19.5 12 19.5C15.3 19.5 18 16.8 18 13.5C18 9.5 14.5 6.5 12 2Z" opacity="0.85"/>
-                </svg>
-            </a>
 
-            <!-- Enlaces de navegación -->
-            <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-slate-700">
-                <a href="#inicio" class="hover:text-parana-green transition-colors">Inicio</a>
-                <a href="#balance-2026" class="hover:text-parana-green transition-colors">Balance 2026</a>
-                <a href="#obras-ejecutadas" class="hover:text-parana-green transition-colors">Obras e Iniciativas</a>
-                <a href="#programas-ejes" class="hover:text-parana-green transition-colors">Programas y Ejes</a>
-            </nav>
-
-            <!-- Acciones derechas -->
-            <div class="flex items-center gap-3 sm:gap-4 shrink-0">
-                <div class="hidden sm:flex flex-col items-end leading-none select-none">
-                    <span class="text-[10px] font-extrabold tracking-widest text-slate-800 uppercase">PARANÁ</span>
-                    <svg class="w-11 h-3 text-sky-500 mt-0.5" viewBox="0 0 48 12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
-                        <path d="M2 3C8 1 14 5 20 3C26 1 32 5 38 3C41 2 44 2.5 46 3"/>
-                        <path d="M2 8C8 6 14 10 20 8C26 6 32 10 38 8C41 7 44 7.5 46 8"/>
-                    </svg>
+                <!-- Panel 2: Tira combinada Cierre + Talleres + Puerto Viejo + VICOER -->
+                <div class="min-w-full h-full snap-start grid grid-cols-2 md:grid-cols-4 gap-0.5 bg-slate-950 shrink-0">
+                    <div class="relative h-full overflow-hidden">
+                        <img src="fotos/cierreeyoparticipo2.png" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1523580494863-6f3031224c94?auto=format&fit=crop&w=900&q=80';" alt="Encuentro juvenil Presupuesto Participativo" class="w-full h-full object-cover object-center">
+                        <span class="hidden sm:inline-block absolute top-3 left-3 bg-slate-950/70 text-white text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-md border border-white/15">Encuentro Juvenil</span>
+                    </div>
+                    <div class="relative h-full overflow-hidden">
+                        <img src="fotos/yoparticipo2.png" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=900&q=80';" alt="Talleres en escuelas secundarias" class="w-full h-full object-cover object-center">
+                        <span class="hidden sm:inline-block absolute top-3 left-3 bg-slate-950/70 text-white text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-md border border-white/15">Talleres en Escuelas</span>
+                    </div>
+                    <div class="relative h-full overflow-hidden">
+                        <img src="fotos/puertoviejo1.jpg" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1519331379826-f10be5486c6f?auto=format&fit=crop&w=900&q=80';" alt="Mejora de Espacio Público Puerto Viejo" class="w-full h-full object-cover object-center">
+                        <span class="hidden sm:inline-block absolute top-3 left-3 bg-slate-950/70 text-white text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-md border border-white/15">Bº Puerto Viejo</span>
+                    </div>
+                    <div class="relative h-full overflow-hidden">
+                        <img src="fotos/Vicoer1.jpg" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1581094794329-c8112a89af12?auto=format&fit=crop&w=900&q=80';" alt="Obras Zona Este y Sureste VICOER" class="w-full h-full object-cover object-center">
+                        <span class="hidden sm:inline-block absolute top-3 left-3 bg-slate-950/70 text-white text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-md border border-white/15">Zona Este y Sureste</span>
+                    </div>
                 </div>
-                <a href="#obras-ejecutadas" class="inline-flex items-center gap-1.5 bg-parana-green hover:bg-parana-greenDark text-white text-xs sm:text-sm font-semibold px-4 py-2 rounded-full shadow-sm transition-all active:scale-95">
-                    <span>Ver Obras</span>
-                    <span aria-hidden="true">↓</span>
-                </a>
+
+                <!-- Panel 3: Tira combinada Jardines del Sur + Complejo El Sol + Nomenclatura + Plaza Primera Junta -->
+                <div class="min-w-full h-full snap-start grid grid-cols-2 md:grid-cols-4 gap-0.5 bg-slate-950 shrink-0">
+                    <div class="relative h-full overflow-hidden">
+                        <img src="fotos/jardines-del-sur-1.jpg" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1546519638-68e109498ffc?auto=format&fit=crop&w=900&q=80';" alt="Vecinos en Playón Jardines del Sur" class="w-full h-full object-cover object-center">
+                        <span class="hidden sm:inline-block absolute top-3 left-3 bg-slate-950/70 text-white text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-md border border-white/15">Comunidad Jardines del Sur</span>
+                    </div>
+                    <div class="relative h-full overflow-hidden">
+                        <img src="fotos/Complejo-el-sol-avance.jpg" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1576013551627-0cc20b96c2a7?auto=format&fit=crop&w=900&q=80';" alt="Complejo de Piletas El Sol" class="w-full h-full object-cover object-center">
+                        <span class="hidden sm:inline-block absolute top-3 left-3 bg-slate-950/70 text-white text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-md border border-white/15">Complejo El Sol</span>
+                    </div>
+                    <div class="relative h-full overflow-hidden">
+                        <img src="fotos/nomenclatura1.jpg" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1519331379826-f10be5486c6f?auto=format&fit=crop&w=900&q=80';" alt="Elegí el Nombre" class="w-full h-full object-cover object-center">
+                        <span class="hidden sm:inline-block absolute top-3 left-3 bg-slate-950/70 text-white text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-md border border-white/15">Elegí el Nombre</span>
+                    </div>
+                    <div class="relative h-full overflow-hidden">
+                        <img src="fotos/plazaprimerajunta4.jpg" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1585320806297-9794b3e4eeae?auto=format&fit=crop&w=900&q=80';" alt="Inauguración Plaza Primera Junta" class="w-full h-full object-cover object-center">
+                        <span class="hidden sm:inline-block absolute top-3 left-3 bg-slate-950/70 text-white text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-md border border-white/15">Mariano Moreno</span>
+                    </div>
+                </div>
             </div>
-        </div>
-    </header>
-
-    <!-- Portada principal sin difuminado sobre la foto -->
-    <section id="inicio" class="relative overflow-hidden bg-slate-900">
-        <div class="relative min-h-[540px] sm:min-h-[590px] flex items-center">
-            <!-- Imagen principal limpia, sin capas de color difuminado encima -->
-            <img
-                src="https://images.unsplash.com/photo-1500534314209-a25ddb2bd429?auto=format&fit=crop&w=1920&q=85"
-                onerror="this.onerror=null;this.src='https://placehold.co/1920x900/1E293B/FFFFFF?text=Parana+Presupuesto+Participativo+2026';"
-                alt="Paisaje natural y espacios verdes de Paraná"
-                class="absolute inset-0 w-full h-full object-cover object-center"
-            >
 
             <!-- Contenido de portada con etiquetas sólidas de alto contraste -->
-            <div class="relative z-10 max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-14 sm:py-20">
-                <div class="max-w-3xl space-y-4">
+            <div class="relative z-10 max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-14 sm:py-20 pointer-events-none">
+                <div class="max-w-3xl space-y-4 pointer-events-auto">
                     <div class="inline-flex items-center gap-2 bg-parana-green text-white text-xs sm:text-sm font-bold px-3.5 py-1.5 rounded-md shadow">
                         <span>BALANCE DE GESTIÓN 2026 • PRESUPUESTO PARTICIPATIVO</span>
                     </div>
@@ -119,7 +140,7 @@
                         </span>
                     </div>
 
-                    <div class="bg-slate-950/75 text-white p-4 rounded-xl max-w-2xl border border-white/15">
+                    <div class="bg-slate-950/80 text-white p-4 rounded-xl max-w-2xl border border-white/15">
                         <p class="text-sm sm:text-base leading-relaxed font-medium">
                             Durante 2026 avanzamos en territorio junto a vecinos, vecinas y jóvenes para transformar iniciativas votadas por la comunidad en espacios públicos más seguros, accesibles y de encuentro.
                         </p>
@@ -130,11 +151,26 @@
                             <span>Recorrer las obras 2026</span>
                             <span aria-hidden="true">↗</span>
                         </a>
-                        <a href="#balance-2026" class="inline-flex items-center gap-2 bg-slate-900/85 hover:bg-slate-900 text-white font-semibold text-sm px-5 py-3 rounded-full border border-white/25 transition-all">
+                        <a href="#balance-2026" class="inline-flex items-center gap-2 bg-slate-900/90 hover:bg-slate-900 text-white font-semibold text-sm px-5 py-3 rounded-full border border-white/25 transition-all">
                             <span>Ver balance y libro de cuentas</span>
                         </a>
                     </div>
                 </div>
+            </div>
+
+            <!-- Controles para desplazar las tiras de fotos de portada -->
+            <div class="absolute bottom-14 sm:bottom-20 right-4 sm:right-8 z-20 flex items-center gap-2 bg-slate-950/80 backdrop-blur-sm px-3 py-1.5 rounded-full border border-white/20">
+                <button type="button" id="hero-prev" aria-label="Anterior tira de fotos" class="w-7 h-7 rounded-full bg-white/15 hover:bg-parana-green text-white font-bold text-sm flex items-center justify-center transition-colors">
+                    ‹
+                </button>
+                <div class="flex items-center gap-1.5 px-1" id="hero-dots">
+                    <button type="button" data-slide="0" aria-label="Vista 1" class="hero-dot w-2.5 h-2.5 rounded-full bg-parana-green transition-all"></button>
+                    <button type="button" data-slide="1" aria-label="Vista 2" class="hero-dot w-2.5 h-2.5 rounded-full bg-white/40 hover:bg-white/75 transition-all"></button>
+                    <button type="button" data-slide="2" aria-label="Vista 3" class="hero-dot w-2.5 h-2.5 rounded-full bg-white/40 hover:bg-white/75 transition-all"></button>
+                </div>
+                <button type="button" id="hero-next" aria-label="Siguiente tira de fotos" class="w-7 h-7 rounded-full bg-white/15 hover:bg-parana-green text-white font-bold text-sm flex items-center justify-center transition-colors">
+                    ›
+                </button>
             </div>
 
             <!-- Onda decorativa inferior en magenta -->
@@ -885,6 +921,50 @@
 
         document.addEventListener('DOMContentLoaded', function() {
             renderObras();
+
+            // Control del carrusel panorámico desplazable de portada
+            const heroTrack = document.getElementById('hero-carousel-track');
+            const heroDots = document.querySelectorAll('.hero-dot');
+            const heroPrev = document.getElementById('hero-prev');
+            const heroNext = document.getElementById('hero-next');
+            let heroSlideActual = 0;
+            const totalHeroSlides = 3;
+
+            function irASlideHero(indice) {
+                if (!heroTrack) return;
+                heroSlideActual = (indice + totalHeroSlides) % totalHeroSlides;
+                heroTrack.scrollTo({
+                    left: heroTrack.clientWidth * heroSlideActual,
+                    behavior: 'smooth'
+                });
+                actualizarDotsHero();
+            }
+
+            function actualizarDotsHero() {
+                heroDots.forEach((dot, i) => {
+                    dot.className = i === heroSlideActual
+                        ? 'hero-dot w-5 h-2.5 rounded-full bg-parana-green transition-all'
+                        : 'hero-dot w-2.5 h-2.5 rounded-full bg-white/40 hover:bg-white/75 transition-all';
+                });
+            }
+
+            if (heroPrev && heroNext && heroTrack) {
+                heroPrev.addEventListener('click', () => irASlideHero(heroSlideActual - 1));
+                heroNext.addEventListener('click', () => irASlideHero(heroSlideActual + 1));
+                heroDots.forEach(dot => {
+                    dot.addEventListener('click', () => {
+                        irASlideHero(Number(dot.getAttribute('data-slide')) || 0);
+                    });
+                });
+                heroTrack.addEventListener('scroll', () => {
+                    if (!heroTrack.clientWidth) return;
+                    const idx = Math.round(heroTrack.scrollLeft / heroTrack.clientWidth);
+                    if (idx !== heroSlideActual && idx >= 0 && idx < totalHeroSlides) {
+                        heroSlideActual = idx;
+                        actualizarDotsHero();
+                    }
+                });
+            }
 
             document.querySelectorAll('.filter-btn').forEach(btn => {
                 btn.addEventListener('click', function() {
