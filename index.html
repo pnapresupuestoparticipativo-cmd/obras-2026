@@ -81,6 +81,26 @@ section{padding:48px 0;position:relative}
 .sep{display:flex;align-items:center;gap:14px;margin:0 auto 20px;color:var(--mute);font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
 .sep:before,.sep:after{content:"";height:1px;flex:1;background:linear-gradient(90deg,transparent,color-mix(in srgb,var(--bcol,var(--acc)) 35%,var(--line)),transparent)}
 .sep span{padding:4px 12px;border-radius:99px;background:#fff;border:1px solid color-mix(in srgb,var(--bcol,var(--acc)) 35%,var(--line));color:var(--bdark,color-mix(in srgb,var(--acc) 80%,#000))}
+/* grilla de obras finalizadas de ediciones anteriores (2015 y 2022) */
+.hist-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:20px;padding-bottom:18px}
+.hcard{background:var(--glass);border:1px solid color-mix(in srgb,var(--bcol) 28%,var(--line));border-radius:22px;padding:22px;backdrop-filter:blur(12px);box-shadow:0 14px 32px -20px color-mix(in srgb,var(--bcol) 40%,transparent);display:flex;flex-direction:column;justify-content:space-between;gap:14px;opacity:0;transform:translateY(18px);transition:opacity .65s ease,transform .65s cubic-bezier(.2,.8,.2,1),box-shadow .3s}
+.hcard.vis-on{opacity:1;transform:none}
+.hcard:hover{box-shadow:0 20px 40px -18px color-mix(in srgb,var(--bcol) 48%,transparent)}
+.hcard-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px}
+.hcard-ed{font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;padding:4px 11px;border-radius:99px;background:#fff;border:1px solid color-mix(in srgb,var(--bcol) 40%,var(--line));color:var(--bdark)}
+.hcard-st{font-size:11px;font-weight:700;padding:4px 11px;border-radius:99px;background:var(--bg2);border:1px solid color-mix(in srgb,var(--g) 40%,transparent);color:var(--gd)}
+.hcard h3{font-size:1.18rem;margin:6px 0 4px}
+.hcard-ub{font-size:.86rem;color:var(--mute);line-height:1.45}
+.hcard-box{background:rgba(255,255,255,.72);border:1px solid var(--line);border-radius:15px;padding:12px 14px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px}
+.hcard-box small{font-size:.78rem;color:var(--mute)}
+.hcard-box b{font:700 1.02rem/1.2 Unbounded,sans-serif;color:var(--bdark);white-space:nowrap}
+.hcard-det{border-top:1px dashed color-mix(in srgb,var(--bcol) 30%,var(--line));padding-top:12px;font-size:.88rem;color:var(--ink)}
+.hcard-det summary{cursor:pointer;font-weight:700;color:var(--bdark);list-style:none;display:flex;align-items:center;justify-content:space-between;user-select:none}
+.hcard-det summary::-webkit-details-marker{display:none}
+.hcard-det summary:after{content:"+";font-size:1.15rem;line-height:1;width:24px;height:24px;border-radius:50%;background:#fff;border:1px solid color-mix(in srgb,var(--bcol) 35%,var(--line));display:grid;place-items:center;transition:.25s}
+.hcard-det[open] summary:after{content:"−";background:var(--bcol);color:#fff;border-color:var(--bcol)}
+.hcard-dl{display:grid;gap:8px;margin-top:12px;font-size:.85rem;line-height:1.5;color:var(--mute)}
+.hcard-dl div b{color:var(--ink)}
 /* capítulos */
 .chap{padding:26px 0;position:relative}
 .chap+.chap{border-top:1px dashed color-mix(in srgb,var(--bcol) 28%,transparent)}
@@ -134,7 +154,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:20px;justify-content:space-between;
 @keyframes pop{from{transform:scale(.9);opacity:0}}
 #lb button{position:absolute;top:18px;right:22px;font-size:26px;color:#fff;background:none;border:0;cursor:pointer}
 #glow{position:fixed;width:340px;height:340px;border-radius:50%;pointer-events:none;z-index:-1;background:radial-gradient(circle,color-mix(in srgb,var(--acc) 18%,transparent),transparent 65%);transform:translate(-50%,-50%);left:-999px;top:-999px}
-@media(max-width:1040px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:1040px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.hist-grid{grid-template-columns:1fr}}
 @media(max-width:860px){.pn{grid-template-columns:repeat(2,1fr)}.pn figcaption{display:none}.ctl{right:12px;bottom:88px}.wrap{padding:0 18px}#rail{display:none}.band{padding:32px 0 16px}.chap{padding:22px 0}.chap .in{grid-template-columns:1fr;gap:14px}.vis{position:relative;top:0}.stage{max-height:38vh}.txt{padding:6px 0}section{padding:38px 0}}
 @media(max-width:540px){.kpis{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important;animation-delay:0s!important;transition-duration:.01s!important}}
@@ -219,16 +239,81 @@ const ETAPAS=[
     {n:'SUM Paraná XX',cat:'En gestión',t:'Puesta en Valor SUM Paraná XX (Iniciativa N.º 106)',pl:'Bº Paraná XX',ex:'Expte. E. 30631/23 / P. 1572/26',est:165786913.89,u:13779478.78,r:106072344.34,tx:'Avance en la puesta en valor del Salón de Usos Múltiples con compras de materiales e insumos.',nt:'Utilizado en insumos de construcción, pinturería y ferretería (corte al 10/12/2026).',f:['image3.jpg','image4.jpg'],pt:['En gestión, con compra de insumos','Estimado inicial: $165.786.913,89']},
     {n:'Lomas del Sur',cat:'Readecuación',t:'Polideportivo Lomas del Sur (Iniciativa N.º 60 "Nuestro Sueño")',pl:'Bº Lomas del Sur',ex:'Expte. E. 30633/23',est:461834974.40,u:null,r:null,tx:'Readecuación participativa para mejorar de manera integral el Polideportivo junto a la comunidad.',nt:'Estimado inicial de $461.834.974,40. Monto ejecutado e imputado por actualizar según avance.',f:['image6.jpg'],pt:['Readecuación participativa','Estimado inicial: $461.834.974,40']}
   ]
-},
-{
-  id:'etapa-prev',c:'b',tag:'Etapa 03 · Continuidad 2024 – 2025',
-  titulo:'Obras inauguradas y ejecutadas en 2024 – 2025',
-  desc:'Antecedentes de integración vial y cordón cuneta desarrollados en etapas previas del programa.',
-  obras:[
-    {n:'Las Rosas',cat:'Inaugurada / 100%',t:'Integración Vial en Barrio Las Rosas (Cordón Cuneta)',pl:'Bº Las Rosas',ex:'Expte. E. 25.671/2022 — Daniel Barón S.A.',est:133346085.43,u:null,r:null,tx:'Integración vial y cordón cuneta con el 100% de ejecución cumplida según el informe técnico de obra.',nt:'Presupuesto oficial ajustado tras el proyecto ejecutivo de marzo de 2023 ($133.346.085,43; ficha de encabezado $294.957.586,91).',f:['cierreeyoparticipo3.png'],pt:['100% de ejecución cumplida','Proyecto ejecutivo: marzo 2023']},
-    {n:'Bajada Grande',cat:'Ejecutada 2025',t:'Cordón Cuneta y Mejorado – Bajada Grande, Barrio Aceitero y Calle H',pl:'Bajada Grande / Zona Noroeste',ex:'Expte. E. 25.716/2022 — Demartin Hermanos',est:293860754,u:null,r:null,tx:'Cordón cuneta y mejorado vial en 750 metros lineales, con trabajos iniciados en febrero de 2025.',nt:'Monto de referencia de expediente ($293.860.754,00).',f:['cierreeyoparticipo4.png','cierreeyoparticipo5.png'],pt:['Inicio de trabajos: febrero 2025','750 m lineales de cordón cuneta y mejorado']}
-  ]
 }
+];
+const OBRAS_ANT=[
+  {
+    t:'Refacción Centro Comunitario San Roque',
+    ed:'Edición 2015 · Expte. N.º 33711/2023',
+    pl:'Bº San Roque (ref. Fe y Esperanza) — Zona Central',
+    ub:'Vicente del Castillo N.º 96, entre Av. Francisco Ramírez y Brasil.',
+    monto:'$162.656.201,63',
+    mref:'Presupuesto registrado',
+    st:'Finalizada (100%)',
+    prop:'Paula Orzuza (Presidenta Vecinal)',
+    ejec:'Refacción y puesta en valor del centro comunitario, con intervención de la Subsecretaría de Planificación y la Dirección de Proyectos de Construcciones (iniciativa ganadora con 89 votos).',
+    comp:'Obra finalizada al 100% de ejecución.'
+  },
+  {
+    t:'Cordón Cuneta Zona Vecinal Las Rosas',
+    ed:'Edición 2022 · Expte. N.º 25671/2022',
+    pl:'Bº Las Rosas — Zona Comunal Este',
+    ub:'Sector de calle Almafuerte y calle Francia (~16 cuadras / 1.500–1.600 m de cordón cuneta).',
+    monto:'$294.957.586,91',
+    mref:'Presupuesto registrado',
+    st:'Finalizada',
+    prop:'Sandra Bechelli · Empresa Daniel Barón S.A. (Decreto N.º 3343 del 15/10/2023)',
+    ejec:'Ejecución de aproximadamente 16 cuadras (1.500 a 1.600 metros) de cordón cuneta con seguimiento técnico de la Dirección de Hidráulica (desde el 11/04/2024).',
+    comp:'Ejecución de badenes en sectores críticos, conductos pluviales complementarios y articulación por esfuerzo compartido con vecinos para conexiones de agua potable en calle Londero.'
+  },
+  {
+    t:'Salón Comunitario Ángel Puntín (SUM «Sueño Cumplido»)',
+    ed:'Edición 2022 · Expte. N.º 25659/2022',
+    pl:'Bº Ángel Puntín / sector 20 de Junio — Zona Comunal Sureste',
+    ub:'Calle Aguaribay y 1346.',
+    monto:'$206.555.280,06',
+    mref:'Presupuesto ejecutado registrado',
+    st:'Finalizada',
+    prop:'Comunidad Bº Ángel Puntín / 20 de Junio',
+    ejec:'Construcción de salón comunitario ejecutada con intervención de la Dirección de Proyectos y Construcción de Obras Urbanas (desde el 23/10/2024).',
+    comp:'Registrado en planilla de seguimiento como «Salón Comunitario Ángel Puntín» y referenciado en el informe de gestión como SUM «Sueño Cumplido» – Barrio 20 de Junio.'
+  },
+  {
+    t:'Cordón Cuneta Barrio Aceitero',
+    ed:'Edición 2022 · Expte. N.º 25716/2022',
+    pl:'Bº Aceitero / Bajada Grande — Zona Comunal Noroeste',
+    ub:'Bajada Grande, Calle H / Barrio Aceitero (750 m de cordón cuneta ejecutados).',
+    monto:'$293.860.754,00',
+    mref:'Presupuesto registrado (a enero de 2025)',
+    st:'Finalizada',
+    prop:'Gastón Alfredo Barrera · Empresa De Martín',
+    ejec:'Ejecución de 750 metros lineales de cordón cuneta con intervención de la Dirección de Hidráulica (desde el 07/02/2025) e inicio de obra registrado el 18/02/2025.',
+    comp:'Relevamientos domiciliarios para resguardar pozos ciegos y conexiones cloacales, badenes y conductos pluviales, y recuperación del predio comunitario «El Prado de la Cruz» (limpieza, nivelación y colocación de contenedor).'
+  },
+  {
+    t:'Construir Dignidad – Extensión Red de Agua Potable',
+    ed:'Edición 2022 · Expte. N.º 16972/2022',
+    pl:'Bº San Martín — Zona Comunal Oeste',
+    ub:'Sector Ameghino y Palestina (tareas en calle Eleanor Crespo · 3.000 m de red y 240 conexiones).',
+    monto:'$299.275.823,46',
+    mref:'Presupuesto registrado (a junio de 2024)',
+    st:'Finalizada',
+    prop:'Roberto Gómez · Subsecretaría de Infraestructura (reg. 01/08/2024 · pase 14/10/2024)',
+    ejec:'Ampliación de la red de agua potable que alcanzó 3.000 metros de nuevas cañerías y 240 conexiones domiciliarias (ampliadas respecto de las ~100 previstas originalmente).',
+    comp:'Instalación de una bomba de refuerzo sobre calle Ameghino junto a Obras Sanitarias para mejorar la presión, además de poda e iluminación en el entorno de la Parroquia Nuestra Señora de Guadalupe.'
+  },
+  {
+    t:'Técnicas Barrio Villa María – Pavimentación',
+    ed:'Edición 2022 · Expte. N.º 20320/2022',
+    pl:'Bº Villa María — Zona Comunal Oeste',
+    ub:'Calle Estado de Palestina entre Cura Gil Obligado y Arroyo Antoñico (310 m de pavimentación).',
+    monto:'$348.827.085,96',
+    mref:'Presupuesto registrado (a enero de 2024)',
+    st:'Finalizada',
+    prop:'José Alberto Silva · Dirección de Vialidad Urbana (lic. 26/11/2024 · pase 27/03/2025)',
+    ejec:'Pavimentación de 310 metros de infraestructura vial sobre calle Estado de Palestina entre Cura Gil Obligado y Arroyo Antoñico.',
+    comp:'Relevamiento de conexiones frentistas y líneas municipales, drenes pluviales y entubados, refuerzo de luminarias, articulaciones cloacales, consolidación de barranca y canalización pluvial (nota 26/09/2025) y operativos de Salud Animal.'
+  }
 ];
 const $=(s,e=document)=>e.querySelector(s),$$=(s,e=document)=>[...e.querySelectorAll(s)];
 const money=v=>'$'+v.toLocaleString('es-AR',{minimumFractionDigits:2,maximumFractionDigits:2});
@@ -273,8 +358,36 @@ $('#obras').innerHTML=ETAPAS.map(et=>`<div class="band band-${et.c}" id="${et.id
     <p class="note">${o.nt}</p></div>
     <ul class="pts">${o.pt.map(p=>`<li>${p}</li>`).join('')}</ul></div></div></div></section>`;
   }).join('')}
-</div>`).join('');
-railItems.push(['otras','Otras'],['programas','Programas']);
+</div>`).join('')+`<div class="band band-b" id="etapa-prev" data-c="b">
+  <div class="wrap band-hd">
+    <div class="band-top"><span class="badge"><i></i>Etapa 03 · Ediciones 2015 y 2022</span><span class="band-cnt">6 obras finalizadas</span></div>
+    <h2>Obras realizadas de ediciones anteriores (2015 y 2022)</h2>
+    <p>En el marco del Régimen de Presupuesto Participativo de la Municipalidad de Paraná, y conforme a los lineamientos de continuidad y ejecución gradual establecidos en la normativa vigente, se concretaron obras seleccionadas en las ediciones 2015 y 2022. Estas intervenciones abarcaron infraestructura vial, saneamiento, pavimentación y equipamiento comunitario en distintos barrios de la ciudad, acompañadas en muchos casos por mejoras complementarias surgidas del trabajo territorial junto a vecinos y áreas municipales.</p>
+  </div>
+  <div class="wrap">
+    <div class="sep"><span>Continuidad institucional · Ficha técnica de las 6 obras</span></div>
+    <div class="hist-grid">
+      ${OBRAS_ANT.map((a,k)=>`<article class="hcard">
+        <div>
+          <div class="hcard-top"><span class="hcard-ed">0${k+1} · ${a.ed}</span><span class="hcard-st">${a.st}</span></div>
+          <span class="place" style="margin-top:10px">${a.pl}</span>
+          <h3>${a.t}</h3>
+          <p class="hcard-ub">${a.ub}</p>
+        </div>
+        <div class="hcard-box"><small>${a.mref}</small><b>${a.monto}</b></div>
+        <details class="hcard-det">
+          <summary>Ver ficha técnica completa y mejoras</summary>
+          <div class="hcard-dl">
+            <div><b>Proponente / Gestión:</b> ${a.prop}</div>
+            <div><b>Intervención y ejecución:</b> ${a.ejec}</div>
+            <div><b>Mejoras complementarias y observaciones:</b> ${a.comp}</div>
+          </div>
+        </details>
+      </article>`).join('')}
+    </div>
+  </div>
+</div>`;
+railItems.push(['etapa-prev','Ed. 2015–2022'],['otras','Otras'],['programas','Programas']);
 $('#rail').innerHTML=railItems.map(([id,n])=>`<a href="#${id}" data-t="${id}" aria-label="${n}"><span>${n}</span></a>`).join('');
 // progreso, cursor
 const bar=$('#bar'),glow=$('#glow'),root=document.documentElement;
@@ -287,13 +400,13 @@ const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return
  e.target.classList.add('vis-on');
  $$('[data-w]',e.target).forEach(b=>b.style.width=b.dataset.w+'%');
  $$('[data-n]',e.target).forEach(count);io.unobserve(e.target)}),{threshold:.18});
-$$('#balance,.chap').forEach(s=>io.observe(s));
+$$('#balance,.chap,.hcard').forEach(s=>io.observe(s));
 // capítulo activo: cambia color de acento y riel
 const rails=$$('#rail a'),acc={g:'#439A38',m:'#A3238E',b:'#0284C7'};
 const act=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;
  rails.forEach(a=>a.classList.toggle('on',a.dataset.t===e.target.id));
  root.style.setProperty('--acc',e.target.dataset.c?acc[e.target.dataset.c]:'#439A38')}),{rootMargin:'-35% 0px -45% 0px'});
-$$('#balance,.chap,#otras,#programas').forEach(s=>act.observe(s));
+$$('#balance,.chap,#etapa-prev,#otras,#programas').forEach(s=>act.observe(s));
 // galerías: pasan solas cuando la obra está en pantalla
 $$('.chap').forEach(s=>{const st=$('.stage',s),im=$$('img',st),th=$$('.thumbs button',s);let k=0,tm=null,vis=false;
  const go=n=>{k=(n+im.length)%im.length;im.forEach((x,j)=>x.classList.toggle('on',j===k));th.forEach((b,j)=>b.classList.toggle('on',j===k))};
