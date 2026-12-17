@@ -8,35 +8,46 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;900&family=Figtree:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#f8faf9;--bg2:#eef6ee;--ink:#0F172A;--mute:#52627a;--g:#439A38;--gd:#2F7526;--m:#A3238E;--md:#7D176C;--b:#0284C7;--bd:#0369A1;--acc:var(--g);--line:rgba(15,23,42,.1);--glass:rgba(255,255,255,.82)}
+:root{--bg:#fff;--bg2:#f3f8f2;--ink:#0F172A;--mute:#52627a;--g:#439A38;--gd:#2F7526;--m:#A3238E;--md:#7D176C;--b:#0284c7;--bd:#0369a1;--acc:var(--g);--line:rgba(15,23,42,.1);--glass:rgba(255,255,255,.78)}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
-body{background:var(--bg);color:var(--ink);font:400 16px/1.6 Figtree,system-ui,sans-serif;overflow-x:hidden}
+body{background:var(--bg);color:var(--ink);font:400 16px/1.6 Figtree,system-ui,sans-serif;overflow-x:hidden;transition:--acc .6s}
 h1,h2,h3,.disp{font-family:Unbounded,sans-serif;line-height:1.12;letter-spacing:-.02em}
 a{color:inherit}
 :focus-visible{outline:2px solid var(--acc);outline-offset:3px}
-/* fondo vivo con halos flotantes y trama arquitectónica */
-.aurora{position:fixed;inset:0;z-index:-2;background:radial-gradient(55vmax 45vmax at var(--mx,70%) var(--my,15%),color-mix(in srgb,var(--acc) 14%,transparent),transparent 62%),linear-gradient(180deg,#f5faf6 0%,#ffffff 45%,#fdf6fc 100%);overflow:hidden}
-.aurora:before,.aurora:after{content:"";position:absolute;border-radius:50%;filter:blur(70px);opacity:.38;animation:drift 16s ease-in-out infinite alternate;pointer-events:none}
-.aurora:before{width:44vmax;height:44vmax;background:radial-gradient(circle,rgba(67,154,56,.26),transparent 70%);top:12%;left:-8%}
-.aurora:after{width:40vmax;height:40vmax;background:radial-gradient(circle,rgba(163,35,142,.22),transparent 70%);bottom:8%;right:-6%;animation-delay:-8s}
-@keyframes drift{0%{transform:translate(0,0) scale(1)}100%{transform:translate(5vw,-4vh) scale(1.12)}}
-.grid{position:fixed;inset:0;z-index:-1;background-image:radial-gradient(color-mix(in srgb,var(--acc) 22%,rgba(15,23,42,.12)) 1.25px,transparent 1.25px);background-size:28px 28px;opacity:.55;transition:background-image .6s}
-#bar{position:fixed;top:0;left:0;height:4px;width:100%;transform-origin:0;transform:scaleX(0);background:linear-gradient(90deg,var(--g),var(--m),var(--b));z-index:90}
+/* fondo vivo con halos en movimiento */
+.aurora{position:fixed;inset:0;z-index:-2;background:radial-gradient(60vmax 50vmax at var(--mx,70%) var(--my,10%),color-mix(in srgb,var(--acc) 10%,transparent),transparent 62%),radial-gradient(45vmax 45vmax at 10% 90%,rgba(163,35,142,.08),transparent 60%),radial-gradient(40vmax 40vmax at 90% 20%,rgba(67,154,56,.07),transparent 60%),#fff}
+.aurora:before,.aurora:after{content:"";position:fixed;width:46vmax;height:46vmax;border-radius:50%;filter:blur(70px);opacity:.22;pointer-events:none;animation:drift 18s ease-in-out infinite alternate}
+.aurora:before{background:var(--g);top:-12vmax;left:-10vmax}
+.aurora:after{background:var(--m);bottom:-14vmax;right:-10vmax;animation-delay:-9s}
+@keyframes drift{from{transform:translate(0,0) scale(1)}to{transform:translate(6vmax,4vmax) scale(1.12)}}
+.grid{position:fixed;inset:0;z-index:-1;background-image:radial-gradient(color-mix(in srgb,var(--acc) 18%,transparent) 1.1px,transparent 1.1px);background-size:28px 28px;opacity:.45;pointer-events:none}
+#bar{position:fixed;top:0;left:0;height:3px;width:100%;transform-origin:0;transform:scaleX(0);background:linear-gradient(90deg,var(--g),var(--m),var(--b));z-index:90}
 /* riel de capítulos */
 #rail{position:fixed;left:18px;top:50%;transform:translateY(-50%);z-index:80;display:flex;flex-direction:column;gap:12px}
-#rail a{position:relative;width:12px;height:12px;border-radius:50%;border:2px solid var(--mute);background:#fff;transition:.3s}
+#rail a{position:relative;width:12px;height:12px;border-radius:50%;border:2px solid var(--mute);background:rgba(255,255,255,.8);transition:.3s}
 #rail a.on{background:var(--acc);border-color:var(--acc);box-shadow:0 0 14px var(--acc);transform:scale(1.35)}
-#rail a span{position:absolute;left:24px;top:50%;transform:translateY(-50%) translateX(-6px);white-space:nowrap;font-size:12px;font-weight:700;background:#fff;border:1px solid var(--line);box-shadow:0 6px 18px rgba(15,23,42,.08);padding:4px 11px;border-radius:99px;opacity:0;pointer-events:none;transition:.25s}
+#rail a span{position:absolute;left:24px;top:50%;transform:translateY(-50%) translateX(-6px);white-space:nowrap;font-size:12px;background:var(--bg2);border:1px solid var(--line);padding:3px 10px;border-radius:99px;opacity:0;pointer-events:none;transition:.25s;box-shadow:0 6px 18px rgba(15,23,42,.08)}
 #rail a:hover span,#rail a:focus-visible span{opacity:1;transform:translateY(-50%)}
-.wrap{max-width:1220px;margin:0 auto;padding:0 28px 0 56px}
-/* hero */
-.hero{position:relative;min-height:90svh;display:flex;align-items:center;background:#0F172A;overflow:hidden}.hero:before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(8,16,24,.9),rgba(8,16,24,.5) 60%,rgba(8,16,24,.3));pointer-events:none}.hero .wrap{position:relative;z-index:2;width:100%;padding-top:60px;padding-bottom:96px;pointer-events:none}.hero .wrap>*{pointer-events:auto}
-#trk{position:absolute;inset:0;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}#trk::-webkit-scrollbar{display:none}
-.pn{min-width:100%;display:grid;grid-template-columns:repeat(4,1fr);gap:2px;scroll-snap-align:start}.pn figure{position:relative;overflow:hidden}.pn img{width:100%;height:100%;object-fit:cover;transition:transform 8s linear}.pn figcaption{position:absolute;top:14px;left:14px;font-size:11px;font-weight:700;background:rgba(8,16,24,.7);color:#fff;padding:3px 10px;border-radius:8px;border:1px solid rgba(255,255,255,.2)}
-.ctl{position:absolute;right:24px;bottom:92px;z-index:3;display:flex;gap:8px;align-items:center;background:rgba(8,16,24,.75);padding:6px 12px;border-radius:99px;border:1px solid rgba(255,255,255,.2)}.ctl .ar{width:28px;height:28px;border-radius:50%;background:rgba(255,255,255,.15);color:#fff;border:0;cursor:pointer;font-size:16px}.ctl .ar:hover{background:var(--g)}.ctl .d{width:10px;height:10px;border-radius:99px;background:rgba(255,255,255,.4);border:0;cursor:pointer;transition:.3s}.ctl .d.on{width:22px;background:var(--g)}
-.wave{position:absolute;bottom:-1px;left:0;width:100%;height:74px;z-index:2;pointer-events:none}
-.hero h1{font-size:clamp(2.3rem,6.5vw,5.4rem);font-weight:900;max-width:15ch;color:#fff}
+.wrap{max-width:1200px;margin:0 auto;padding:0 28px 0 56px}
+/* hero con grilla 2x2 equilibrada */
+.hero{position:relative;min-height:82svh;display:flex;align-items:center;background:#0F172A;overflow:hidden}
+.hero:before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(8,16,24,.88),rgba(8,16,24,.52) 58%,rgba(8,16,24,.28));pointer-events:none}
+.hero .wrap{position:relative;z-index:2;width:100%;padding-top:60px;padding-bottom:96px;pointer-events:none}
+.hero .wrap>*{pointer-events:auto}
+#trk{position:absolute;inset:0;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+#trk::-webkit-scrollbar{display:none}
+.pn{min-width:100%;height:100%;display:grid;grid-template-columns:repeat(2,1fr);grid-template-rows:repeat(2,1fr);gap:3px;scroll-snap-align:start}
+.pn figure{position:relative;width:100%;height:100%;overflow:hidden;background:#142230}
+.pn img{width:100%;height:100%;object-fit:cover;object-position:center;display:block;transition:transform 8s linear}
+.pn figcaption{position:absolute;top:14px;left:14px;font-size:11px;font-weight:700;background:rgba(8,16,24,.7);color:#fff;padding:3px 10px;border-radius:8px;border:1px solid rgba(255,255,255,.2)}
+.ctl{position:absolute;right:24px;bottom:92px;z-index:3;display:flex;gap:8px;align-items:center;background:rgba(8,16,24,.75);padding:6px 12px;border-radius:99px;border:1px solid rgba(255,255,255,.2)}
+.ctl .ar{width:28px;height:28px;border-radius:50%;background:rgba(255,255,255,.15);color:#fff;border:0;cursor:pointer;font-size:16px}
+.ctl .ar:hover{background:var(--g)}
+.ctl .d{width:10px;height:10px;border-radius:99px;background:rgba(255,255,255,.4);border:0;cursor:pointer;transition:.3s}
+.ctl .d.on{width:22px;background:var(--g)}
+.wave{position:absolute;bottom:-1px;left:0;width:100%;height:72px;z-index:2;pointer-events:none}
+.hero h1{font-size:clamp(2.2rem,6.2vw,5.1rem);font-weight:900;max-width:15ch;color:#fff}
 .hero h1 .w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.08em}
 .hero h1 .w i{display:inline-block;font-style:normal;transform:translateY(105%);animation:up .9s cubic-bezier(.2,.8,.2,1) forwards;animation-delay:calc(var(--i)*.09s + .2s)}
 .hero h1 .g{background:linear-gradient(90deg,#7be26b,#f08be0);-webkit-background-clip:text;background-clip:text;color:transparent}
@@ -48,104 +59,99 @@ a{color:inherit}
 .btn.p{background:var(--g);color:#fff;border:0}
 .btn:hover{transform:translateY(-3px);box-shadow:0 10px 30px -8px var(--acc)}
 .ph{background:linear-gradient(135deg,#143a22,#4a1a49)}
-/* secciones compactas e integradas */
-section{padding:48px 0;position:relative}
-.t{font-size:clamp(1.6rem,3.6vw,2.7rem);font-weight:700;max-width:22ch}
-.sub{color:var(--mute);max-width:62ch;margin-top:10px}
+/* secciones compactas */
+section{padding:54px 0}
+.t{font-size:clamp(1.65rem,3.6vw,2.7rem);font-weight:700;max-width:22ch}
+.sub{color:var(--mute);max-width:66ch;margin-top:10px}
 /* balance */
-#balance{padding-bottom:36px}
-.tide{margin:28px 0 22px;height:20px;border-radius:99px;background:rgba(15,23,42,.06);border:1px solid var(--line);display:flex;overflow:hidden;box-shadow:inset 0 2px 6px rgba(15,23,42,.06)}
+.tide{margin:28px 0 22px;height:20px;border-radius:99px;background:rgba(15,23,42,.06);border:1px solid var(--line);display:flex;overflow:hidden}
 .tide b{height:100%;width:0;transition:width 1.6s cubic-bezier(.2,.8,.2,1)}
-.tide .a{background:linear-gradient(90deg,var(--gd),var(--g))}.tide .b{background:linear-gradient(90deg,var(--md),var(--m))}.tide .c{background:#cbd5e1}
-.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
-.kpi{padding:20px 18px;border-radius:20px;background:var(--glass);border:1px solid var(--line);backdrop-filter:blur(12px);box-shadow:0 12px 30px -18px rgba(15,23,42,.18);position:relative;overflow:hidden;transition:transform .3s,box-shadow .3s}
-.kpi:hover{transform:translateY(-4px);box-shadow:0 18px 36px -16px color-mix(in srgb,var(--k) 35%,transparent)}
+.tide .a{background:var(--g)}.tide .b{background:var(--m)}.tide .c{background:#cbd5e1}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.kpi{padding:20px 18px;border-radius:20px;background:var(--glass);border:1px solid var(--line);backdrop-filter:blur(10px);position:relative;overflow:hidden;box-shadow:0 10px 30px -18px rgba(15,23,42,.12)}
 .kpi:before{content:"";position:absolute;inset:0;background:radial-gradient(200px 120px at var(--x,50%) var(--y,0),color-mix(in srgb,var(--k) 22%,transparent),transparent);opacity:0;transition:.3s}
 .kpi:hover:before{opacity:1}
 .kpi small{color:var(--mute);display:block;margin-bottom:6px;font-weight:500}
-.kpi strong{display:block;font:700 clamp(.98rem,1.42vw,1.28rem)/1.15 Unbounded,sans-serif;color:var(--k);white-space:nowrap;letter-spacing:-.03em}
-.kpi p{font-size:.83rem;color:var(--mute);margin-top:8px;line-height:1.45}
-/* bandas temáticas por etapa de obra */
-.band{position:relative;padding:42px 0 22px;border-top:1px solid rgba(15,23,42,.08);transition:background .5s}
-.band-g{--bcol:var(--g);--bdark:var(--gd);background:linear-gradient(180deg,#ebf7ec 0%,#f4fbf5 55%,#ebf7ec 100%)}
-.band-m{--bcol:var(--m);--bdark:var(--md);background:linear-gradient(180deg,#fbf0f9 0%,#fdf7fc 55%,#fbf0f9 100%)}
-.band-b{--bcol:var(--b);--bdark:var(--bd);background:linear-gradient(180deg,#ebf6fd 0%,#f5fbff 55%,#ebf6fd 100%)}
-.band-hd{margin-bottom:14px}
-.band-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-bottom:10px}
-.badge{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border-radius:99px;font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;background:#fff;border:1.5px solid var(--bcol);color:var(--bdark);box-shadow:0 6px 18px -6px color-mix(in srgb,var(--bcol) 40%,transparent)}
-.badge i{width:8px;height:8px;border-radius:50%;background:var(--bcol);box-shadow:0 0 8px var(--bcol)}
-.band-cnt{font-size:12px;font-weight:700;color:var(--bdark);background:rgba(255,255,255,.72);padding:5px 12px;border-radius:99px;border:1px solid rgba(15,23,42,.08)}
-.band-hd h2{font-size:clamp(1.45rem,3vw,2.25rem);font-weight:700;color:#0F172A}
-.band-hd p{color:var(--mute);max-width:64ch;margin-top:6px;font-size:.96rem}
-/* divisor integrado entre capítulos dentro de una banda */
-.sep{display:flex;align-items:center;gap:14px;margin:0 auto 20px;color:var(--mute);font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
-.sep:before,.sep:after{content:"";height:1px;flex:1;background:linear-gradient(90deg,transparent,color-mix(in srgb,var(--bcol,var(--acc)) 35%,var(--line)),transparent)}
-.sep span{padding:4px 12px;border-radius:99px;background:#fff;border:1px solid color-mix(in srgb,var(--bcol,var(--acc)) 35%,var(--line));color:var(--bdark,color-mix(in srgb,var(--acc) 80%,#000))}
-/* grilla de obras finalizadas de ediciones anteriores (2015 y 2022) */
-.hist-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:20px;padding-bottom:18px}
-.hcard{background:var(--glass);border:1px solid color-mix(in srgb,var(--bcol) 28%,var(--line));border-radius:22px;padding:22px;backdrop-filter:blur(12px);box-shadow:0 14px 32px -20px color-mix(in srgb,var(--bcol) 40%,transparent);display:flex;flex-direction:column;justify-content:space-between;gap:14px;opacity:0;transform:translateY(18px);transition:opacity .65s ease,transform .65s cubic-bezier(.2,.8,.2,1),box-shadow .3s}
-.hcard.vis-on{opacity:1;transform:none}
-.hcard:hover{box-shadow:0 20px 40px -18px color-mix(in srgb,var(--bcol) 48%,transparent)}
-.hcard-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px}
-.hcard-ed{font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;padding:4px 11px;border-radius:99px;background:#fff;border:1px solid color-mix(in srgb,var(--bcol) 40%,var(--line));color:var(--bdark)}
-.hcard-st{font-size:11px;font-weight:700;padding:4px 11px;border-radius:99px;background:var(--bg2);border:1px solid color-mix(in srgb,var(--g) 40%,transparent);color:var(--gd)}
-.hcard h3{font-size:1.18rem;margin:6px 0 4px}
-.hcard-ub{font-size:.86rem;color:var(--mute);line-height:1.45}
-.hcard-box{background:rgba(255,255,255,.72);border:1px solid var(--line);border-radius:15px;padding:12px 14px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px}
-.hcard-box small{font-size:.78rem;color:var(--mute)}
-.hcard-box b{font:700 1.02rem/1.2 Unbounded,sans-serif;color:var(--bdark);white-space:nowrap}
-.hcard-det{border-top:1px dashed color-mix(in srgb,var(--bcol) 30%,var(--line));padding-top:12px;font-size:.88rem;color:var(--ink)}
-.hcard-det summary{cursor:pointer;font-weight:700;color:var(--bdark);list-style:none;display:flex;align-items:center;justify-content:space-between;user-select:none}
-.hcard-det summary::-webkit-details-marker{display:none}
-.hcard-det summary:after{content:"+";font-size:1.15rem;line-height:1;width:24px;height:24px;border-radius:50%;background:#fff;border:1px solid color-mix(in srgb,var(--bcol) 35%,var(--line));display:grid;place-items:center;transition:.25s}
-.hcard-det[open] summary:after{content:"−";background:var(--bcol);color:#fff;border-color:var(--bcol)}
-.hcard-dl{display:grid;gap:8px;margin-top:12px;font-size:.85rem;line-height:1.5;color:var(--mute)}
-.hcard-dl div b{color:var(--ink)}
-/* capítulos */
-.chap{padding:26px 0;position:relative}
-.chap+.chap{border-top:1px dashed color-mix(in srgb,var(--bcol) 28%,transparent)}
-.chap .in{display:grid;grid-template-columns:1.08fr 1fr;gap:38px;align-items:center;opacity:0;transform:translateY(22px);transition:opacity .75s ease,transform .75s cubic-bezier(.2,.8,.2,1)}
-.chap.vis-on .in{opacity:1;transform:none}
-.vis{position:sticky;top:24px;display:flex;flex-direction:column;justify-content:center;gap:10px}
-.stage{position:relative;aspect-ratio:4/3;max-height:56vh;width:100%;border-radius:24px;overflow:hidden;border:1px solid color-mix(in srgb,var(--bcol) 28%,var(--line));cursor:zoom-in;box-shadow:0 26px 56px -24px color-mix(in srgb,var(--bcol) 44%,transparent);background:#e2e8f0}
+.kpi strong{display:block;font:700 clamp(.92rem,1.25vw,1.18rem)/1.25 Unbounded;color:var(--k);white-space:nowrap;letter-spacing:-.03em}
+.kpi p{font-size:.83rem;color:var(--mute);margin-top:8px}
+/* bandas suaves de etapa */
+.band{position:relative;padding:42px 0 24px;border-top:1px solid rgba(15,23,42,.06)}
+.band.g{background:linear-gradient(180deg,rgba(67,154,56,.11),rgba(67,154,56,.03) 55%,rgba(255,255,255,0))}
+.band.m{background:linear-gradient(180deg,rgba(163,35,142,.1),rgba(163,35,142,.03) 55%,rgba(255,255,255,0))}
+.band.b{background:linear-gradient(180deg,rgba(2,132,199,.1),rgba(2,132,199,.03) 55%,rgba(255,255,255,0))}
+.band-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:14px;padding-bottom:20px;border-bottom:1px solid rgba(15,23,42,.08);margin-bottom:12px}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:.76rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;padding:5px 12px;border-radius:99px;margin-bottom:10px}
+.band.g .eyebrow{background:rgba(67,154,56,.14);color:var(--gd);border:1px solid rgba(67,154,56,.28)}
+.band.m .eyebrow{background:rgba(163,35,142,.12);color:var(--md);border:1px solid rgba(163,35,142,.25)}
+.band.b .eyebrow{background:rgba(2,132,199,.12);color:var(--bd);border:1px solid rgba(2,132,199,.25)}
+.band-head h2{font-size:clamp(1.35rem,2.6vw,2rem);font-weight:700}
+.band-head p{color:var(--mute);max-width:68ch;margin-top:8px;font-size:.96rem}
+/* capítulos de obra integrados */
+.chap{padding:28px 0;position:relative;border-bottom:1px dashed rgba(15,23,42,.1);opacity:0;transform:translateY(20px);transition:opacity .7s ease,transform .7s ease}
+.chap:last-child{border-bottom:0}
+.chap.in-view{opacity:1;transform:none}
+.chap .in{display:grid;grid-template-columns:1.05fr 1fr;gap:34px;align-items:center}
+.vis{display:flex;flex-direction:column;gap:10px}
+.stage{position:relative;aspect-ratio:4/3;max-height:54vh;width:100%;border-radius:24px;overflow:hidden;border:1px solid var(--line);cursor:zoom-in;box-shadow:0 28px 60px -28px color-mix(in srgb,var(--acc) 45%,transparent);background:#e2e8f0}
 .stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.06);transition:opacity .9s,transform 6s linear}
 .stage img.on{opacity:1;transform:scale(1)}
-.chip{position:absolute;top:12px;left:12px;z-index:2;font-size:12px;font-weight:700;padding:5px 13px;border-radius:99px;background:rgba(255,255,255,.95);border:1.5px solid var(--bcol);color:var(--bdark);box-shadow:0 4px 12px rgba(0,0,0,.08)}
+.chip{position:absolute;top:12px;left:12px;z-index:2;font-size:12px;font-weight:700;padding:5px 12px;border-radius:99px;background:rgba(255,255,255,.94);border:1px solid var(--acc);color:color-mix(in srgb,var(--acc) 80%,#000)}
+.chip-ilus{position:absolute;bottom:12px;left:12px;right:12px;z-index:2;font-size:12px;font-weight:700;padding:7px 12px;border-radius:12px;background:rgba(15,23,42,.82);color:#fff;border:1px solid rgba(255,255,255,.25);text-align:center;backdrop-filter:blur(6px)}
 .thumbs{display:flex;gap:7px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
-.thumbs button{flex:none;width:50px;height:50px;border-radius:11px;overflow:hidden;border:2px solid transparent;opacity:.6;background:none;cursor:pointer;transition:.25s;padding:0}
-.thumbs button:hover{opacity:.92;transform:translateY(-2px)}
-.thumbs button.on{opacity:1;border-color:var(--bcol);box-shadow:0 4px 10px color-mix(in srgb,var(--bcol) 35%,transparent)}
+.thumbs button{flex:none;width:50px;height:50px;border-radius:10px;overflow:hidden;border:2px solid transparent;opacity:.58;background:none;cursor:pointer;transition:.25s;padding:0}
+.thumbs button.on{opacity:1;border-color:var(--acc)}
 .thumbs img{width:100%;height:100%;object-fit:cover}
-.txt{padding:8px 0}
-.place{display:inline-flex;align-items:center;gap:6px;color:var(--bdark);font-weight:700;font-size:.9rem}
-.place:before{content:"";width:7px;height:7px;border-radius:50%;background:var(--bcol)}
-.txt h3{font-size:clamp(1.36rem,2.5vw,2rem);margin:8px 0 10px;font-weight:700}
-.exp{font-size:.83rem;color:var(--mute)}
-.ledger{margin:16px 0;padding:18px 20px;border-radius:20px;background:var(--glass);border:1px solid color-mix(in srgb,var(--bcol) 24%,var(--line));backdrop-filter:blur(12px);box-shadow:0 10px 28px -18px rgba(15,23,42,.16)}
-.row{display:flex;justify-content:space-between;align-items:baseline;gap:14px;padding:8px 0;border-bottom:1px dashed var(--line);font-size:.92rem}
+.chap-num{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:color-mix(in srgb,var(--acc) 85%,#000);background:color-mix(in srgb,var(--acc) 11%,transparent);padding:3px 10px;border-radius:99px;margin-bottom:8px}
+.place{color:color-mix(in srgb,var(--acc) 80%,#000);font-weight:700;font-size:.9rem;display:block}
+.txt h3{font-size:clamp(1.3rem,2.4vw,1.9rem);margin:6px 0 8px;font-weight:700}
+.exp{font-size:.84rem;color:var(--mute)}
+.ledger{margin:16px 0;padding:16px 18px;border-radius:18px;background:var(--glass);border:1px solid var(--line);backdrop-filter:blur(10px)}
+.row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:7px 0;border-bottom:1px dashed var(--line);font-size:.92rem}
 .row:last-of-type{border:0}
 .row span{color:var(--mute)}
-.row b{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.row b{text-align:right;white-space:nowrap}
 .row.u b{color:var(--gd)}.row.r b{color:var(--md)}
-.meter{height:8px;border-radius:99px;background:rgba(15,23,42,.08);margin-top:12px;overflow:hidden;display:flex}
+.meter{height:7px;border-radius:99px;background:rgba(15,23,42,.08);margin-top:10px;overflow:hidden;display:flex}
 .meter i{display:block;height:100%;width:0;transition:width 1.4s cubic-bezier(.2,.8,.2,1)}
-.note{font-size:.84rem;color:var(--mute);margin-top:12px;line-height:1.45}
-.pts{list-style:none;display:grid;gap:8px;margin-top:14px;font-size:.94rem}
-.pts li{padding-left:20px;position:relative}
-.pts li:before{content:"";position:absolute;left:0;top:.55em;width:9px;height:9px;border-radius:50%;background:var(--bcol);box-shadow:0 0 10px var(--bcol)}
-/* extras */
-#otras,#programas{padding:44px 0;border-top:1px solid rgba(15,23,42,.08)}
-.list{margin-top:22px;background:var(--glass);border-radius:20px;padding:4px 20px;border:1px solid var(--line);backdrop-filter:blur(10px)}
-.list div{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;padding:15px 0;border-bottom:1px solid var(--line)}
-.list div:last-child{border-bottom:0}
-.list div.tot{background:linear-gradient(90deg,var(--bg2),#f8eef7);padding:16px 18px;border-radius:14px;border:1px solid var(--line);margin:10px -6px 12px}
-.list small{color:var(--mute);display:block}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;margin-top:24px}
-.card{padding:24px;border-radius:22px;background:var(--glass);border:1px solid var(--line);backdrop-filter:blur(10px);box-shadow:0 12px 28px -18px rgba(15,23,42,.15);transition:transform .2s;transform-style:preserve-3d;will-change:transform}
-.card h3{font-size:1.2rem;margin:6px 0 10px}
-.card p{color:var(--mute);font-size:.93rem}
-.card em{display:block;margin-top:14px;padding-top:10px;border-top:1px solid var(--line);font-size:.81rem;color:var(--md)}
-footer{padding:44px 0;background:#0F172A;color:#fff;--mute:#9db0c2;--line:rgba(255,255,255,.15)}
+.note{font-size:.84rem;color:var(--mute);margin-top:10px}
+.pts{list-style:none;display:grid;gap:7px;margin-top:12px;font-size:.93rem}
+.pts li{padding-left:19px;position:relative}
+.pts li:before{content:"";position:absolute;left:0;top:.55em;width:8px;height:8px;border-radius:50%;background:var(--acc);box-shadow:0 0 10px var(--acc)}
+/* tarjetas de ediciones anteriores (2015 y 2022) */
+.prev-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:18px;margin-top:22px}
+.pcard{padding:22px;border-radius:22px;background:rgba(255,255,255,.88);border:1px solid rgba(2,132,199,.2);box-shadow:0 12px 32px -18px rgba(2,132,199,.25);display:flex;flex-direction:column;gap:10px;transition:transform .25s,box-shadow .25s}
+.pcard:hover{transform:translateY(-3px);box-shadow:0 18px 40px -18px rgba(2,132,199,.32)}
+.pcard-top{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.pbadge{font-size:11px;font-weight:700;padding:3px 10px;border-radius:99px;background:rgba(2,132,199,.12);color:var(--bd);border:1px solid rgba(2,132,199,.22)}
+.pstatus{font-size:11px;font-weight:700;padding:3px 10px;border-radius:99px;background:rgba(67,154,56,.12);color:var(--gd);border:1px solid rgba(67,154,56,.25)}
+.pcard h3{font-size:1.1rem;font-weight:700;color:var(--ink)}
+.pcard .ploc{font-size:.86rem;color:var(--bd);font-weight:700}
+.pcard .pmeta{font-size:.84rem;color:var(--mute)}
+.pcard .pmoney{margin-top:4px;padding:10px 12px;border-radius:14px;background:rgba(2,132,199,.06);border:1px solid rgba(2,132,199,.14);display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:.88rem}
+.pcard .pmoney b{color:var(--ink);white-space:nowrap}
+.pcard details{margin-top:4px;border-top:1px dashed rgba(15,23,42,.12);padding-top:10px}
+.pcard summary{cursor:pointer;font-size:.86rem;font-weight:700;color:var(--bd);list-style:none;display:flex;justify-content:space-between;align-items:center}
+.pcard summary::-webkit-details-marker{display:none}
+.pcard summary:after{content:"+";font-size:1.1rem;line-height:1}
+.pcard details[open] summary:after{content:"−"}
+.pdetail{margin-top:10px;font-size:.86rem;color:var(--mute);display:grid;gap:6px}
+.pdetail b{color:var(--ink)}
+/* programas desplegables con galería */
+.prog-list{display:grid;gap:20px;margin-top:26px}
+.prog-card{border-radius:26px;background:var(--glass);border:1px solid var(--line);padding:26px;box-shadow:0 14px 36px -22px rgba(15,23,42,.18)}
+.prog-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:14px}
+.prog-head h3{font-size:clamp(1.25rem,2.4vw,1.7rem);margin:6px 0 8px}
+.prog-head p{color:var(--mute);max-width:68ch;font-size:.96rem}
+.prog-toggle{cursor:pointer;font-family:Figtree,sans-serif;font-weight:700;font-size:.9rem;padding:10px 18px;border-radius:99px;border:1px solid var(--acc);background:color-mix(in srgb,var(--acc) 10%,#fff);color:color-mix(in srgb,var(--acc) 85%,#000);transition:.25s;white-space:nowrap}
+.prog-toggle:hover{background:var(--acc);color:#fff}
+.prog-body{margin-top:20px;padding-top:20px;border-top:1px dashed var(--line);display:none}
+.prog-card.open .prog-body{display:block;animation:fade .35s}
+.prog-gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:12px}
+.prog-gallery figure{position:relative;aspect-ratio:4/3;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:#e2e8f0;cursor:zoom-in}
+.prog-gallery img{width:100%;height:100%;object-fit:cover;transition:transform .4s}
+.prog-gallery figure:hover img{transform:scale(1.06)}
+.prog-gallery figcaption{position:absolute;bottom:0;left:0;right:0;padding:6px 10px;font-size:11px;font-weight:700;color:#fff;background:linear-gradient(transparent,rgba(8,16,24,.78))}
+footer{padding:46px 0;background:#0F172A;color:#fff;--mute:#9db0c2;--line:rgba(255,255,255,.15)}
 footer .wrap{display:flex;flex-wrap:wrap;gap:20px;justify-content:space-between;align-items:center}
 /* lightbox */
 #lb{position:fixed;inset:0;z-index:100;background:rgba(4,8,12,.92);backdrop-filter:blur(10px);display:none;align-items:center;justify-content:center;padding:24px}
@@ -153,10 +159,8 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:20px;justify-content:space-between;
 #lb img{max-width:100%;max-height:88vh;border-radius:18px;animation:pop .35s}
 @keyframes pop{from{transform:scale(.9);opacity:0}}
 #lb button{position:absolute;top:18px;right:22px;font-size:26px;color:#fff;background:none;border:0;cursor:pointer}
-#glow{position:fixed;width:340px;height:340px;border-radius:50%;pointer-events:none;z-index:-1;background:radial-gradient(circle,color-mix(in srgb,var(--acc) 18%,transparent),transparent 65%);transform:translate(-50%,-50%);left:-999px;top:-999px}
-@media(max-width:1040px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.hist-grid{grid-template-columns:1fr}}
-@media(max-width:860px){.pn{grid-template-columns:repeat(2,1fr)}.pn figcaption{display:none}.ctl{right:12px;bottom:88px}.wrap{padding:0 18px}#rail{display:none}.band{padding:32px 0 16px}.chap{padding:22px 0}.chap .in{grid-template-columns:1fr;gap:14px}.vis{position:relative;top:0}.stage{max-height:38vh}.txt{padding:6px 0}section{padding:38px 0}}
-@media(max-width:540px){.kpis{grid-template-columns:1fr}}
+#glow{position:fixed;width:300px;height:300px;border-radius:50%;pointer-events:none;z-index:-1;background:radial-gradient(circle,color-mix(in srgb,var(--acc) 16%,transparent),transparent 65%);transform:translate(-50%,-50%);left:-999px;top:-999px}
+@media(max-width:860px){.pn{grid-template-columns:repeat(2,1fr);grid-template-rows:repeat(2,1fr)}.pn figcaption{display:none}.ctl{right:12px;bottom:88px}.wrap{padding:0 18px}#rail{display:none}.band{padding:32px 0 16px}.chap{padding:22px 0}.chap .in{grid-template-columns:1fr;gap:14px}.vis{position:relative;top:0}.stage{max-height:38vh}.txt{padding:6px 0}section{padding:38px 0}}
 @media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important;animation-delay:0s!important;transition-duration:.01s!important}}
 </style>
 </head>
@@ -169,10 +173,10 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:20px;justify-content:space-between;
   <div class="wrap">
   <h1 aria-label="Balance de Gestión 2026. Presupuesto Participativo"><span class="w" style="--i:0"><i>Balance</i></span> <span class="w" style="--i:1"><i>de</i></span> <span class="w" style="--i:2"><i>Gestión</i></span> <span class="w g" style="--i:3"><i>2026</i></span><br><span class="w" style="--i:4"><i>Presupuesto</i></span> <span class="w" style="--i:5"><i>Participativo</i></span></h1>
   <p class="lead">Durante 2026 avanzamos en territorio junto a vecinos, vecinas y jóvenes para transformar iniciativas votadas por la comunidad en espacios públicos más seguros, accesibles y de encuentro. Bajá y recorré el año, obra por obra.</p>
-  <div class="btns"><a class="btn p" href="#balance">Empezar el recorrido</a><a class="btn" href="#ob1">Ir directo a las obras</a></div>
+  <div class="btns"><a class="btn p" href="#balance">Empezar el recorrido</a><a class="btn" href="#etapa-2026">Ir directo a las obras</a></div>
   </div>
   <div class="ctl"><button class="ar" id="hp" aria-label="Anterior tira de fotos">‹</button><span id="dots" style="display:flex;gap:6px"></span><button class="ar" id="hn" aria-label="Siguiente tira de fotos">›</button></div>
-  <svg class="wave" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true"><path d="M0 42C260 88 540 8 840 46C1100 78 1290 28 1440 16V90H0V42Z" fill="#A3238E"/><path d="M0 62C300 94 620 26 920 58C1180 86 1330 48 1440 40V90H0V62Z" fill="#f8faf9"/></svg>
+  <svg class="wave" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true"><path d="M0 42C260 88 540 8 840 46C1100 78 1290 28 1440 16V90H0V42Z" fill="#A3238E"/><path d="M0 62C300 94 620 26 920 58C1180 86 1330 48 1440 40V90H0V62Z" fill="#fff"/></svg>
 </header>
 
 <section id="balance"><div class="wrap">
@@ -189,25 +193,10 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:20px;justify-content:space-between;
 
 <main id="obras"></main>
 
-<section id="otras"><div class="wrap">
-  <div class="sep"><span>Consolidado complementario</span></div>
-  <h2 class="t">Otras iniciativas del consolidado 2026</h2>
-  <p class="sub">Iniciativas registradas en el Consolidado de Obras al 10/12/2026.</p>
-  <div class="list">
-    <div><span><small>Zona Comunal Oeste · En ejecución</small><b>Infraestructura Sanitaria Barrio San Martín</b></span><span>Utilizado: <b style="color:var(--gd)">$77.749.554,40</b> · Reservado: $0,00</span></div>
-    <div><span><small>Vecinal Villa María · En ejecución</small><b>Pavimentación Calle Estado de Palestina (Daniel Barón S.A.)</b></span><span>Utilizado: <b style="color:var(--gd)">$32.033.178,24</b> · Reservado: $0,00</span></div>
-    <div><span><small>Expte. E. 30608/23 · Sin efecto</small><b>Iniciativa N.º 17 "S.U.M El Sol"</b></span><span>Utilizado: $0,00 · Reservado: $0,00</span></div>
-    <div class="tot"><span><small>Consolidado de Obras (10 iniciativas · corte 10/12/2026)</small><b>Total Consolidado de Obras</b></span><span>Estimado inicial: <b>$627.621.888,29</b> · Utilizado: <b style="color:var(--gd)">$992.143.394,89</b> · Reservado: <b style="color:var(--md)">$471.938.038,57</b></span></div>
-  </div>
-</div></section>
-
 <section id="programas"><div class="wrap">
-  <div class="sep"><span>Participación ciudadana</span></div>
   <h2 class="t">Más allá de las obras</h2>
-  <div class="cards">
-    <article class="card"><span class="place" style="--bcol:var(--m);--bdark:var(--md)">Participación juvenil</span><h3>#YoParticipoEnComunidad</h3><p>Participación ciudadana juvenil en escuelas secundarias de Paraná. Con antecedente de 10 talleres y unos 300 estudiantes, en 2026 sumó escuelas y un encuentro de cierre en Sala Mayo con más de 300 estudiantes.</p><em>Pendiente confirmar: cantidad total de talleres y escuelas de 2026, y acciones posteriores.</em></article>
-    <article class="card"><span class="place" style="--bcol:var(--g);--bdark:var(--gd)">Identidad barrial</span><h3>Elegí el Nombre</h3><p>Procesos participativos para nombrar calles y espacios públicos. El informe base registra 9 espacios nombrados (Bajada Grande, 5 calles; El Trébol, Plaza "Esperanza"; Las Rosas, Plaza "Poetas de Las Rosas"; San Jorge, 2 calles) y procesos en planificación en Mosconi II y Circundante, Villa María y 4 de Junio.</p><em>Pendiente confirmar: nomenclaturas cerradas durante 2026.</em></article>
-  </div>
+  <p class="sub">Hacé clic en cada programa para desplegar su galería de fotos y recorrer las jornadas en territorio.</p>
+  <div class="prog-list" id="prog-list"></div>
 </div></section>
 
 <footer><div class="wrap">
@@ -218,111 +207,44 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:20px;justify-content:space-between;
 <div id="lb" role="dialog" aria-modal="true" aria-label="Foto ampliada"><button aria-label="Cerrar">✕</button><img alt=""></div>
 
 <script>
-const ETAPAS=[
-{
-  id:'etapa-2026',c:'g',tag:'Etapa 01 · Logros 2026',
-  titulo:'Obras finalizadas e inauguradas en 2026',
-  desc:'Espacios públicos recuperados y entregados a la comunidad durante 2026 con criterios de accesibilidad y equipamiento.',
-  obras:[
-    {n:'Jardines del Sur',cat:'Inaugurada 2026',t:'Playón Multideportivo – Comisión Vecinal Jardines del Sur',pl:'Bº Jardines del Sur',ex:'Expte. E. 30618/23 / 793/26 — GC Ingeniería S.A.S. (120 días)',est:null,u:194289354.21,r:45005594.24,tx:'Puesta en valor del espacio público ejecutada con mano de obra municipal, con criterios de accesibilidad, incorporación de juegos adaptados y refuncionalización de los sectores de calistenia, espacio matero y recreación.',nt:'Incluye anticipo, certificados hasta el N.º 8 de octubre, adecuaciones, redeterminaciones y equipamiento como bancos y cestos. Asamblea de coordinación el 12/11/2026.',f:['jardines-del-sur0.jpg','jardines-del-sur-1.jpg','jardines-del-sur3.jpg','jardines-del-sur4.jpg','jardines-del-sur-5.jpg','jardines-del-sur-6.jpg','jardines-del-sur-7.jpg','jardines-del-sur-8.jpg','jardines-del-sur-9.jpg','jardines-del-sur-10.jpeg','jardines-del-sur-11.jpg'],pt:['Finalizada e inaugurada en 2026','Montos al 10/12/2026','Juegos adaptados, calistenia y sector matero']},
-    {n:'Plaza Primera Junta',cat:'Inaugurada 2026',t:'Plaza "Primera Junta" – Barrio Mariano Moreno',pl:'Bº Mariano Moreno',ex:'Presupuesto Participativo 2026 — Mano de obra municipal',est:null,u:null,r:null,tx:'Obra desarrollada íntegramente con mano de obra municipal a partir de un replanteo participativo con los vecinos, incorporando rampas de accesibilidad, juegos infantiles y bebedero, entre otras mejoras del entorno.',nt:'Finalizada e inaugurada en 2026 con ejecución municipal directa (sin imputación individual discriminada en el consolidado al 10/12/2026).',f:['plazaprimerajunta1.jpg','plazaprimerajunta2.jpg','plazaprimerajunta3.jpg','plazaprimerajunta4.jpg?v=20261214','plazaprimerajunta5.jpg','plazaprimerajunta6.jpg'],pt:['Finalizada e inaugurada en 2026','Replanteo participativo con vecinos','Rampas de accesibilidad, juegos infantiles y bebedero']}
-  ]
-},
-{
-  id:'etapa-curso',c:'m',tag:'Etapa 02 · En marcha',
-  titulo:'Obras en ejecución y próximas a inaugurar',
-  desc:'Proyectos en frentes activos de obra, adecuación técnica o compras en curso durante el cierre de 2026.',
-  obras:[
-    {n:'Puerto Viejo',cat:'En ejecución · Avance alto',t:'Mejora de Espacio Público – Barrio Puerto Viejo',pl:'Bº Puerto Viejo',ex:'Expte. E. 30605/23 — CEMYC S.R.L. / Mun. (120 días)',est:null,u:164769693.01,r:5541861.71,tx:'Iniciativa orientada a la integración sociourbana que abarcó la regularización y ejecución de más de 30 conexiones de agua y 10 conexiones cloacales, sumada a la puesta en valor de garitas e instalación de reductores de velocidad. La obra se realizó sin empresa privada, con mano de obra municipal y articulación entre Servicios Públicos, Obras Sanitarias y Tránsito.',nt:'Incluye certificados hasta el N.º 5 de octubre, adecuaciones, pinturas, reductores de velocidad y arbolado/plantas (corte al 10/12/2026).',f:['puertoviejo1.jpg','puertoviejo2.jpg','puertoviejo3.jpg','puertoviejo4.jpg','puertoviejo5.jpeg','puertoviejo6.jpeg','puertoviejo7.jpeg','puertoviejo8.jpeg'],pt:['En ejecución · Montos al 10/12/2026','Más de 30 conexiones de agua y 10 cloacales','Garitas, reductores de velocidad y articulación municipal']},
-    {n:'Complejo El Sol',cat:'En ejecución / Readec.',t:'Complejo de Piletas "El Sol" – Etapa 1',pl:'Bº El Sol',ex:'Expte. E. 16856/26 (vinc. Expte. E. 30608/23)',est:null,u:123548591.03,r:350000,tx:'Recuperación y puesta en valor de la Etapa 1 del Complejo de Piletas, con trabajos técnicos y de equipamiento.',nt:'Proyecto readecuado. Incluye movimiento de suelos y maquinaria, sala de bombas, elevador hidráulico, insumos y mano de obra para preparación y sellado de piletas (al 11/12/2026).',f:['complejoelsol1.jpeg','complejoelsol2.jpeg','complejoelsol3.jpeg','complejoelsol4.jpeg','complejoelsol6.jpeg'],pt:['En ejecución / readecuación','Montos al 10/12/2026','Sala de bombas y elevador hidráulico']},
-    {n:'Zona Este y Sureste',cat:'En ejecución',t:'Iniciativas Barriales – Zona Este y Sureste (El Trébol / VICOER)',pl:'Zona Este y Sureste',ex:'Expte. E. 2638/26 — Norvial Arg S.A. (180 días)',est:null,u:385973545.22,r:314968238.28,tx:'Infraestructura vial, desagües pluviales y saneamiento en El Trébol, VICOER (46 Viviendas) y 20 de Junio, con asamblea de inicio en El Trébol el 17/11/2026.',nt:'Incluye certificados de obra, adecuaciones, obra complementaria de efluentes pluviales y materiales para cloacas VICOER (al 11/12/2026).',f:['Vicoer1.jpg','Vicoer2.jpg','vicoer3.jpg','vicoer4.jpg','vicoer5.jpg'],pt:['Montos al 10/12/2026','Efluentes pluviales y cloacas VICOER','Asamblea de inicio: 17/11/2026']},
-    {n:'SUM Paraná XX',cat:'En gestión',t:'Puesta en Valor SUM Paraná XX (Iniciativa N.º 106)',pl:'Bº Paraná XX',ex:'Expte. E. 30631/23 / P. 1572/26',est:165786913.89,u:13779478.78,r:106072344.34,tx:'Avance en la puesta en valor del Salón de Usos Múltiples con compras de materiales e insumos.',nt:'Utilizado en insumos de construcción, pinturería y ferretería (corte al 10/12/2026).',f:['image3.jpg','image4.jpg'],pt:['En gestión, con compra de insumos','Estimado inicial: $165.786.913,89']},
-    {n:'Lomas del Sur',cat:'Readecuación',t:'Polideportivo Lomas del Sur (Iniciativa N.º 60 "Nuestro Sueño")',pl:'Bº Lomas del Sur',ex:'Expte. E. 30633/23',est:461834974.40,u:null,r:null,tx:'Readecuación participativa para mejorar de manera integral el Polideportivo junto a la comunidad.',nt:'Estimado inicial de $461.834.974,40. Monto ejecutado e imputado por actualizar según avance.',f:['image6.jpg'],pt:['Readecuación participativa','Estimado inicial: $461.834.974,40']}
-  ]
-}
+const O=[
+  // ETAPA 2026 - Finalizadas e inauguradas
+  {etapa:'2026',n:'Jardines del Sur',cat:'Finalizada / Inaugurada',c:'g',t:'Playón Multideportivo – Comisión Vecinal Jardines del Sur',pl:'Bº Jardines del Sur',ex:'Expte. E. 30618/23 / 793/26 — GC Ingeniería S.A.S. (120 días)',est:null,u:194289354.21,r:45005594.24,tx:'Puesta en valor del espacio público ejecutada con mano de obra municipal, con criterios de accesibilidad, incorporación de juegos adaptados y refuncionalización de los sectores de calistenia, espacio matero y recreación.',nt:'Incluye anticipo financiero, certificados de obra (N.º 1 al N.º 8), adecuación provisoria y definitiva, redeterminación de precios y equipamiento (bancos y cestos). Asamblea de coordinación: 12/11/2026.',f:['jardines-del-sur0.jpg','jardines-del-sur-1.jpg','jardines-del-sur3.jpg','jardines-del-sur4.jpg','jardines-del-sur-5.jpg','jardines-del-sur-6.jpg','jardines-del-sur-7.jpg','jardines-del-sur-8.jpg','jardines-del-sur-9.jpg','jardines-del-sur-10.jpeg','jardines-del-sur-11.jpg'],pt:['Finalizada e inaugurada','Montos al 10/12/2026','Juegos adaptados, calistenia y sector matero']},
+  {etapa:'2026',n:'Plaza Primera Junta',cat:'Finalizada / Inaugurada',c:'g',t:'Plaza "Primera Junta" – Barrio Mariano Moreno',pl:'Bº Mariano Moreno',ex:'Presupuesto Participativo 2026 — Mano de obra municipal',est:null,u:null,r:null,tx:'Obra desarrollada íntegramente con mano de obra municipal a partir de un replanteo participativo con los vecinos, incorporando rampas de accesibilidad, juegos infantiles y bebedero, entre otras mejoras del entorno.',nt:'Ejecutada por administración municipal. No registra partidas imputadas en el Consolidado de Obras por contrato al 10/12/2026.',f:['plazaprimerajunta1.jpg','plazaprimerajunta2.jpg','plazaprimerajunta3.jpg','plazaprimerajunta4.jpg?v=20261214','plazaprimerajunta5.jpg','plazaprimerajunta6.jpg'],pt:['Finalizada e inaugurada en 2026','Replanteo participativo con vecinos','Rampas de accesibilidad, juegos y bebedero']},
+
+  // ETAPA EN MARCHA - En ejecución / próximas a inaugurar
+  {etapa:'curso',n:'Puerto Viejo',cat:'En ejecución',c:'m',t:'Mejora de Espacio Público – Barrio Puerto Viejo',pl:'Bº Puerto Viejo',ex:'Expte. E. 30605/23 — CEMYC S.R.L. (120 días)',est:null,u:164769693.01,r:5541861.71,tx:'Iniciativa orientada a la integración sociourbana que abarcó la regularización y ejecución de más de 30 conexiones de agua y 10 conexiones cloacales, sumada a la puesta en valor de garitas e instalación de reductores de velocidad. La obra se realizó sin empresa privada, con mano de obra municipal y articulación entre Servicios Públicos, Obras Sanitarias y Tránsito.',nt:'Incluye anticipo, certificados de obra (N.º 1 al N.º 5 de octubre), adecuaciones, pinturas, reductores de velocidad, arbolado y plantas.',f:['puertoviejo1.jpg','puertoviejo2.jpg','puertoviejo3.jpg','puertoviejo4.jpg','puertoviejo5.jpeg','puertoviejo6.jpeg','puertoviejo7.jpeg','puertoviejo8.jpeg'],pt:['En ejecución','Más de 30 conexiones de agua y 10 cloacales','Garitas, reductores y trabajo interáreas']},
+  {etapa:'curso',n:'Complejo El Sol',cat:'En ejecución / Readecuación',c:'m',t:'Puesta en Valor del Complejo de Piletas "El Sol"',pl:'Bº El Sol',ex:'Expte. E. 16856/26 (vinculado a Expte. E. 30608/23)',est:null,u:123548591.03,r:350000,tx:'Recuperación y puesta en valor del Complejo de Piletas, con trabajos técnicos, movimiento de suelos y equipamiento.',nt:'Proyecto readecuado. Incluye movimiento de suelos y maquinaria, sala de bombas, elevador hidráulico, insumos y mano de obra para preparación y sellado de piletas (al 11/12/2026).',f:['complejoelsol1.jpeg','complejoelsol2.jpeg','complejoelsol3.jpeg','complejoelsol4.jpeg','complejoelsol6.jpeg'],pt:['En ejecución / readecuación','Montos al 10/12/2026','Sala de bombas y elevador hidráulico']},
+  {etapa:'curso',n:'Zona Este y Sureste',cat:'En ejecución',c:'m',t:'Iniciativas Barriales – Zona Este y Sureste (El Trébol, VICOER 46 Viv. y 20 de Junio)',pl:'Zona Este y Sureste',ex:'Expte. E. 2638/26 — Norvial Arg S.A. (180 días)',est:null,u:385973545.22,r:314968238.28,tx:'Infraestructura vial, desagües pluviales y saneamiento, con asamblea de inicio en El Trébol el 17/11/2026.',nt:'Incluye anticipo, certificados de obra (N.º 1 al N.º 3), adecuación provisoria, obra complementaria de efluentes pluviales y materiales para cloacas VICOER (al 11/12/2026).',f:['Vicoer1.jpg','Vicoer2.jpg','vicoer3.jpg','vicoer4.jpg','vicoer5.jpg'],pt:['Montos al 10/12/2026','Efluentes pluviales y cloacas VICOER','Asamblea de inicio: 17/11/2026']},
+  {etapa:'curso',n:'SUM Paraná XX',cat:'En gestión',c:'m',t:'Puesta en Valor SUM Paraná XX',pl:'Bº Paraná XX',ex:'Expte. E. 30631/23 / P. 1572/26',est:165786913.89,u:13779478.78,r:106072344.34,tx:'Avance en la puesta en valor del Salón de Usos Múltiples con compras de materiales e insumos.',nt:'Utilizado en insumos de construcción, pinturería y ferretería (al 10/12/2026).',f:['image3.jpg','image4.jpg'],pt:['En gestión, con compra de insumos','Estimado original: $165.786.913,89']},
+  {etapa:'curso',n:'Lomas del Sur',cat:'Readecuación / En proyecto',c:'m',t:'"Nuestro Sueño" – Polideportivo Barrio Lomas del Sur',pl:'Bº Lomas del Sur',ex:'Expte. E. 30633/23',est:461834974.40,u:null,r:null,ilus:'Foto ilustrativa · Aspiración del proyecto a alcanzar',tx:'Readecuación participativa para mejorar de manera integral el Polideportivo junto a la comunidad. La imagen es de carácter ilustrativo y representa la aspiración a la que se proyecta llegar con esta obra.',nt:'Monto ejecutado e imputado por actualizar según avance.',f:['image6.jpg'],pt:['Readecuación participativa','Imagen ilustrativa de referencia','Estimado original: $461.834.974,40']}
 ];
+
 const OBRAS_ANT=[
-  {
-    t:'Refacción Centro Comunitario San Roque',
-    ed:'Edición 2015 · Expte. N.º 33711/2023',
-    pl:'Bº San Roque (ref. Fe y Esperanza) — Zona Central',
-    ub:'Vicente del Castillo N.º 96, entre Av. Francisco Ramírez y Brasil.',
-    monto:'$162.656.201,63',
-    mref:'Presupuesto registrado',
-    st:'Finalizada (100%)',
-    prop:'Paula Orzuza (Presidenta Vecinal)',
-    ejec:'Refacción y puesta en valor del centro comunitario, con intervención de la Subsecretaría de Planificación y la Dirección de Proyectos de Construcciones (iniciativa ganadora con 89 votos).',
-    comp:'Obra finalizada al 100% de ejecución.'
-  },
-  {
-    t:'Cordón Cuneta Zona Vecinal Las Rosas',
-    ed:'Edición 2022 · Expte. N.º 25671/2022',
-    pl:'Bº Las Rosas — Zona Comunal Este',
-    ub:'Sector de calle Almafuerte y calle Francia (~16 cuadras / 1.500–1.600 m de cordón cuneta).',
-    monto:'$294.957.586,91',
-    mref:'Presupuesto registrado',
-    st:'Finalizada',
-    prop:'Sandra Bechelli · Empresa Daniel Barón S.A. (Decreto N.º 3343 del 15/10/2023)',
-    ejec:'Ejecución de aproximadamente 16 cuadras (1.500 a 1.600 metros) de cordón cuneta con seguimiento técnico de la Dirección de Hidráulica (desde el 11/04/2024).',
-    comp:'Ejecución de badenes en sectores críticos, conductos pluviales complementarios y articulación por esfuerzo compartido con vecinos para conexiones de agua potable en calle Londero.'
-  },
-  {
-    t:'Salón Comunitario Ángel Puntín (SUM «Sueño Cumplido»)',
-    ed:'Edición 2022 · Expte. N.º 25659/2022',
-    pl:'Bº Ángel Puntín / sector 20 de Junio — Zona Comunal Sureste',
-    ub:'Calle Aguaribay y 1346.',
-    monto:'$206.555.280,06',
-    mref:'Presupuesto ejecutado registrado',
-    st:'Finalizada',
-    prop:'Comunidad Bº Ángel Puntín / 20 de Junio',
-    ejec:'Construcción de salón comunitario ejecutada con intervención de la Dirección de Proyectos y Construcción de Obras Urbanas (desde el 23/10/2024).',
-    comp:'Registrado en planilla de seguimiento como «Salón Comunitario Ángel Puntín» y referenciado en el informe de gestión como SUM «Sueño Cumplido» – Barrio 20 de Junio.'
-  },
-  {
-    t:'Cordón Cuneta Barrio Aceitero',
-    ed:'Edición 2022 · Expte. N.º 25716/2022',
-    pl:'Bº Aceitero / Bajada Grande — Zona Comunal Noroeste',
-    ub:'Bajada Grande, Calle H / Barrio Aceitero (750 m de cordón cuneta ejecutados).',
-    monto:'$293.860.754,00',
-    mref:'Presupuesto registrado (a enero de 2025)',
-    st:'Finalizada',
-    prop:'Gastón Alfredo Barrera · Empresa De Martín',
-    ejec:'Ejecución de 750 metros lineales de cordón cuneta con intervención de la Dirección de Hidráulica (desde el 07/02/2025) e inicio de obra registrado el 18/02/2025.',
-    comp:'Relevamientos domiciliarios para resguardar pozos ciegos y conexiones cloacales, badenes y conductos pluviales, y recuperación del predio comunitario «El Prado de la Cruz» (limpieza, nivelación y colocación de contenedor).'
-  },
-  {
-    t:'Construir Dignidad – Extensión Red de Agua Potable',
-    ed:'Edición 2022 · Expte. N.º 16972/2022',
-    pl:'Bº San Martín — Zona Comunal Oeste',
-    ub:'Sector Ameghino y Palestina (tareas en calle Eleanor Crespo · 3.000 m de red y 240 conexiones).',
-    monto:'$299.275.823,46',
-    mref:'Presupuesto registrado (a junio de 2024)',
-    st:'Finalizada',
-    prop:'Roberto Gómez · Subsecretaría de Infraestructura (reg. 01/08/2024 · pase 14/10/2024)',
-    ejec:'Ampliación de la red de agua potable que alcanzó 3.000 metros de nuevas cañerías y 240 conexiones domiciliarias (ampliadas respecto de las ~100 previstas originalmente).',
-    comp:'Instalación de una bomba de refuerzo sobre calle Ameghino junto a Obras Sanitarias para mejorar la presión, además de poda e iluminación en el entorno de la Parroquia Nuestra Señora de Guadalupe.'
-  },
-  {
-    t:'Técnicas Barrio Villa María – Pavimentación',
-    ed:'Edición 2022 · Expte. N.º 20320/2022',
-    pl:'Bº Villa María — Zona Comunal Oeste',
-    ub:'Calle Estado de Palestina entre Cura Gil Obligado y Arroyo Antoñico (310 m de pavimentación).',
-    monto:'$348.827.085,96',
-    mref:'Presupuesto registrado (a enero de 2024)',
-    st:'Finalizada',
-    prop:'José Alberto Silva · Dirección de Vialidad Urbana (lic. 26/11/2024 · pase 27/03/2025)',
-    ejec:'Pavimentación de 310 metros de infraestructura vial sobre calle Estado de Palestina entre Cura Gil Obligado y Arroyo Antoñico.',
-    comp:'Relevamiento de conexiones frentistas y líneas municipales, drenes pluviales y entubados, refuerzo de luminarias, articulaciones cloacales, consolidación de barranca y canalización pluvial (nota 26/09/2025) y operativos de Salud Animal.'
-  }
+  {tit:'Refacción Centro Comunitario San Roque',ed:'Edición 2015',exp:'Expte. N.º 33711/2023',barrio:'Bº San Roque (ref. Fe y Esperanza) — Zona Central',ubic:'Vicente del Castillo N.º 96 (entre Av. Fco. Ramírez y Brasil)',monto:'$162.656.201,63',mfecha:'Presupuesto registrado',ref:'Paula Orzuza (Presidenta Vecinal)',detalle:'Iniciativa ganadora de la edición 2015 (89 votos). Refacción y puesta en valor del centro comunitario, con intervención de la Subsecretaría de Planificación y la Dirección de Proyectos de Construcciones.'},
+  {tit:'Cordón Cuneta Zona Vecinal Las Rosas',ed:'Edición 2022',exp:'Expte. N.º 25671/2022',barrio:'Bº Las Rosas — Zona Comunal Este',ubic:'Sector Almafuerte y Francia (~16 cuadras / 1.500–1.600 m)',monto:'$294.957.586,91',mfecha:'Presupuesto registrado',ref:'Sandra Bechelli · Daniel Barón S.A. (Decreto N.º 3343)',detalle:'Seguimiento en Dirección de Hidráulica (desde 11/04/2024). Mejoras complementarias: badenes en sectores críticos, conductos pluviales y articulación por esfuerzo compartido con vecinos para conexiones de agua potable en calle Londero.'},
+  {tit:'Salón Comunitario Ángel Puntín',ed:'Edición 2022',exp:'Expte. N.º 25659/2022',barrio:'Bº Ángel Puntín / 20 de Junio — Zona Comunal Sureste',ubic:'Calle Aguaribay y 1346',monto:'$206.555.280,06',mfecha:'Presupuesto ejecutado registrado',ref:'Dir. de Proyectos y Construcción de Obras Urbanas',detalle:'Construcción de salón comunitario (desde el 23/10/2024). Nota de registro: en la planilla de seguimiento figura como «Salón Comunitario Ángel Puntín» y en el informe de gestión como SUM «Sueño Cumplido» – Bº 20 de Junio.'},
+  {tit:'Cordón Cuneta Barrio Aceitero',ed:'Edición 2022',exp:'Expte. N.º 25716/2022',barrio:'Bº Aceitero / Bajada Grande — Zona Comunal Noroeste',ubic:'Bajada Grande, Calle H / Bº Aceitero (750 m)',monto:'$293.860.754,00',mfecha:'Actualizado a ene. 2025',ref:'Gastón Alfredo Barrera · Empresa De Martín',detalle:'Intervención de la Dirección de Hidráulica (desde 07/02/2025) e inicio el 18/02/2025. Mejoras: relevamientos domiciliarios, badenes y conductos pluviales, y recuperación del predio comunitario «El Prado de la Cruz».'},
+  {tit:'Construir Dignidad – Extensión Red de Agua Potable',ed:'Edición 2022',exp:'Expte. N.º 16972/2022',barrio:'Bº San Martín — Zona Comunal Oeste',ubic:'Sector Ameghino y Palestina (3.000 m de red y 240 conexiones)',monto:'$299.275.823,46',mfecha:'Actualizado a jun. 2024',ref:'Roberto Gómez · Subsec. de Infraestructura',detalle:'Ampliación de la red de agua potable (240 conexiones frente a las ~100 previstas originalmente). Mejoras: bomba de refuerzo en calle Ameghino junto a Obras Sanitarias, poda e iluminación en el entorno de la Parroquia Ntra. Sra. de Guadalupe.'},
+  {tit:'Técnicas Barrio Villa María – Pavimentación',ed:'Edición 2022',exp:'Expte. N.º 20320/2022',barrio:'Bº Villa María — Zona Comunal Oeste',ubic:'Calle Estado de Palestina entre Cura Gil Obligado y Arroyo Antoñico (310 m)',monto:'$348.827.085,96',mfecha:'Actualizado a ene. 2024',ref:'José Alberto Silva · Dir. de Vialidad Urbana',detalle:'Licitación 26/11/2024 y pase a Vialidad Urbana el 27/03/2025. Mejoras: drenes pluviales y entubados, refuerzo de luminarias, articulaciones cloacales, consolidación de barranca (nota 26/09/2025) y operativos de Salud Animal.'}
 ];
+
+const PROGS=[
+  {tag:'Participación juvenil',col:'var(--m)',tit:'#YoParticipoEnComunidad',desc:'Participación ciudadana juvenil en escuelas secundarias de Paraná. Con antecedente de 10 talleres y unos 300 estudiantes, en 2026 sumó escuelas y un encuentro de cierre en Sala Mayo con más de 300 estudiantes.',fotos:[['yoparticipo1.jpg','Talleres en escuelas'],['yoparticipo2.png','Jornada participativa'],['yoparticipo3.png','Trabajo en grupo'],['cierreeyoparticipo1.png','Cierre en Sala Mayo'],['cierreeyoparticipo2.png','Encuentro juvenil'],['cierreeyoparticipo3.png','Exposición de ideas'],['cierreeyoparticipo4.png','Participación estudiantil'],['cierreeyoparticipo5.png','Cierre 2026']]},
+  {tag:'Identidad barrial',col:'var(--g)',tit:'Elegí el Nombre',desc:'Procesos participativos para nombrar calles y espacios públicos. El informe base registra 9 espacios nombrados (Bajada Grande, 5 calles; El Trébol, Plaza "Esperanza"; Las Rosas, Plaza "Poetas de Las Rosas"; San Jorge, 2 calles) y procesos en planificación en Mosconi II y Circundante, Villa María y 4 de Junio.',fotos:[['nomenclatura1.jpg','Elegí el Nombre'],['nomenclatura2.jpg','Votación barrial'],['nomenclatura3.jpg','Identidad comunitaria'],['nomenclatura4.jpg','Señalización de espacios']]}
+];
+
 const $=(s,e=document)=>e.querySelector(s),$$=(s,e=document)=>[...e.querySelectorAll(s)];
 const money=v=>'$'+v.toLocaleString('es-AR',{minimumFractionDigits:2,maximumFractionDigits:2});
-const fm=v=>v==null?'—':money(v);
+const fm=v=>v==null?'Por confirmar':money(v);
 const img=(s,c='')=>`<img src="${s}" alt="" loading="lazy" class="${c}" onerror="this.style.display='none';this.parentNode.classList.add('ph')">`;
-// portada desplazable
-const H=[[['yoparticipo1.jpg','#YoParticipoEnComunidad'],['cierreyoparticipo1.png','Cierre Sala Mayo','cierreyoparticipo1.jpg|cierreeyoparticipo1.png|cierreeyoparticipo2.png'],['jardines-del-sur0.jpg','Playón Jardines del Sur'],['plazaprimerajunta1.jpg','Plaza Primera Junta']],
-[['cierreeyoparticipo2.png','Encuentro Juvenil'],['yoparticipo2.png','Talleres en Escuelas'],['puertoviejo1.jpg','Bº Puerto Viejo'],['Vicoer1.jpg','Zona Este y Sureste']],
-[['jardines-del-sur-1.jpg','Comunidad Jardines del Sur'],['complejoelsol1.jpeg','Complejo El Sol'],['nomenclatura1.jpg','Elegí el Nombre'],['plazaprimerajunta4.jpg','Mariano Moreno']]];
+
+// portada desplazable 2x2 con respaldos automáticos
+const H=[
+  [['yoparticipo1.jpg','#YoParticipoEnComunidad','jardines-del-sur3.jpg|plazaprimerajunta2.jpg'],['cierreyoparticipo1.png','Cierre Sala Mayo','cierreeyoparticipo1.png|cierreeyoparticipo2.png|jardines-del-sur4.jpg'],['jardines-del-sur0.jpg','Playón Jardines del Sur','jardines-del-sur-1.jpg'],['plazaprimerajunta1.jpg','Plaza Primera Junta','plazaprimerajunta2.jpg']],
+  [['cierreeyoparticipo2.png','Encuentro Juvenil','yoparticipo2.png|jardines-del-sur5.jpg'],['yoparticipo2.png','Talleres en Escuelas','yoparticipo3.png|plazaprimerajunta3.jpg'],['puertoviejo1.jpg','Bº Puerto Viejo','puertoviejo2.jpg|puertoviejo3.jpg'],['Vicoer1.jpg','Zona Este y Sureste','Vicoer2.jpg|vicoer3.jpg']],
+  [['jardines-del-sur-1.jpg','Comunidad Jardines del Sur','jardines-del-sur6.jpg'],['complejoelsol1.jpeg','Complejo El Sol','complejoelsol2.jpeg|complejoelsol3.jpeg'],['nomenclatura1.jpg','Elegí el Nombre','nomenclatura2.jpg|jardines-del-sur7.jpg'],['plazaprimerajunta4.jpg','Mariano Moreno','plazaprimerajunta5.jpg|plazaprimerajunta6.jpg']]
+];
 function fb(el){const a=(el.dataset.a||'').split('|').filter(Boolean);if(a.length){el.dataset.a=a.slice(1).join('|');el.src=a[0]}else{el.style.display='none';el.parentNode.classList.add('ph')}}
 const trk=$('#trk');
 trk.innerHTML=H.map(p=>`<div class="pn">${p.map(([f,c,a=''])=>`<figure><img src="fotos/${f}" alt="${c}" data-a="${a.split('|').filter(Boolean).map(x=>'fotos/'+x).join('|')}" onerror="fb(this)"><figcaption>${c}</figcaption></figure>`).join('')}</div>`).join('');
@@ -336,77 +258,79 @@ hd.forEach((d,j)=>d.onclick=()=>{hgo(j);hplay()});
 trk.addEventListener('scroll',()=>{const k=Math.round(trk.scrollLeft/trk.clientWidth);if(k!==hi&&k>=0&&k<H.length){hi=k;paint()}},{passive:true});
 trk.addEventListener('pointerdown',()=>clearInterval(ht));
 paint();hplay();
-// bandas por etapa y capítulos
-let idx=0;const railItems=[['balance','Balance']];
-$('#obras').innerHTML=ETAPAS.map(et=>`<div class="band band-${et.c}" id="${et.id}">
-  <div class="wrap band-hd">
-    <div class="band-top"><span class="badge"><i></i>${et.tag}</span><span class="band-cnt">${et.obras.length} ${et.obras.length===1?'obra':'obras'}</span></div>
-    <h2>${et.titulo}</h2>
-    <p>${et.desc}</p>
-  </div>
-  ${et.obras.map((o,j)=>{
-    idx++;const oid='ob'+idx;railItems.push([oid,o.n]);
-    const tot=(o.u||0)+(o.r||0);
-    return `<section class="chap" id="${oid}" data-c="${et.c}" data-n="${o.n}"><div class="wrap">
-    <div class="sep"><span>${et.tag.split('·')[0].trim()} · Obra 0${j+1} / 0${et.obras.length}</span></div>
-    <div class="in">
-    <div class="vis"><div class="stage"><span class="chip">${o.cat}</span>${o.f.map((f,k)=>img('fotos/'+f,k?'':'on')).join('')}</div>
+
+// render de una obra
+function renderObra(o,i,num){
+  const tot=(o.u||0)+(o.r||0);
+  return `<article class="chap" id="ob${i+1}" data-c="${o.c}" data-n="${o.n}"><div class="in">
+    <div class="vis"><div class="stage" data-i="${i}"><span class="chip">${o.cat}</span>${o.ilus?`<span class="chip-ilus">${o.ilus}</span>`:''}${o.f.map((f,k)=>img('fotos/'+f,k?'':'on')).join('')}</div>
     <div class="thumbs">${o.f.map((f,k)=>`<button class="${k?'':'on'}" aria-label="Foto ${k+1}" data-k="${k}">${img('fotos/'+f)}</button>`).join('')}</div></div>
-    <div class="txt"><span class="place">${o.pl}</span><h3>${o.t}</h3><p class="exp">${o.ex}</p><p style="margin-top:12px">${o.tx}</p>
-    <div class="ledger"><div class="row"><span>Estimado inicial</span><b>${fm(o.est)}</b></div><div class="row u"><span>Utilizado (imputado)</span><b>${fm(o.u)}</b></div><div class="row r"><span>Reservado</span><b>${fm(o.r)}</b></div>
+    <div class="txt"><span class="chap-num">Obra ${String(num).padStart(2,'0')} / ${String(O.length).padStart(2,'0')}</span><span class="place">${o.pl}</span><h3>${o.t}</h3><p class="exp">${o.ex}</p><p style="margin-top:12px">${o.tx}</p>
+    <div class="ledger"><div class="row"><span>Estimado / referencia</span><b>${fm(o.est)}</b></div><div class="row u"><span>Utilizado (imputado)</span><b>${fm(o.u)}</b></div><div class="row r"><span>Reservado</span><b>${fm(o.r)}</b></div>
     ${tot&&o.u!=null?`<div class="meter" title="Utilizado y reservado"><i style="background:var(--g)" data-w="${o.u/tot*100}"></i><i style="background:var(--m)" data-w="${(o.r||0)/tot*100}"></i></div>`:''}
     <p class="note">${o.nt}</p></div>
-    <ul class="pts">${o.pt.map(p=>`<li>${p}</li>`).join('')}</ul></div></div></div></section>`;
-  }).join('')}
-</div>`).join('')+`<div class="band band-b" id="etapa-prev" data-c="b">
-  <div class="wrap band-hd">
-    <div class="band-top"><span class="badge"><i></i>Etapa 03 · Ediciones 2015 y 2022</span><span class="band-cnt">6 obras finalizadas</span></div>
-    <h2>Obras realizadas de ediciones anteriores (2015 y 2022)</h2>
-    <p>En el marco del Régimen de Presupuesto Participativo de la Municipalidad de Paraná, y conforme a los lineamientos de continuidad y ejecución gradual establecidos en la normativa vigente, se concretaron obras seleccionadas en las ediciones 2015 y 2022. Estas intervenciones abarcaron infraestructura vial, saneamiento, pavimentación y equipamiento comunitario en distintos barrios de la ciudad, acompañadas en muchos casos por mejoras complementarias surgidas del trabajo territorial junto a vecinos y áreas municipales.</p>
-  </div>
-  <div class="wrap">
-    <div class="sep"><span>Continuidad institucional · Ficha técnica de las 6 obras</span></div>
-    <div class="hist-grid">
-      ${OBRAS_ANT.map((a,k)=>`<article class="hcard">
-        <div>
-          <div class="hcard-top"><span class="hcard-ed">0${k+1} · ${a.ed}</span><span class="hcard-st">${a.st}</span></div>
-          <span class="place" style="margin-top:10px">${a.pl}</span>
-          <h3>${a.t}</h3>
-          <p class="hcard-ub">${a.ub}</p>
-        </div>
-        <div class="hcard-box"><small>${a.mref}</small><b>${a.monto}</b></div>
-        <details class="hcard-det">
-          <summary>Ver ficha técnica completa y mejoras</summary>
-          <div class="hcard-dl">
-            <div><b>Proponente / Gestión:</b> ${a.prop}</div>
-            <div><b>Intervención y ejecución:</b> ${a.ejec}</div>
-            <div><b>Mejoras complementarias y observaciones:</b> ${a.comp}</div>
-          </div>
-        </details>
-      </article>`).join('')}
-    </div>
-  </div>
-</div>`;
-railItems.push(['etapa-prev','Ed. 2015–2022'],['otras','Otras'],['programas','Programas']);
-$('#rail').innerHTML=railItems.map(([id,n])=>`<a href="#${id}" data-t="${id}" aria-label="${n}"><span>${n}</span></a>`).join('');
+    <ul class="pts">${o.pt.map(p=>`<li>${p}</li>`).join('')}</ul></div></div></article>`;
+}
+
+// bandas de etapa (verde 2026, magenta en marcha, celeste 2015–2022)
+const b2026=O.map((o,i)=>({o,i})).filter(x=>x.o.etapa==='2026');
+const bCurso=O.map((o,i)=>({o,i})).filter(x=>x.o.etapa==='curso');
+let seq=1;
+$('#obras').innerHTML=
+  `<div class="band g" id="etapa-2026" data-c="g"><div class="wrap"><div class="band-head"><div><span class="eyebrow">Etapa 01 · Logros 2026</span><h2>Obras finalizadas e inauguradas en 2026</h2><p>Espacios públicos concretados y entregados a la comunidad durante el año.</p></div></div>${b2026.map(x=>renderObra(x.o,x.i,seq++)).join('')}</div></div>`+
+  `<div class="band m" id="etapa-curso" data-c="m"><div class="wrap"><div class="band-head"><div><span class="eyebrow">Etapa 02 · En marcha</span><h2>Obras en ejecución y próximas a inaugurar</h2><p>Intervenciones activas con frentes de trabajo, compras de insumos o readecuaciones participativas.</p></div></div>${bCurso.map(x=>renderObra(x.o,x.i,seq++)).join('')}</div></div>`+
+  `<div class="band b" id="etapa-prev" data-c="b"><div class="wrap"><div class="band-head"><div><span class="eyebrow">Etapa 03 · Continuidad 2015 y 2022</span><h2>Obras realizadas de ediciones anteriores (2015 y 2022)</h2><p>En el marco del Régimen de Presupuesto Participativo de la Municipalidad de Paraná, y conforme a los lineamientos de continuidad y ejecución gradual establecidos en la normativa vigente, se concretaron obras seleccionadas en las ediciones 2015 y 2022. Estas intervenciones abarcaron infraestructura vial, saneamiento, pavimentación y equipamiento comunitario en distintos barrios de la ciudad, acompañadas en muchos casos por mejoras complementarias surgidas del trabajo territorial junto a vecinos y áreas municipales.</p></div></div>
+  <div class="prev-grid">${OBRAS_ANT.map(p=>`<article class="pcard">
+    <div class="pcard-top"><span class="pbadge">${p.ed} · ${p.exp}</span><span class="pstatus">Finalizada</span></div>
+    <h3>${p.tit}</h3>
+    <span class="ploc">${p.barrio}</span>
+    <p class="pmeta"><b>Ubicación:</b> ${p.ubic}</p>
+    <div class="pmoney"><span>${p.mfecha}</span><b>${p.monto}</b></div>
+    <details><summary>Ver ficha técnica completa y mejoras</summary><div class="pdetail"><p><b>Referente / Ejecución:</b> ${p.ref}</p><p>${p.detalle}</p></div></details>
+  </article>`).join('')}</div></div></div>`;
+
+// programas desplegables con galería de fotos
+$('#prog-list').innerHTML=PROGS.map((p,idx)=>`<article class="prog-card" style="--acc:${p.col}" id="prog-${idx}">
+  <div class="prog-head"><div><span class="place" style="color:${p.col}">${p.tag}</span><h3>${p.tit}</h3><p>${p.desc}</p></div>
+  <button class="prog-toggle" type="button" data-idx="${idx}">Ver galería de fotos (${p.fotos.length})</button></div>
+  <div class="prog-body"><div class="prog-gallery">${p.fotos.map(([f,cap])=>`<figure data-src="fotos/${f}">${img('fotos/'+f)}<figcaption>${cap}</figcaption></figure>`).join('')}</div></div>
+</article>`).join('');
+$$('.prog-toggle').forEach(btn=>btn.onclick=()=>{
+  const card=$('#prog-'+btn.dataset.idx);
+  const open=card.classList.toggle('open');
+  const n=PROGS[btn.dataset.idx].fotos.length;
+  btn.textContent=open?'Ocultar galería':`Ver galería de fotos (${n})`;
+});
+$$('.prog-gallery figure').forEach(fig=>fig.onclick=()=>{
+  const im=$('img',fig);if(!im||!im.src)return;
+  $('#lb img').src=im.src;$('#lb').classList.add('on');
+});
+
+// riel lateral
+$('#rail').innerHTML=[['balance','Balance'],...O.map((o,i)=>['ob'+(i+1),o.n]),['etapa-prev','Ed. 2015–2022'],['programas','Programas']].map(([id,n])=>`<a href="#${id}" data-t="${id}" aria-label="${n}"><span>${n}</span></a>`).join('');
+
 // progreso, cursor
 const bar=$('#bar'),glow=$('#glow'),root=document.documentElement;
 addEventListener('scroll',()=>{bar.style.transform=`scaleX(${scrollY/(root.scrollHeight-innerHeight)})`},{passive:true});
 addEventListener('pointermove',e=>{glow.style.left=e.clientX+'px';glow.style.top=e.clientY+'px';root.style.setProperty('--mx',(e.clientX/innerWidth*100)+'%');root.style.setProperty('--my',(e.clientY/innerHeight*100)+'%')});
+
 // contadores
-function count(el){const v=+el.dataset.n,t0=performance.now();(function f(t){const p=Math.min(1,(t-t0)/1800),e=1-Math.pow(1-p,4);el.textContent=money(v*e);if(p<1)requestAnimationFrame(f)})(t0)}
-// barras y entrada animada
+function count(el){const v=+el.dataset.n,t0=performance.now();(function f(t){const p=Math.min(1,(t-t0)/1500),e=1-Math.pow(1-p,4);el.textContent=money(v*e);if(p<1)requestAnimationFrame(f)})(t0)}
+
+// barras + entrada suave de obras
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;
- e.target.classList.add('vis-on');
+ e.target.classList.add('in-view');
  $$('[data-w]',e.target).forEach(b=>b.style.width=b.dataset.w+'%');
- $$('[data-n]',e.target).forEach(count);io.unobserve(e.target)}),{threshold:.18});
-$$('#balance,.chap,.hcard').forEach(s=>io.observe(s));
+ $$('[data-n]',e.target).forEach(count);io.unobserve(e.target)}),{threshold:.15});
+$$('#balance,.chap').forEach(s=>io.observe(s));
+
 // capítulo activo: cambia color de acento y riel
-const rails=$$('#rail a'),acc={g:'#439A38',m:'#A3238E',b:'#0284C7'};
+const rails=$$('#rail a'),acc={g:'#439A38',m:'#A3238E',b:'#0284c7'};
 const act=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;
  rails.forEach(a=>a.classList.toggle('on',a.dataset.t===e.target.id));
- root.style.setProperty('--acc',e.target.dataset.c?acc[e.target.dataset.c]:'#439A38')}),{rootMargin:'-35% 0px -45% 0px'});
-$$('#balance,.chap,#etapa-prev,#otras,#programas').forEach(s=>act.observe(s));
+ root.style.setProperty('--acc',e.target.dataset.c?acc[e.target.dataset.c]:'#439A38')}),{rootMargin:'-35% 0px -55% 0px'});
+$$('#balance,.chap,#etapa-prev,#programas').forEach(s=>act.observe(s));
+
 // galerías: pasan solas cuando la obra está en pantalla
 $$('.chap').forEach(s=>{const st=$('.stage',s),im=$$('img',st),th=$$('.thumbs button',s);let k=0,tm=null,vis=false;
  const go=n=>{k=(n+im.length)%im.length;im.forEach((x,j)=>x.classList.toggle('on',j===k));th.forEach((b,j)=>b.classList.toggle('on',j===k))};
@@ -416,9 +340,9 @@ $$('.chap').forEach(s=>{const st=$('.stage',s),im=$$('img',st),th=$$('.thumbs bu
  st.onclick=()=>{const src=im[k].src;if(!src)return;$('#lb img').src=src;$('#lb').classList.add('on')}});
 $('#lb').onclick=()=>$('#lb').classList.remove('on');
 addEventListener('keydown',e=>{if(e.key==='Escape')$('#lb').classList.remove('on')});
-// brillo en tarjetas y inclinación 3D
+
+// brillo en tarjetas KPI
 $$('.kpi').forEach(k=>k.addEventListener('pointermove',e=>{const r=k.getBoundingClientRect();k.style.setProperty('--x',e.clientX-r.left+'px');k.style.setProperty('--y',e.clientY-r.top+'px')}));
-$$('.card').forEach(c=>{c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.style.transform=`perspective(700px) rotateY(${x*8}deg) rotateX(${-y*8}deg)`});c.addEventListener('pointerleave',()=>c.style.transform='')});
 </script>
 </body>
 </html>
