@@ -155,6 +155,34 @@ section{padding:54px 0}
 .prog-gallery figure:hover img{transform:scale(1.06)}
 .prog-gallery figcaption{position:absolute;bottom:0;left:0;right:0;padding:8px 12px;font-size:12px;font-weight:700;color:#fff;background:linear-gradient(transparent,rgba(8,16,24,.82))}
 @media(min-width:640px){.prog-gallery figure{flex:0 0 280px}}
+/* mapa territorial interactivo de obras */
+.map-box{margin-top:24px;border-radius:26px;background:var(--glass);border:1px solid var(--line);padding:22px;box-shadow:0 16px 38px -24px rgba(15,23,42,.2);backdrop-filter:blur(10px)}
+.map-bar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin-bottom:18px}
+.map-filters{display:flex;flex-wrap:wrap;gap:8px}
+.mflt{cursor:pointer;font-family:Figtree,sans-serif;font-weight:700;font-size:.84rem;padding:8px 15px;border-radius:99px;border:1px solid var(--line);background:#fff;color:var(--ink);transition:.2s}
+.mflt.on{background:var(--acc);color:#fff;border-color:var(--acc)}
+.map-grid{display:grid;grid-template-columns:1.25fr .95fr;gap:20px;align-items:stretch}
+.map-canvas{position:relative;min-height:420px;border-radius:20px;overflow:hidden;border:1px solid rgba(15,23,42,.12);background:linear-gradient(160deg,#e6f2ff 0%,#f2f8f1 58%,#f8eef7 100%)}
+.map-svg{width:100%;height:100%;min-height:420px;display:block}
+.map-pin{cursor:pointer;transition:transform .22s ease}
+.map-pin:hover .pin-dot,.map-pin.on .pin-dot{transform:scale(1.22)}
+.map-pin .pin-ring{transform-box:fill-box;transform-origin:center;animation:pulsePin 2.4s ease-out infinite}
+@keyframes pulsePin{0%{transform:scale(.85);opacity:.65}100%{transform:scale(2.1);opacity:0}}
+.map-side{display:flex;flex-direction:column;gap:14px}
+.map-card{border-radius:20px;background:#fff;border:1px solid var(--line);padding:18px;box-shadow:0 10px 26px -18px rgba(15,23,42,.16)}
+.map-card-badge{display:inline-block;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;padding:3px 10px;border-radius:99px;background:color-mix(in srgb,var(--pcol,var(--g)) 14%,transparent);color:color-mix(in srgb,var(--pcol,var(--g)) 82%,#000);margin-bottom:8px}
+.map-card h3{font-size:1.15rem;margin-bottom:6px}
+.map-card p{font-size:.9rem;color:var(--mute)}
+.map-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.map-btn{display:inline-flex;align-items:center;gap:6px;text-decoration:none;font-weight:700;font-size:.86rem;padding:9px 15px;border-radius:99px;border:1px solid var(--line);background:#f8fafc;color:var(--ink);transition:.2s}
+.map-btn.pri{background:var(--pcol,var(--g));color:#fff;border-color:transparent}
+.map-list{display:grid;gap:8px;max-height:250px;overflow-y:auto;padding-right:4px}
+.map-item{cursor:pointer;text-align:left;width:100%;border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.85);padding:10px 13px;display:flex;justify-content:space-between;align-items:center;gap:10px;transition:.2s;font-family:Figtree,sans-serif}
+.map-item:hover,.map-item.on{border-color:var(--pcol,var(--g));background:color-mix(in srgb,var(--pcol,var(--g)) 8%,#fff)}
+.map-item strong{display:block;font-size:.9rem;color:var(--ink)}
+.map-item small{display:block;font-size:.78rem;color:var(--mute)}
+.map-dot{width:11px;height:11px;border-radius:50%;flex:none;background:var(--pcol,var(--g))}
+@media(max-width:900px){.map-grid{grid-template-columns:1fr}.map-canvas,.map-svg{min-height:340px}}
 footer{padding:46px 0;background:#0F172A;color:#fff;--mute:#9db0c2;--line:rgba(255,255,255,.15)}
 footer .wrap{display:flex;flex-wrap:wrap;gap:20px;justify-content:space-between;align-items:center}
 /* lightbox */
@@ -196,6 +224,54 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:20px;justify-content:space-between;
 </div></section>
 
 <main id="obras"></main>
+
+<section id="mapa-obras" data-c="b"><div class="wrap">
+  <h2 class="t">Mapa territorial de obras en Paraná</h2>
+  <p class="sub">Ubicación de referencia de las intervenciones del Presupuesto Participativo en la ciudad. Tocá un marcador o un barrio de la lista para ver el detalle y abrir la ubicación en Google Maps.</p>
+  <div class="map-box">
+    <div class="map-bar">
+      <div class="map-filters" id="map-filters">
+        <button class="mflt on" type="button" data-f="all">Todas</button>
+        <button class="mflt" type="button" data-f="2026">Finalizadas 2026</button>
+        <button class="mflt" type="button" data-f="curso">En marcha / Gestión</button>
+        <button class="mflt" type="button" data-f="ant">Ediciones 2015–2022</button>
+      </div>
+      <small style="color:var(--mute)" id="map-count"></small>
+    </div>
+    <div class="map-grid">
+      <div class="map-canvas">
+        <svg class="map-svg" id="parana-map" viewBox="0 0 640 460" role="img" aria-label="Mapa de referencia de obras en Paraná">
+          <defs>
+            <pattern id="cityGrid" width="32" height="32" patternUnits="userSpaceOnUse">
+              <path d="M 32 0 L 0 0 0 32" fill="none" stroke="rgba(15,23,42,.05)" stroke-width="1"/>
+            </pattern>
+          </defs>
+          <rect width="640" height="460" fill="url(#cityGrid)"/>
+          <!-- Río Paraná al oeste -->
+          <path d="M0,0 L118,0 C98,95 135,190 92,295 C65,360 112,415 88,460 L0,460 Z" fill="#bae6fd" opacity=".65"/>
+          <path d="M118,0 C98,95 135,190 92,295 C65,360 112,415 88,460" fill="none" stroke="#38bdf8" stroke-width="2.5" stroke-dasharray="6 4"/>
+          <text x="24" y="235" fill="#0369a1" font-size="13" font-weight="700" transform="rotate(-82 24 235)" opacity=".75">RÍO PARANÁ</text>
+          <!-- Ejes viales de referencia -->
+          <path d="M98,145 L595,125" stroke="rgba(15,23,42,.12)" stroke-width="2.2"/>
+          <path d="M105,250 L605,240" stroke="rgba(15,23,42,.12)" stroke-width="2.2"/>
+          <path d="M92,355 L590,365" stroke="rgba(15,23,42,.12)" stroke-width="2.2"/>
+          <path d="M240,20 L265,440" stroke="rgba(15,23,42,.1)" stroke-width="2"/>
+          <path d="M415,18 L435,442" stroke="rgba(15,23,42,.1)" stroke-width="2"/>
+          <!-- Etiquetas de zonas -->
+          <text x="275" y="188" fill="rgba(15,23,42,.38)" font-size="11" font-weight="700">ZONA CENTRO / NOROESTE</text>
+          <text x="435" y="112" fill="rgba(15,23,42,.38)" font-size="11" font-weight="700">ZONA ESTE</text>
+          <text x="275" y="340" fill="rgba(15,23,42,.38)" font-size="11" font-weight="700">ZONA SUR / OESTE</text>
+          <text x="438" y="395" fill="rgba(15,23,42,.38)" font-size="11" font-weight="700">ZONA SURESTE</text>
+          <g id="map-pins"></g>
+        </svg>
+      </div>
+      <div class="map-side">
+        <div class="map-card" id="map-detail"></div>
+        <div class="map-list" id="map-list"></div>
+      </div>
+    </div>
+  </div>
+</div></section>
 
 <section id="programas"><div class="wrap">
   <h2 class="t">Más allá de las obras</h2>
@@ -314,7 +390,75 @@ $$('.prog-gallery figure').forEach(fig=>fig.onclick=()=>{
 });
 
 // riel lateral
-$('#rail').innerHTML=[['balance','Balance'],...O.map((o,i)=>['ob'+(i+1),o.n]),['etapa-prev','Ed. 2015–2022'],['programas','Programas']].map(([id,n])=>`<a href="#${id}" data-t="${id}" aria-label="${n}"><span>${n}</span></a>`).join('');
+$('#rail').innerHTML=[['balance','Balance'],...O.map((o,i)=>['ob'+(i+1),o.n]),['etapa-prev','Ed. 2015–2022'],['mapa-obras','Mapa'],['programas','Programas']].map(([id,n])=>`<a href="#${id}" data-t="${id}" aria-label="${n}"><span>${n}</span></a>`).join('');
+
+// mapa territorial interactivo de obras en Paraná
+const MAP_PTS=[
+  {id:'ob1',grp:'2026',col:'#439A38',etapa:'Finalizada / Inaugurada 2026',tit:'Playón Multideportivo – Bº Jardines del Sur',barrio:'Bº Jardines del Sur',desc:'Puesta en valor con juegos adaptados, calistenia y sector matero.',target:'#ob1',q:'Playon Multideportivo Jardines del Sur Parana Entre Rios',x:335,y:372},
+  {id:'ob2',grp:'2026',col:'#439A38',etapa:'Finalizada / Inaugurada 2026',tit:'Plaza "Primera Junta" – Bº Mariano Moreno',barrio:'Bº Mariano Moreno',desc:'Intervención con mano de obra municipal, rampas, juegos y bebedero.',target:'#ob2',q:'Plaza Primera Junta Barrio Mariano Moreno Parana Entre Rios',x:255,y:282},
+  {id:'ob3',grp:'curso',col:'#A3238E',etapa:'En ejecución',tit:'Mejora de Espacio Público – Bº Puerto Viejo',barrio:'Bº Puerto Viejo',desc:'Conexiones de agua y cloacas, garitas, reductores y trabajo interáreas.',target:'#ob3',q:'Puerto Viejo Parana Entre Rios',x:142,y:178},
+  {id:'ob4',grp:'curso',col:'#A3238E',etapa:'En ejecución / Readecuación',tit:'Complejo de Piletas "El Sol"',barrio:'Bº El Sol',desc:'Readecuación, sala de bombas, elevador hidráulico y preparación de piletas.',target:'#ob4',q:'Complejo El Sol Parana Entre Rios',x:212,y:348},
+  {id:'ob5',grp:'curso',col:'#A3238E',etapa:'En ejecución',tit:'Iniciativas Barriales – Zona Este y Sureste',barrio:'El Trébol / VICOER / 20 de Junio',desc:'Infraestructura vial, desagües pluviales y saneamiento cloacal.',target:'#ob5',q:'Barrio El Trebol Parana Entre Rios',x:492,y:338},
+  {id:'ob6',grp:'curso',col:'#A3238E',etapa:'En gestión',tit:'Puesta en Valor SUM Paraná XX',barrio:'Bº Paraná XX',desc:'Compra de insumos de construcción, pinturería y ferretería.',target:'#ob6',q:'Barrio Parana XX Parana Entre Rios',x:388,y:325},
+  {id:'ob7',grp:'curso',col:'#A3238E',etapa:'Readecuación / En proyecto',tit:'"Nuestro Sueño" – Polideportivo Lomas del Sur',barrio:'Bº Lomas del Sur',desc:'Readecuación participativa integral del polideportivo barrial.',target:'#ob7',q:'Barrio Lomas del Sur Parana Entre Rios',x:315,y:408},
+  {id:'ant1',grp:'ant',col:'#0284c7',etapa:'Edición 2015 · Finalizada',tit:'Refacción Centro Comunitario San Roque',barrio:'Bº San Roque',desc:'Vicente del Castillo N.º 96 (entre Av. Fco. Ramírez y Brasil).',target:'#etapa-prev',q:'Vicente del Castillo 96 Parana Entre Rios',x:295,y:215},
+  {id:'ant2',grp:'ant',col:'#0284c7',etapa:'Edición 2022 · Finalizada',tit:'Cordón Cuneta Zona Vecinal Las Rosas',barrio:'Bº Las Rosas',desc:'Sector Almafuerte y Francia (~16 cuadras) y mejoras pluviales.',target:'#etapa-prev',q:'Almafuerte y Francia Parana Entre Rios',x:475,y:218},
+  {id:'ant3',grp:'ant',col:'#0284c7',etapa:'Edición 2022 · Finalizada',tit:'Salón Comunitario Ángel Puntín',barrio:'Bº Ángel Puntín / 20 de Junio',desc:'Calle Aguaribay y 1346 (Zona Comunal Sureste).',target:'#etapa-prev',q:'Aguaribay y 1346 Parana Entre Rios',x:452,y:368},
+  {id:'ant4',grp:'ant',col:'#0284c7',etapa:'Edición 2022 · Finalizada',tit:'Cordón Cuneta Barrio Aceitero',barrio:'Bº Aceitero / Bajada Grande',desc:'Bajada Grande, Calle H / Bº Aceitero (750 m).',target:'#etapa-prev',q:'Bajada Grande Parana Entre Rios',x:155,y:86},
+  {id:'ant5',grp:'ant',col:'#0284c7',etapa:'Edición 2022 · Finalizada',tit:'Extensión Red de Agua – Bº San Martín',barrio:'Bº San Martín',desc:'Sector Ameghino y Palestina (3.000 m de red y 240 conexiones).',target:'#etapa-prev',q:'Ameghino y Palestina Parana Entre Rios',x:198,y:248},
+  {id:'ant6',grp:'ant',col:'#0284c7',etapa:'Edición 2022 · Finalizada',tit:'Técnicas Barrio Villa María – Pavimentación',barrio:'Bº Villa María',desc:'Estado de Palestina entre Cura Gil Obligado y Arroyo Antoñico.',target:'#etapa-prev',q:'Estado de Palestina y Cura Gil Obligado Parana Entre Rios',x:172,y:298}
+];
+
+let mFilter='all', mSelected=MAP_PTS[0].id;
+const pinsEl=$('#map-pins'), listEl=$('#map-list'), detEl=$('#map-detail'), cntEl=$('#map-count');
+
+function renderMap(){
+  const items=mFilter==='all'?MAP_PTS:MAP_PTS.filter(p=>p.grp===mFilter);
+  if(!items.some(p=>p.id===mSelected)&&items.length)mSelected=items[0].id;
+  cntEl.textContent=`${items.length} ${items.length===1?'obra mostrada':'obras mostradas'}`;
+
+  pinsEl.innerHTML=items.map(p=>{
+    const active=p.id===mSelected;
+    return `<g class="map-pin ${active?'on':''}" transform="translate(${p.x},${p.y})" data-id="${p.id}" tabindex="0" role="button" aria-label="${p.tit} (${p.barrio})">
+      ${active?`<circle class="pin-ring" r="14" fill="${p.col}" opacity=".35"/>`:''}
+      <circle class="pin-dot" r="${active?9:7}" fill="${p.col}" stroke="#fff" stroke-width="2.5"/>
+      <text x="0" y="-13" text-anchor="middle" fill="#0F172A" font-size="10.5" font-weight="700" paint-order="stroke" stroke="#fff" stroke-width="3.5" stroke-linejoin="round">${p.barrio.split('/')[0].trim()}</text>
+    </g>`;
+  }).join('');
+
+  listEl.innerHTML=items.map(p=>`<button class="map-item ${p.id===mSelected?'on':''}" type="button" data-id="${p.id}" style="--pcol:${p.col}">
+    <div><strong>${p.tit}</strong><small>${p.barrio} · ${p.etapa}</small></div>
+    <span class="map-dot"></span>
+  </button>`).join('');
+
+  const cur=items.find(p=>p.id===mSelected)||items[0];
+  if(cur){
+    const gmaps='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(cur.q);
+    detEl.style.setProperty('--pcol',cur.col);
+    detEl.innerHTML=`<span class="map-card-badge">${cur.etapa}</span>
+      <h3>${cur.tit}</h3>
+      <p style="font-weight:700;color:var(--ink);margin-bottom:6px">${cur.barrio}</p>
+      <p>${cur.desc}</p>
+      <div class="map-actions">
+        <a class="map-btn pri" href="${cur.target}">Ir a la ficha</a>
+        <a class="map-btn" href="${gmaps}" target="_blank" rel="noopener">Abrir en Google Maps ↗</a>
+      </div>`;
+  }
+
+  $$('.map-pin, .map-item').forEach(el=>{
+    const pick=()=>{mSelected=el.dataset.id;renderMap()};
+    el.onclick=pick;
+    el.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pick()}};
+  });
+}
+
+$$('#map-filters .mflt').forEach(btn=>btn.onclick=()=>{
+  $$('#map-filters .mflt').forEach(b=>b.classList.remove('on'));
+  btn.classList.add('on');
+  mFilter=btn.dataset.f;
+  renderMap();
+});
+renderMap();
 
 // progreso, cursor
 const bar=$('#bar'),glow=$('#glow'),root=document.documentElement;
@@ -338,7 +482,7 @@ const rails=$$('#rail a'),acc={g:'#439A38',m:'#A3238E',b:'#0284c7'};
 const act=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;
  rails.forEach(a=>a.classList.toggle('on',a.dataset.t===e.target.id));
  root.style.setProperty('--acc',e.target.dataset.c?acc[e.target.dataset.c]:'#439A38')}),{rootMargin:'-35% 0px -55% 0px'});
-$$('#balance,.chap,#etapa-prev,#programas').forEach(s=>act.observe(s));
+$$('#balance,.chap,#etapa-prev,#mapa-obras,#programas').forEach(s=>act.observe(s));
 
 // galerías: pasan solas cuando la obra está en pantalla
 $$('.chap').forEach(s=>{const st=$('.stage',s),im=$$('img',st),th=$$('.thumbs button',s);let k=0,tm=null,vis=false;
