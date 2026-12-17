@@ -240,6 +240,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:20px;justify-content:space-between;
         <button class="mflt" type="button" data-f="curso">En marcha / Gestión</button>
         <button class="mflt" type="button" data-f="ant">Ediciones 2015–2022</button>
         <button class="mflt edit" type="button" id="map-edit-btn">Modo ubicar: OFF</button>
+        <button class="mflt" type="button" id="map-reset-btn" title="Restaurar coordenadas originales">Restaurar pines</button>
       </div>
       <small style="color:var(--mute)" id="map-count"></small>
     </div>
@@ -393,7 +394,43 @@ const MAP_PTS=[
 ];
 
 let mFilter='all', mSelected=MAP_PTS[0].id, mEdit=false, lMap=null, lLayer=null, copiedFlag=false;
-const listEl=$('#map-list'), detEl=$('#map-detail'), cntEl=$('#map-count'), editBtn=$('#map-edit-btn');
+const MAP_STORAGE_KEY='pp_parana_map_pts_2026_v1';
+const DEFAULT_MAP_PTS=MAP_PTS.map(p=>({...p}));
+const listEl=$('#map-list'), detEl=$('#map-detail'), cntEl=$('#map-count'), editBtn=$('#map-edit-btn'), resetBtn=$('#map-reset-btn');
+
+function saveMapCoords(){
+  try{
+    const slim=MAP_PTS.map(({id,lat,lng})=>({id,lat,lng}));
+    localStorage.setItem(MAP_STORAGE_KEY,JSON.stringify(slim));
+  }catch(err){}
+}
+
+function loadSavedMapCoords(){
+  try{
+    const raw=localStorage.getItem(MAP_STORAGE_KEY);
+    if(!raw)return;
+    const saved=JSON.parse(raw);
+    if(!Array.isArray(saved))return;
+    saved.forEach(s=>{
+      const pt=MAP_PTS.find(x=>x.id===s.id);
+      if(pt&&typeof s.lat==='number'&&typeof s.lng==='number'){
+        pt.lat=Number(s.lat.toFixed(6));
+        pt.lng=Number(s.lng.toFixed(6));
+      }
+    });
+  }catch(err){}
+}
+
+function resetMapCoords(){
+  MAP_PTS.forEach((p,idx)=>{
+    const base=DEFAULT_MAP_PTS[idx];
+    if(base){p.lat=base.lat;p.lng=base.lng;}
+  });
+  try{localStorage.removeItem(MAP_STORAGE_KEY);}catch(err){}
+  copiedFlag=false;
+}
+
+loadSavedMapCoords();
 
 function setPointCoords(id,lat,lng){
   const pt=MAP_PTS.find(x=>x.id===id);
@@ -401,11 +438,18 @@ function setPointCoords(id,lat,lng){
   pt.lat=Number(lat.toFixed(6));
   pt.lng=Number(lng.toFixed(6));
   copiedFlag=false;
+  saveMapCoords();
 }
 
 function initLeaflet(){
   if(!window.L||lMap||!$('#parana-leaflet'))return;
-  lMap=L.map('parana-leaflet',{center:[-31.746,-60.518],zoom:12,scrollWheelZoom:false});
+  lMap=L.map('parana-leaflet',{
+    center:[-31.746,-60.518],
+    zoom:12,
+    scrollWheelZoom:true,
+    touchZoom:true,
+    doubleClickZoom:true
+  });
   L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{
     maxZoom:19,
     attribution:'&copy; OpenStreetMap contributors'
@@ -516,6 +560,10 @@ editBtn.onclick=()=>{
   editBtn.classList.toggle('on',mEdit);
   editBtn.textContent=mEdit?'Modo ubicar: ON':'Modo ubicar: OFF';
   renderMap(false);
+};
+resetBtn.onclick=()=>{
+  resetMapCoords();
+  renderMap(true);
 };
 renderMap(true);
 
