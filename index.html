@@ -241,8 +241,9 @@ const PROGS=[
 const $=(s,e=document)=>e.querySelector(s),$$=(s,e=document)=>[...e.querySelectorAll(s)];
 const money=v=>'$'+v.toLocaleString('es-AR',{minimumFractionDigits:2,maximumFractionDigits:2});
 const fm=v=>v==null?'Por confirmar':money(v);
-const img=(s,c='',prio='auto')=>`<img src="${s}" alt="" decoding="async" fetchpriority="${prio}" class="${c}" onerror="this.style.display='none';this.parentNode.classList.add('ph')">`;
-const preload=srcs=>srcs.forEach(src=>{const i=new Image();i.decoding='async';i.src=src});
+const img=(s,c='',prio='auto',eager=false)=>`<img src="${s}" alt="" loading="${eager?'eager':'lazy'}" decoding="async" fetchpriority="${prio}" class="${c}" onerror="this.style.display='none';this.parentNode.classList.add('ph')">`;
+const whenIdle=cb=>('requestIdleCallback'in window)?requestIdleCallback(cb,{timeout:900}):setTimeout(cb,220);
+const preload=srcs=>{const list=srcs.filter(Boolean);let idx=0;const step=()=>{if(idx>=list.length)return;const i=new Image();i.decoding='async';i.src=list[idx++];whenIdle(step)};step()};
 
 // portada desplazable 2x2 con respaldos automáticos y carga prioritaria
 const H=[
@@ -252,7 +253,7 @@ const H=[
 ];
 function fb(el){const a=(el.dataset.a||'').split('|').filter(Boolean);if(a.length){el.dataset.a=a.slice(1).join('|');el.src=a[0]}else{el.style.display='none';el.parentNode.classList.add('ph')}}
 const trk=$('#trk');
-trk.innerHTML=H.map((p,pi)=>`<div class="pn">${p.map(([f,c,a=''],fi)=>`<figure><img src="fotos/${f}" alt="${c}" decoding="async" fetchpriority="${pi===0&&fi<2?'high':'auto'}" data-a="${a.split('|').filter(Boolean).map(x=>'fotos/'+x).join('|')}" onerror="fb(this)"><figcaption>${c}</figcaption></figure>`).join('')}</div>`).join('');
+trk.innerHTML=H.map((p,pi)=>`<div class="pn">${p.map(([f,c,a=''],fi)=>`<figure><img src="fotos/${f}" alt="${c}" loading="${pi===0?'eager':'lazy'}" decoding="async" fetchpriority="${pi===0&&fi<2?'high':'low'}" data-a="${a.split('|').filter(Boolean).map(x=>'fotos/'+x).join('|')}" onerror="fb(this)"><figcaption>${c}</figcaption></figure>`).join('')}</div>`).join('');
 $('#dots').innerHTML=H.map((_,i)=>`<button class="d" aria-label="Vista ${i+1}"></button>`).join('');
 let hi=0,ht;const hd=$$('#dots .d');
 const paint=()=>hd.forEach((d,j)=>d.classList.toggle('on',j===hi));
@@ -267,9 +268,10 @@ paint();hplay();
 // render de una obra
 function renderObra(o,i,num){
   const tot=(o.u||0)+(o.r||0);
+  const firstEager=i<2;
   return `<article class="chap" id="ob${i+1}" data-c="${o.c}" data-n="${o.n}"><div class="in">
-    <div class="vis"><div class="stage" data-i="${i}"><span class="chip">${o.cat}</span>${o.ilus?`<span class="chip-ilus">${o.ilus}</span>`:''}${o.f.map((f,k)=>img('fotos/'+f,k?'':'on',i===0&&k===0?'high':'auto')).join('')}</div>
-    <div class="thumbs">${o.f.map((f,k)=>`<button class="${k?'':'on'}" aria-label="Foto ${k+1}" data-k="${k}">${img('fotos/'+f)}</button>`).join('')}</div></div>
+    <div class="vis"><div class="stage" data-i="${i}"><span class="chip">${o.cat}</span>${o.ilus?`<span class="chip-ilus">${o.ilus}</span>`:''}${o.f.map((f,k)=>img('fotos/'+f,k?'':'on',i===0&&k===0?'high':(k===0?'auto':'low'),firstEager&&k===0)).join('')}</div>
+    <div class="thumbs">${o.f.map((f,k)=>`<button class="${k?'':'on'}" aria-label="Foto ${k+1}" data-k="${k}">${img('fotos/'+f,'','low',firstEager&&k<3)}</button>`).join('')}</div></div>
     <div class="txt"><span class="chap-num">Obra ${String(num).padStart(2,'0')} / ${String(O.length).padStart(2,'0')}</span><span class="place">${o.pl}</span><h3>${o.t}</h3><p class="exp">${o.ex}</p><p style="margin-top:12px">${o.tx}</p>
     <div class="ledger"><div class="row"><span>Estimado / referencia</span><b>${fm(o.est)}</b></div><div class="row u"><span>Utilizado (imputado)</span><b>${fm(o.u)}</b></div><div class="row r"><span>Reservado</span><b>${fm(o.r)}</b></div>
     ${tot&&o.u!=null?`<div class="meter" title="Utilizado y reservado"><i style="background:var(--g)" data-w="${o.u/tot*100}"></i><i style="background:var(--m)" data-w="${(o.r||0)/tot*100}"></i></div>`:''}
@@ -298,7 +300,7 @@ $('#obras').innerHTML=
 $('#prog-list').innerHTML=PROGS.map((p,idx)=>`<article class="prog-card open" style="--acc:${p.col}" id="prog-${idx}">
   <div class="prog-head"><div><span class="place" style="color:${p.col}">${p.tag}</span><h3>${p.tit}</h3><p>${p.desc}</p></div>
   <button class="prog-toggle" type="button" data-idx="${idx}">Ocultar galería</button></div>
-  <div class="prog-body"><div class="prog-gallery">${p.fotos.map(([f,cap,alt=''])=>`<figure data-src="fotos/${f}"><img src="fotos/${f}" alt="${cap}" decoding="async" data-a="${alt?'fotos/'+alt:''}" onerror="fb(this)"><figcaption>${cap}</figcaption></figure>`).join('')}</div></div>
+  <div class="prog-body"><div class="prog-gallery">${p.fotos.map(([f,cap,alt=''],fi)=>`<figure data-src="fotos/${f}"><img src="fotos/${f}" alt="${cap}" loading="${fi<2?'eager':'lazy'}" decoding="async" fetchpriority="${fi<2?'auto':'low'}" data-a="${alt?'fotos/'+alt:''}" onerror="fb(this)"><figcaption>${cap}</figcaption></figure>`).join('')}</div></div>
 </article>`).join('');
 $$('.prog-toggle').forEach(btn=>btn.onclick=()=>{
   const card=$('#prog-'+btn.dataset.idx);
@@ -328,8 +330,8 @@ const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return
  $$('[data-w]',e.target).forEach(b=>b.style.width=b.dataset.w+'%');
  $$('[data-n]',e.target).forEach(count);
  preload($$('.stage img',e.target).map(x=>x.getAttribute('src')).filter(Boolean));
- io.unobserve(e.target)}),{rootMargin:'220px 0px',threshold:.08});
-$$('#balance,.chap').forEach(s=>io.observe(s));
+ io.unobserve(e.target)}),{rootMargin:'320px 0px',threshold:.06});
+$$('#balance,.chap,#programas').forEach(s=>io.observe(s));
 
 // capítulo activo: cambia color de acento y riel
 const rails=$$('#rail a'),acc={g:'#439A38',m:'#A3238E',b:'#0284c7'};
