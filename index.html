@@ -146,11 +146,14 @@ section{padding:54px 0}
 .prog-toggle:hover{background:var(--acc);color:#fff}
 .prog-body{margin-top:20px;padding-top:20px;border-top:1px dashed var(--line);display:none}
 .prog-card.open .prog-body{display:block;animation:fade .35s}
-.prog-gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:12px}
-.prog-gallery figure{position:relative;aspect-ratio:4/3;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:#e2e8f0;cursor:zoom-in}
-.prog-gallery img{width:100%;height:100%;object-fit:cover;transition:transform .4s}
+.prog-gallery{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;padding-bottom:12px;scrollbar-width:thin;scrollbar-color:var(--acc) transparent}
+.prog-gallery::-webkit-scrollbar{height:6px}
+.prog-gallery::-webkit-scrollbar-thumb{background:var(--acc);border-radius:99px}
+.prog-gallery figure{flex:0 0 82%;max-width:340px;scroll-snap-align:start;position:relative;aspect-ratio:4/3;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:#e2e8f0;cursor:zoom-in}
+.prog-gallery img{width:100%;height:100%;object-fit:cover;transition:transform .4s;display:block}
 .prog-gallery figure:hover img{transform:scale(1.06)}
-.prog-gallery figcaption{position:absolute;bottom:0;left:0;right:0;padding:6px 10px;font-size:11px;font-weight:700;color:#fff;background:linear-gradient(transparent,rgba(8,16,24,.78))}
+.prog-gallery figcaption{position:absolute;bottom:0;left:0;right:0;padding:8px 12px;font-size:12px;font-weight:700;color:#fff;background:linear-gradient(transparent,rgba(8,16,24,.82))}
+@media(min-width:640px){.prog-gallery figure{flex:0 0 280px}}
 footer{padding:46px 0;background:#0F172A;color:#fff;--mute:#9db0c2;--line:rgba(255,255,255,.15)}
 footer .wrap{display:flex;flex-wrap:wrap;gap:20px;justify-content:space-between;align-items:center}
 /* lightbox */
@@ -230,8 +233,8 @@ const OBRAS_ANT=[
 ];
 
 const PROGS=[
-  {tag:'Participación juvenil',col:'var(--m)',tit:'#YoParticipoEnComunidad',desc:'Participación ciudadana juvenil en escuelas secundarias de Paraná. Con antecedente de 10 talleres y unos 300 estudiantes, en 2026 sumó escuelas y un encuentro de cierre en Sala Mayo con más de 300 estudiantes.',fotos:[['yoparticipo1.jpg','Talleres en escuelas'],['yoparticipo2.png','Jornada participativa'],['yoparticipo3.png','Trabajo en grupo'],['cierreeyoparticipo1.png','Cierre en Sala Mayo'],['cierreeyoparticipo2.png','Encuentro juvenil'],['cierreeyoparticipo3.png','Exposición de ideas'],['cierreeyoparticipo4.png','Participación estudiantil'],['cierreeyoparticipo5.png','Cierre 2026']]},
-  {tag:'Identidad barrial',col:'var(--g)',tit:'Elegí el Nombre',desc:'Procesos participativos para nombrar calles y espacios públicos. El informe base registra 9 espacios nombrados (Bajada Grande, 5 calles; El Trébol, Plaza "Esperanza"; Las Rosas, Plaza "Poetas de Las Rosas"; San Jorge, 2 calles) y procesos en planificación en Mosconi II y Circundante, Villa María y 4 de Junio.',fotos:[['nomenclatura1.jpg','Elegí el Nombre'],['nomenclatura2.jpg','Votación barrial'],['nomenclatura3.jpg','Identidad comunitaria'],['nomenclatura4.jpg','Señalización de espacios']]}
+  {tag:'Participación juvenil',col:'var(--m)',tit:'#YoParticipoEnComunidad',desc:'Participación ciudadana juvenil en escuelas secundarias de Paraná. Con antecedente de 10 talleres y unos 300 estudiantes, en 2026 sumó escuelas y un encuentro de cierre en Sala Mayo con más de 300 estudiantes.',fotos:[['yoparticipo1.jpg','Talleres en escuelas',''],['yoparticipo2.png','Jornada participativa',''],['yoparticipo3.png','Trabajo en grupo',''],['cierreyoparticipo1.png','Cierre en Sala Mayo','cierreeyoparticipo1.png'],['cierreeyoparticipo1.png','Cierre en Sala Mayo (II)','cierreyoparticipo1.png'],['cierreeyoparticipo2.png','Encuentro juvenil',''],['cierreeyoparticipo3.png','Exposición de ideas',''],['cierreeyoparticipo4.png','Participación estudiantil',''],['cierreeyoparticipo5.png','Cierre 2026','']]},
+  {tag:'Identidad barrial',col:'var(--g)',tit:'Elegí el Nombre',desc:'Procesos participativos para nombrar calles y espacios públicos. El informe base registra 9 espacios nombrados (Bajada Grande, 5 calles; El Trébol, Plaza "Esperanza"; Las Rosas, Plaza "Poetas de Las Rosas"; San Jorge, 2 calles) y procesos en planificación en Mosconi II y Circundante, Villa María y 4 de Junio.',fotos:[['nomenclatura1.jpg','Elegí el Nombre',''],['nomenclatura2.jpg','Votación barrial',''],['nomenclatura3.jpg','Identidad comunitaria',''],['nomenclatura4.jpg','Señalización de espacios','']]}
 ];
 
 const $=(s,e=document)=>e.querySelector(s),$$=(s,e=document)=>[...e.querySelectorAll(s)];
@@ -289,11 +292,11 @@ $('#obras').innerHTML=
     <details><summary>Ver ficha técnica completa y mejoras</summary><div class="pdetail"><p><b>Referente / Ejecución:</b> ${p.ref}</p><p>${p.detalle}</p></div></details>
   </article>`).join('')}</div></div></div>`;
 
-// programas desplegables con galería de fotos
-$('#prog-list').innerHTML=PROGS.map((p,idx)=>`<article class="prog-card" style="--acc:${p.col}" id="prog-${idx}">
+// programas desplegados por defecto con galería deslizable (swipe)
+$('#prog-list').innerHTML=PROGS.map((p,idx)=>`<article class="prog-card open" style="--acc:${p.col}" id="prog-${idx}">
   <div class="prog-head"><div><span class="place" style="color:${p.col}">${p.tag}</span><h3>${p.tit}</h3><p>${p.desc}</p></div>
-  <button class="prog-toggle" type="button" data-idx="${idx}">Ver galería de fotos (${p.fotos.length})</button></div>
-  <div class="prog-body"><div class="prog-gallery">${p.fotos.map(([f,cap])=>`<figure data-src="fotos/${f}">${img('fotos/'+f)}<figcaption>${cap}</figcaption></figure>`).join('')}</div></div>
+  <button class="prog-toggle" type="button" data-idx="${idx}">Ocultar galería</button></div>
+  <div class="prog-body"><div class="prog-gallery">${p.fotos.map(([f,cap,alt=''])=>`<figure data-src="fotos/${f}"><img src="fotos/${f}" alt="${cap}" loading="lazy" data-a="${alt?'fotos/'+alt:''}" onerror="fb(this)"><figcaption>${cap}</figcaption></figure>`).join('')}</div></div>
 </article>`).join('');
 $$('.prog-toggle').forEach(btn=>btn.onclick=()=>{
   const card=$('#prog-'+btn.dataset.idx);
