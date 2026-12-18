@@ -157,12 +157,13 @@ section{padding:54px 0}
 .prog-gallery figure:hover img{transform:scale(1.06)}
 .prog-gallery figcaption{position:absolute;bottom:0;left:0;right:0;padding:8px 12px;font-size:12px;font-weight:700;color:#fff;background:linear-gradient(transparent,rgba(8,16,24,.82))}
 @media(min-width:640px){.prog-gallery figure{flex:0 0 280px}}
-/* mapa realista interactivo de obras en Paraná (Leaflet - marcadores fijos) */
+/* mapa realista interactivo de obras en Paraná (Leaflet) */
 .map-box{margin-top:24px;border-radius:26px;background:var(--glass);border:1px solid var(--line);padding:22px;box-shadow:0 16px 38px -24px rgba(15,23,42,.2);backdrop-filter:blur(10px)}
 .map-bar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin-bottom:18px}
 .map-filters{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .mflt{cursor:pointer;font-family:Figtree,sans-serif;font-weight:700;font-size:.84rem;padding:8px 15px;border-radius:99px;border:1px solid var(--line);background:#fff;color:var(--ink);transition:.2s}
 .mflt.on{background:var(--acc);color:#fff;border-color:var(--acc)}
+.mflt.edit.on{background:#0F172A;color:#fff;border-color:#0F172A}
 .map-grid{display:grid;grid-template-columns:1.25fr .95fr;gap:20px;align-items:stretch}
 .map-canvas{position:relative;min-height:440px;height:440px;border-radius:20px;overflow:hidden;border:1px solid rgba(15,23,42,.12);background:#e2e8f0;z-index:1}
 #parana-leaflet{width:100%;height:100%;z-index:1}
@@ -174,6 +175,8 @@ section{padding:54px 0}
 .map-card-badge{display:inline-block;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;padding:3px 10px;border-radius:99px;background:color-mix(in srgb,var(--pcol,var(--g)) 14%,transparent);color:color-mix(in srgb,var(--pcol,var(--g)) 82%,#000);margin-bottom:8px}
 .map-card h3{font-size:1.15rem;margin-bottom:6px}
 .map-card p{font-size:.9rem;color:var(--mute)}
+.coords-box{margin-top:12px;padding:10px 12px;border-radius:14px;background:#f8fafc;border:1px solid var(--line);font-size:.82rem;color:var(--ink)}
+.coords-box code{display:block;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.78rem;color:#0f172a;margin-top:4px;user-select:all;word-break:break-all}
 .map-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
 .map-btn{cursor:pointer;display:inline-flex;align-items:center;gap:6px;text-decoration:none;font-family:Figtree,sans-serif;font-weight:700;font-size:.86rem;padding:9px 15px;border-radius:99px;border:1px solid var(--line);background:#f8fafc;color:var(--ink);transition:.2s}
 .map-btn.pri{background:var(--pcol,var(--g));color:#fff;border-color:transparent}
@@ -228,7 +231,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:20px;justify-content:space-between;
 
 <section id="mapa-obras" data-c="b"><div class="wrap">
   <h2 class="t">Mapa territorial de obras en Paraná</h2>
-  <p class="sub">Mapa real de la ciudad de Paraná con la ubicación de cada obra. Podés hacer zoom con la rueda del mouse o con dos dedos y tocar un marcador o un barrio de la lista para ver el detalle.</p>
+  <p class="sub">Mapa real de la ciudad de Paraná con la ubicación de referencia de cada obra. Tocá un marcador o un barrio de la lista para centrar la vista, o activá <strong>Modo ubicar</strong> para arrastrar cada pin y copiar las coordenadas exactas.</p>
   <div class="map-box">
     <div class="map-bar">
       <div class="map-filters" id="map-filters">
@@ -236,6 +239,8 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:20px;justify-content:space-between;
         <button class="mflt" type="button" data-f="2026">Finalizadas 2026</button>
         <button class="mflt" type="button" data-f="curso">En marcha / Gestión</button>
         <button class="mflt" type="button" data-f="ant">Ediciones 2015–2022</button>
+        <button class="mflt edit" type="button" id="map-edit-btn">Modo ubicar: OFF</button>
+        <button class="mflt" type="button" id="map-reset-btn" title="Restaurar coordenadas originales">Restaurar pines</button>
       </div>
       <small style="color:var(--mute)" id="map-count"></small>
     </div>
@@ -371,7 +376,7 @@ $$('.prog-gallery figure').forEach(fig=>fig.onclick=()=>{
 // riel lateral
 $('#rail').innerHTML=[['balance','Balance'],...O.map((o,i)=>['ob'+(i+1),o.n]),['etapa-prev','Ed. 2015–2022'],['mapa-obras','Mapa'],['programas','Programas']].map(([id,n])=>`<a href="#${id}" data-t="${id}" aria-label="${n}"><span>${n}</span></a>`).join('');
 
-// mapa real interactivo de obras en Paraná (Leaflet + OpenStreetMap - marcadores FIJOS)
+// mapa real interactivo de obras en Paraná (Leaflet + OpenStreetMap + modo ubicar manual)
 const MAP_PTS=[
   {id:'ob1',grp:'2026',col:'#439A38',etapa:'Finalizada / Inaugurada 2026',tit:'Playón Multideportivo – Bº Jardines del Sur',barrio:'Bº Jardines del Sur',desc:'Puesta en valor con juegos adaptados, calistenia y sector matero.',target:'#ob1',q:'Playon Multideportivo Jardines del Sur Parana Entre Rios',lat:-31.7785,lng:-60.5142},
   {id:'ob2',grp:'2026',col:'#439A38',etapa:'Finalizada / Inaugurada 2026',tit:'Plaza "Primera Junta" – Bº Mariano Moreno',barrio:'Bº Mariano Moreno',desc:'Intervención con mano de obra municipal, rampas, juegos y bebedero.',target:'#ob2',q:'Plaza Primera Junta Barrio Mariano Moreno Parana Entre Rios',lat:-31.7492,lng:-60.5315},
@@ -388,8 +393,53 @@ const MAP_PTS=[
   {id:'ant6',grp:'ant',col:'#0284c7',etapa:'Edición 2022 · Finalizada',tit:'Técnicas Barrio Villa María – Pavimentación',barrio:'Bº Villa María',desc:'Estado de Palestina entre Cura Gil Obligado y Arroyo Antoñico.',target:'#etapa-prev',q:'Estado de Palestina y Cura Gil Obligado Parana Entre Rios',lat:-31.7568,lng:-60.5486}
 ];
 
-let mFilter='all', mSelected=MAP_PTS[0].id, lMap=null, lLayer=null;
-const listEl=$('#map-list'), detEl=$('#map-detail'), cntEl=$('#map-count');
+let mFilter='all', mSelected=MAP_PTS[0].id, mEdit=false, lMap=null, lLayer=null, copiedFlag=false;
+const MAP_STORAGE_KEY='pp_parana_map_pts_2026_v1';
+const DEFAULT_MAP_PTS=MAP_PTS.map(p=>({...p}));
+const listEl=$('#map-list'), detEl=$('#map-detail'), cntEl=$('#map-count'), editBtn=$('#map-edit-btn'), resetBtn=$('#map-reset-btn');
+
+function saveMapCoords(){
+  try{
+    const slim=MAP_PTS.map(({id,lat,lng})=>({id,lat,lng}));
+    localStorage.setItem(MAP_STORAGE_KEY,JSON.stringify(slim));
+  }catch(err){}
+}
+
+function loadSavedMapCoords(){
+  try{
+    const raw=localStorage.getItem(MAP_STORAGE_KEY);
+    if(!raw)return;
+    const saved=JSON.parse(raw);
+    if(!Array.isArray(saved))return;
+    saved.forEach(s=>{
+      const pt=MAP_PTS.find(x=>x.id===s.id);
+      if(pt&&typeof s.lat==='number'&&typeof s.lng==='number'){
+        pt.lat=Number(s.lat.toFixed(6));
+        pt.lng=Number(s.lng.toFixed(6));
+      }
+    });
+  }catch(err){}
+}
+
+function resetMapCoords(){
+  MAP_PTS.forEach((p,idx)=>{
+    const base=DEFAULT_MAP_PTS[idx];
+    if(base){p.lat=base.lat;p.lng=base.lng;}
+  });
+  try{localStorage.removeItem(MAP_STORAGE_KEY);}catch(err){}
+  copiedFlag=false;
+}
+
+loadSavedMapCoords();
+
+function setPointCoords(id,lat,lng){
+  const pt=MAP_PTS.find(x=>x.id===id);
+  if(!pt)return;
+  pt.lat=Number(lat.toFixed(6));
+  pt.lng=Number(lng.toFixed(6));
+  copiedFlag=false;
+  saveMapCoords();
+}
 
 function initLeaflet(){
   if(!window.L||lMap||!$('#parana-leaflet'))return;
@@ -405,13 +455,22 @@ function initLeaflet(){
     attribution:'&copy; OpenStreetMap contributors'
   }).addTo(lMap);
   lLayer=L.layerGroup().addTo(lMap);
+  lMap.on('click',e=>{
+    if(!mEdit||!mSelected)return;
+    setPointCoords(mSelected,e.latlng.lat,e.latlng.lng);
+    renderMap(false);
+  });
+}
+
+function formatMapPtsCode(){
+  return 'const MAP_PTS=[\n'+MAP_PTS.map(p=>`  {id:'${p.id}',grp:'${p.grp}',col:'${p.col}',etapa:${JSON.stringify(p.etapa)},tit:${JSON.stringify(p.tit)},barrio:${JSON.stringify(p.barrio)},desc:${JSON.stringify(p.desc)},target:'${p.target}',q:${JSON.stringify(p.q)},lat:${p.lat},lng:${p.lng}}`).join(',\n')+'\n];';
 }
 
 function renderMap(shouldCenter=true){
   initLeaflet();
   const items=mFilter==='all'?MAP_PTS:MAP_PTS.filter(p=>p.grp===mFilter);
   if(!items.some(p=>p.id===mSelected)&&items.length)mSelected=items[0].id;
-  cntEl.textContent=`${items.length} ${items.length===1?'obra mostrada':'obras mostradas'}`;
+  cntEl.textContent=`${items.length} ${items.length===1?'obra mostrada':'obras mostradas'}${mEdit?' · Arrastrá un pin o tocá el mapa':''}`;
 
   if(lLayer){
     lLayer.clearLayers();
@@ -423,9 +482,15 @@ function renderMap(shouldCenter=true){
         iconSize:[20,20],
         iconAnchor:[10,10]
       });
-      const mk=L.marker([p.lat,p.lng],{icon,draggable:false}).addTo(lLayer);
+      const mk=L.marker([p.lat,p.lng],{icon,draggable:mEdit}).addTo(lLayer);
       mk.bindTooltip(`${p.barrio} — ${p.tit}`,{direction:'top',offset:[0,-8]});
       mk.on('click',()=>{mSelected=p.id;renderMap(false)});
+      mk.on('dragend',ev=>{
+        const pos=ev.target.getLatLng();
+        mSelected=p.id;
+        setPointCoords(p.id,pos.lat,pos.lng);
+        renderMap(false);
+      });
     });
   }
 
@@ -445,10 +510,36 @@ function renderMap(shouldCenter=true){
       <h3>${cur.tit}</h3>
       <p style="font-weight:700;color:var(--ink);margin-bottom:6px">${cur.barrio}</p>
       <p>${cur.desc}</p>
+      <div class="coords-box">
+        <strong>Coordenadas actuales:</strong>
+        <code>lat: ${cur.lat}, lng: ${cur.lng}</code>
+      </div>
       <div class="map-actions">
         <a class="map-btn pri" href="${cur.target}">Ir a la ficha</a>
         <a class="map-btn" href="${gmaps}" target="_blank" rel="noopener">Abrir en Google Maps ↗</a>
+        ${mEdit?`<button class="map-btn" type="button" id="copy-map-pts">${copiedFlag?'¡MAP_PTS copiado!':'Copiar MAP_PTS'}</button>`:''}
       </div>`;
+
+    const copyBtn=$('#copy-map-pts');
+    if(copyBtn){
+      copyBtn.onclick=()=>{
+        const code=formatMapPtsCode();
+        if(navigator.clipboard&&navigator.clipboard.writeText){
+          navigator.clipboard.writeText(code).catch(()=>{});
+        }
+        const ta=document.createElement('textarea');
+        ta.value=code;
+        ta.setAttribute('readonly','');
+        ta.style.position='fixed';
+        ta.style.opacity='0';
+        document.body.appendChild(ta);
+        ta.select();
+        try{document.execCommand('copy')}catch(err){}
+        document.body.removeChild(ta);
+        copiedFlag=true;
+        copyBtn.textContent='¡MAP_PTS copiado!';
+      };
+    }
   }
 
   $$('.map-item').forEach(el=>{
@@ -457,11 +548,23 @@ function renderMap(shouldCenter=true){
 }
 
 $$('#map-filters .mflt').forEach(btn=>btn.onclick=()=>{
-  $$('#map-filters .mflt').forEach(b=>b.classList.remove('on'));
+  if(btn.id==='map-edit-btn')return;
+  $$('#map-filters .mflt').forEach(b=>{if(b.id!=='map-edit-btn')b.classList.remove('on')});
   btn.classList.add('on');
   mFilter=btn.dataset.f;
   renderMap(true);
 });
+
+editBtn.onclick=()=>{
+  mEdit=!mEdit;
+  editBtn.classList.toggle('on',mEdit);
+  editBtn.textContent=mEdit?'Modo ubicar: ON':'Modo ubicar: OFF';
+  renderMap(false);
+};
+resetBtn.onclick=()=>{
+  resetMapCoords();
+  renderMap(true);
+};
 renderMap(true);
 
 // progreso, cursor
