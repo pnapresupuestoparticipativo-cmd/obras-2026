@@ -297,8 +297,12 @@ const $=(s,e=document)=>e.querySelector(s),$$=(s,e=document)=>[...e.querySelecto
 const money=v=>'$'+v.toLocaleString('es-AR',{minimumFractionDigits:2,maximumFractionDigits:2});
 const fm=v=>v==null?'Por confirmar':money(v);
 const img=(s,c='',prio='auto',eager=false)=>`<img src="${s}" alt="" loading="${eager?'eager':'lazy'}" decoding="async" fetchpriority="${prio}" class="${c}" onerror="this.style.display='none';this.parentNode.classList.add('ph')">`;
-const whenIdle=cb=>('requestIdleCallback'in window)?requestIdleCallback(cb,{timeout:900}):setTimeout(cb,220);
-const preload=srcs=>{const list=srcs.filter(Boolean);let idx=0;const step=()=>{if(idx>=list.length)return;const i=new Image();i.decoding='async';i.src=list[idx++];whenIdle(step)};step()};
+const whenIdle=cb=>('requestIdleCallback'in window)?requestIdleCallback(cb,{timeout:1400}):setTimeout(cb,450);
+const preload=srcs=>{
+  const conn=navigator.connection||navigator.mozConnection||navigator.webkitConnection;
+  if(conn&&(conn.saveData||/2g|slow-2g/.test(conn.effectiveType||'')))return;
+  const list=srcs.filter(Boolean);let idx=0;const step=()=>{if(idx>=list.length)return;const i=new Image();i.decoding='async';i.src=list[idx++];whenIdle(step)};step()
+};
 
 // portada desplazable 2x2 con respaldos automáticos y carga prioritaria
 const H=[
@@ -323,10 +327,10 @@ paint();hplay();
 // render de una obra
 function renderObra(o,i,num){
   const tot=(o.u||0)+(o.r||0);
-  const firstEager=i<2;
+  const firstEager=i===0;
   return `<article class="chap" id="ob${i+1}" data-c="${o.c}" data-n="${o.n}"><div class="in">
     <div class="vis"><div class="stage" data-i="${i}"><span class="chip">${o.cat}</span>${o.ilus?`<span class="chip-ilus">${o.ilus}</span>`:''}${o.f.map((f,k)=>img('fotos/'+f,k?'':'on',i===0&&k===0?'high':(k===0?'auto':'low'),firstEager&&k===0)).join('')}</div>
-    <div class="thumbs">${o.f.map((f,k)=>`<button class="${k?'':'on'}" aria-label="Foto ${k+1}" data-k="${k}">${img('fotos/'+f,'','low',firstEager&&k<3)}</button>`).join('')}</div></div>
+    <div class="thumbs">${o.f.map((f,k)=>`<button class="${k?'':'on'}" aria-label="Foto ${k+1}" data-k="${k}">${img('fotos/'+f,'','low',false)}</button>`).join('')}</div></div>
     <div class="txt"><span class="chap-num">Obra ${String(num).padStart(2,'0')} / ${String(O.length).padStart(2,'0')}</span><span class="place">${o.pl}</span><h3>${o.t}</h3><p class="exp">${o.ex}</p><p style="margin-top:12px">${o.tx}</p>
     <div class="ledger"><div class="row"><span>Estimado / referencia</span><b>${fm(o.est)}</b></div><div class="row u"><span>Utilizado (imputado)</span><b>${fm(o.u)}</b></div><div class="row r"><span>Reservado</span><b>${fm(o.r)}</b></div>
     ${tot&&o.u!=null?`<div class="meter" title="Utilizado y reservado"><i style="background:var(--g)" data-w="${o.u/tot*100}"></i><i style="background:var(--m)" data-w="${(o.r||0)/tot*100}"></i></div>`:''}
