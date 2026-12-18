@@ -26,8 +26,6 @@ a{color:inherit}
 /* traza fluvial y topográfica sutil de Paraná */
 .bg-curves{position:fixed;inset:0;z-index:-2;width:100%;height:100%;pointer-events:none;opacity:.72;-webkit-mask-image:radial-gradient(ellipse 85% 78% at 50% 48%,#000 45%,transparent 100%);mask-image:radial-gradient(ellipse 85% 78% at 50% 48%,#000 45%,transparent 100%)}
 .bg-curves path,.bg-curves ellipse,.bg-curves circle,.bg-curves line{transition:stroke .65s ease,fill .65s ease,opacity .65s ease}
-.bg-parana-tag{position:fixed;right:24px;bottom:18px;z-index:-1;pointer-events:none;font-family:Unbounded,sans-serif;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:color-mix(in srgb,var(--acc) 68%,#0f172a);background:rgba(255,255,255,.78);padding:5px 11px;border-radius:99px;border:1px solid color-mix(in srgb,var(--acc) 26%,transparent);user-select:none;transition:color .6s,border-color .6s}
-@media(max-width:860px){.bg-parana-tag{display:none}}
 #bar{position:fixed;top:0;left:0;height:3px;width:100%;transform-origin:0;transform:scaleX(0);background:linear-gradient(90deg,var(--g),var(--m),var(--b));z-index:90}
 /* riel de capítulos */
 #rail{position:fixed;left:18px;top:50%;transform:translateY(-50%);z-index:80;display:flex;flex-direction:column;gap:12px}
@@ -38,9 +36,15 @@ a{color:inherit}
 .wrap{max-width:1440px;width:100%;margin:0 auto;padding:0 28px 0 56px}
 /* hero con grilla 2x2 equilibrada */
 .hero{position:relative;min-height:82svh;display:flex;align-items:center;background:#0F172A;overflow:hidden;max-width:100%}
-.hero:before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(8,16,24,.88),rgba(8,16,24,.52) 58%,rgba(8,16,24,.28));pointer-events:none}
+.hero:before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(6,12,20,.93),rgba(6,12,20,.76) 56%,rgba(6,12,20,.42));pointer-events:none}
 .hero .wrap{position:relative;z-index:2;width:100%;padding-top:60px;padding-bottom:96px;pointer-events:none}
 .hero .wrap>*{pointer-events:auto}
+.lead{color:rgba(255,255,255,.94);max-width:58ch;margin-top:16px;font-size:clamp(1rem,1.45vw,1.22rem);line-height:1.6;text-shadow:0 2px 14px rgba(0,0,0,.65)}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px;align-items:center}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;font-family:Figtree,sans-serif;font-weight:700;font-size:.95rem;padding:12px 22px;border-radius:99px;border:1.5px solid rgba(255,255,255,.45);background:rgba(15,23,42,.55);color:#fff;backdrop-filter:blur(8px);box-shadow:0 10px 26px rgba(0,0,0,.35);transition:transform .2s,background .2s,border-color .2s}
+.btn:hover{transform:translateY(-2px);background:rgba(255,255,255,.16);border-color:#fff}
+.btn.p{background:var(--g);border-color:rgba(255,255,255,.28);color:#fff;box-shadow:0 12px 28px rgba(67,154,56,.45)}
+.btn.p:hover{background:var(--gd);border-color:#fff}
 #trk{position:absolute;inset:0;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain;touch-action:pan-x}
 #trk::-webkit-scrollbar{display:none}
 .pn{min-width:100%;height:100%;display:grid;grid-template-columns:repeat(2,1fr);grid-template-rows:repeat(2,1fr);gap:3px;scroll-snap-align:start}
@@ -53,7 +57,7 @@ a{color:inherit}
 .ctl .d{width:10px;height:10px;border-radius:99px;background:rgba(255,255,255,.4);border:0;cursor:pointer;transition:.3s}
 .ctl .d.on{width:22px;background:var(--g)}
 .wave{position:absolute;bottom:-1px;left:0;width:100%;height:72px;z-index:2;pointer-events:none}
-.hero h1{font-size:clamp(2.2rem,6.2vw,5.1rem);font-weight:900;max-width:15ch;color:#fff}
+.hero h1{font-size:clamp(2.2rem,6.2vw,5.1rem);font-weight:900;max-width:15ch;color:#fff;text-shadow:0 6px 28px rgba(0,0,0,.65)}
 .hero h1 .w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.08em}
 .hero h1 .w i{display:inline-block;font-style:normal;transform:translateY(105%);animation:up .9s cubic-bezier(.2,.8,.2,1) forwards;animation-delay:calc(var(--i)*.09s + .2s)}
 .hero h1 .g{background:linear-gradient(90deg,#7be26b,#f08be0);-webkit-background-clip:text;background-clip:text;color:transparent}
@@ -63,14 +67,14 @@ a{color:inherit}
 .pp-brand svg{height:40px;width:auto;display:block;flex:none;filter:drop-shadow(0 4px 14px rgba(8,16,24,.45))}
 .pp-brand-foot{display:inline-flex;align-items:center;gap:10px;margin-bottom:10px}
 .pp-brand-foot svg{height:32px;width:auto;display:block}
-.prog-strip{padding:18px 0 8px}
-.prog-strip-box{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;padding:18px 22px;border-radius:22px;background:rgba(255,255,255,.92);border:1px solid rgba(15,23,42,.1);box-shadow:0 14px 34px -22px rgba(15,23,42,.22)}
-.prog-strip-copy small{display:block;font-family:Unbounded,sans-serif;font-size:.68rem;letter-spacing:.08em;text-transform:uppercase;color:var(--gd);margin-bottom:4px}
-.prog-strip-copy strong{display:block;font-size:1.02rem;color:var(--ink)}
-.prog-strip-logos{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
-.logo-chip{display:inline-flex;align-items:center;padding:8px 14px;border-radius:14px;background:#fff;border:1px solid rgba(15,23,42,.1);box-shadow:0 8px 20px -14px rgba(15,23,42,.28);text-decoration:none;transition:transform .25s,border-color .25s}
-.logo-chip:hover{transform:translateY(-2px);border-color:var(--g)}
-.logo-chip svg{height:30px;width:auto;display:block}
+.prog-strip{padding:22px 0 10px}
+.prog-strip-box{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px;padding:22px 26px;border-radius:24px;background:rgba(255,255,255,.96);border:1px solid rgba(15,23,42,.12);box-shadow:0 18px 42px -22px rgba(15,23,42,.26)}
+.prog-strip-copy small{display:block;font-family:Unbounded,sans-serif;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--gd);margin-bottom:5px}
+.prog-strip-copy strong{display:block;font-size:1.12rem;color:var(--ink)}
+.prog-strip-logos{display:flex;flex-wrap:wrap;align-items:center;gap:14px;flex:1 1 auto;justify-content:flex-end}
+.logo-chip{display:inline-flex;align-items:center;justify-content:center;padding:12px 18px;border-radius:18px;background:#fff;border:1.5px solid rgba(15,23,42,.14);box-shadow:0 12px 26px -16px rgba(15,23,42,.32);text-decoration:none;transition:transform .25s,border-color .25s,box-shadow .25s}
+.logo-chip:hover{transform:translateY(-3px);border-color:var(--g);box-shadow:0 16px 32px -16px rgba(67,154,56,.38)}
+.logo-chip svg{height:52px;width:auto;display:block}
 .prog-logo{display:inline-flex;align-items:center;margin-bottom:8px}
 .prog-logo svg{height:44px;width:auto;display:block}
 .ph{background:linear-gradient(135deg,#143a22,#4a1a49)}
@@ -219,10 +223,10 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:20px;justify-content:space-between;
   .hero .wrap{padding-top:44px;padding-bottom:104px}
   .hero h1{font-size:clamp(1.85rem,8.4vw,2.75rem);line-height:1.08}
   .pp-brand{gap:9px;margin-bottom:12px}
-  .pp-brand svg{height:32px}
-  .prog-strip-box{padding:14px;border-radius:18px}
-  .logo-chip{padding:6px 10px;border-radius:12px}
-  .logo-chip svg{height:24px}
+  .prog-strip-box{padding:16px;border-radius:20px;gap:14px}
+  .prog-strip-logos{width:100%;justify-content:stretch;gap:10px}
+  .logo-chip{flex:1 1 100%;padding:10px 14px;border-radius:16px}
+  .logo-chip svg{height:44px}
   .ctl{right:50%;transform:translateX(50%);bottom:76px;padding:5px 10px;gap:6px}
   .t{font-size:clamp(1.45rem,6.5vw,2.1rem)}
   .kpis{grid-template-columns:1fr}
@@ -274,7 +278,6 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:20px;justify-content:space-between;
     <line x1="0" y1="-42" x2="0" y2="42"/>
   </g>
 </svg>
-<div class="bg-parana-tag" aria-hidden="true">Paraná · Ribera &amp; Barrancas</div>
 <div id="glow"></div><div id="bar"></div>
 <nav id="rail" aria-label="Capítulos"></nav>
 
