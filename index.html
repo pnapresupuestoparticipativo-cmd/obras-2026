@@ -200,6 +200,22 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:20px;justify-content:space-between;
 #lb button{position:absolute;top:18px;right:22px;font-size:26px;color:#fff;background:none;border:0;cursor:pointer}
 #glow{position:fixed;width:300px;height:300px;border-radius:50%;pointer-events:none;z-index:-1;background:radial-gradient(circle,color-mix(in srgb,var(--acc) 18%,transparent),transparent 65%);transform:translate(-50%,-50%);left:-999px;top:-999px}
 @media(max-width:860px){.pn{grid-template-columns:repeat(2,1fr);grid-template-rows:repeat(2,1fr)}.pn figcaption{display:none}.ctl{right:12px;bottom:88px}.wrap{width:100%;padding:0 16px}#rail{display:none}.band{padding:32px 0 16px}.chap{padding:22px 0}.chap .in{grid-template-columns:1fr;gap:14px}.vis{position:relative;top:0}.stage{max-height:38vh}.txt{padding:6px 0}section{padding:38px 0}}
+@media(max-width:640px){
+  .hero{min-height:86svh}
+  .hero .wrap{padding-top:44px;padding-bottom:104px}
+  .hero h1{font-size:clamp(1.85rem,8.4vw,2.75rem);line-height:1.08}
+  .hero p.lead{font-size:1rem;margin:16px 0 22px}
+  .btns{gap:10px}
+  .btn{padding:11px 18px;font-size:.92rem}
+  .ctl{right:50%;transform:translateX(50%);bottom:76px;padding:5px 10px;gap:6px}
+  .t{font-size:clamp(1.45rem,6.5vw,2.1rem)}
+  .kpis{grid-template-columns:1fr}
+  .kpi{padding:16px}
+  .chap:before{inset:4px 0;border-radius:20px}
+  .prog-card{padding:18px;border-radius:20px}
+  .map-box{padding:14px;border-radius:20px}
+  .map-canvas{min-height:300px;height:300px}
+}
 @media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important;animation-delay:0s!important;transition-duration:.01s!important}}
 </style>
 </head>
@@ -338,8 +354,14 @@ const whenIdle=cb=>('requestIdleCallback'in window)?requestIdleCallback(cb,{time
 const preload=srcs=>{
   const conn=navigator.connection||navigator.mozConnection||navigator.webkitConnection;
   if(conn&&(conn.saveData||/2g|slow-2g/.test(conn.effectiveType||'')))return;
-  const list=srcs.filter(Boolean);let idx=0;const step=()=>{if(idx>=list.length)return;const i=new Image();i.decoding='async';i.src=list[idx++];whenIdle(step)};step()
+  if(innerWidth<=768)return;
+  const list=srcs.filter(Boolean).slice(0,2);let idx=0;const step=()=>{if(idx>=list.length)return;const i=new Image();i.decoding='async';i.src=list[idx++];whenIdle(step)};step()
 };
+
+// Asegurar inicio en portada (evita que el navegador restaure el scroll en una obra)
+if('scrollRestoration'in history){history.scrollRestoration='manual'}
+if(!location.hash){window.scrollTo(0,0)}
+addEventListener('pageshow',ev=>{if(ev.persisted&&!location.hash)window.scrollTo(0,0)});
 
 // portada desplazable 2x2 con respaldos automáticos y carga prioritaria
 const H=[
@@ -520,8 +542,8 @@ const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return
  e.target.classList.add('in-view');
  $$('[data-w]',e.target).forEach(b=>b.style.width=b.dataset.w+'%');
  $$('[data-n]',e.target).forEach(count);
- preload($$('.stage img',e.target).map(x=>x.getAttribute('src')).filter(Boolean));
- io.unobserve(e.target)}),{rootMargin:'320px 0px',threshold:.06});
+ preload($$('.stage img.on',e.target).map(x=>x.getAttribute('src')).filter(Boolean));
+ io.unobserve(e.target)}),{rootMargin:'160px 0px',threshold:.06});
 $$('#balance,.chap,#programas').forEach(s=>io.observe(s));
 
 // capítulo activo: cambia color de acento y riel
