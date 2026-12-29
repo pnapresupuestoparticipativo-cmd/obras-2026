@@ -6,6 +6,8 @@
 <title>Balance de Gestión 2026 – Presupuesto Participativo | Paraná</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://unpkg.com" crossorigin>
+<link rel="preconnect" href="https://tile.openstreetmap.org" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;900&family=Figtree:wght@400;500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
 <style>
@@ -119,6 +121,10 @@ section{padding:54px 0}
 .stage{position:relative;aspect-ratio:4/3;max-height:54vh;width:100%;border-radius:24px;overflow:hidden;border:1px solid var(--line);cursor:zoom-in;box-shadow:0 28px 60px -28px color-mix(in srgb,var(--acc) 55%,transparent);background:#e2e8f0}
 .stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.06);transition:opacity .9s,transform 6s linear}
 .stage img.on{opacity:1;transform:scale(1)}
+.gal-arr{position:absolute;top:50%;transform:translateY(-50%);z-index:4;width:40px;height:40px;border-radius:50%;border:1px solid rgba(255,255,255,.32);background:rgba(15,23,42,.72);color:#fff;font-size:22px;line-height:1;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;backdrop-filter:blur(6px);box-shadow:0 6px 18px rgba(0,0,0,.32);transition:background .2s,transform .2s,border-color .2s}
+.gal-arr:hover,.gal-arr:focus-visible{background:var(--acc);border-color:#fff;transform:translateY(-50%) scale(1.08)}
+.gal-arr.prev{left:12px}
+.gal-arr.next{right:12px}
 .chip{position:absolute;top:12px;left:12px;z-index:2;font-size:12px;font-weight:700;padding:5px 12px;border-radius:99px;background:rgba(255,255,255,.95);border:1px solid var(--acc);color:color-mix(in srgb,var(--acc) 80%,#000)}
 .chip-ilus{position:absolute;bottom:12px;left:12px;right:12px;z-index:2;font-size:12px;font-weight:700;padding:7px 12px;border-radius:12px;background:rgba(15,23,42,.86);color:#fff;border:1px solid rgba(255,255,255,.25);text-align:center;backdrop-filter:blur(6px)}
 .thumbs{display:flex;gap:7px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px;overscroll-behavior-x:contain;touch-action:pan-x;max-width:100%}
@@ -156,7 +162,8 @@ section{padding:54px 0}
 .prog-card.open .prog-body{display:block;animation:fade .35s}
 .pdetail{font-size:.92rem;color:var(--mute);display:grid;gap:7px;max-width:68ch;line-height:1.6}
 .pdetail b{color:var(--ink)}
-.prog-gallery{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;padding-bottom:12px;scrollbar-width:thin;scrollbar-color:var(--acc) transparent;overscroll-behavior-x:contain;touch-action:pan-x;max-width:100%}
+.gal-wrap{position:relative;margin-top:14px}
+.prog-gallery{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;padding:2px 4px 12px;scrollbar-width:thin;scrollbar-color:var(--acc) transparent;overscroll-behavior-x:contain;touch-action:pan-x;max-width:100%}
 .prog-gallery::-webkit-scrollbar{height:6px}
 .prog-gallery::-webkit-scrollbar-thumb{background:var(--acc);border-radius:99px}
 .prog-gallery figure{flex:0 0 82%;max-width:340px;scroll-snap-align:start;position:relative;aspect-ratio:4/3;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:#e2e8f0;cursor:zoom-in}
@@ -164,6 +171,7 @@ section{padding:54px 0}
 .prog-gallery figure:hover img{transform:scale(1.06)}
 .prog-gallery figcaption{position:absolute;bottom:0;left:0;right:0;padding:8px 12px;font-size:12px;font-weight:700;color:#fff;background:linear-gradient(transparent,rgba(8,16,24,.86))}
 @media(min-width:640px){.prog-gallery figure{flex:0 0 280px}}
+@media(max-width:640px){.gal-arr{width:34px;height:34px;font-size:19px}.gal-arr.prev{left:8px}.gal-arr.next{right:8px}}
 /* mapa realista interactivo de obras en Paraná (Leaflet) */
 .map-box{margin-top:24px;border-radius:26px;background:rgba(255,255,255,.92);border:1px solid rgba(15,23,42,.1);padding:22px;box-shadow:0 16px 38px -24px rgba(15,23,42,.22);backdrop-filter:blur(10px)}
 .map-bar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin-bottom:18px}
@@ -399,12 +407,12 @@ const O=[
 ];
 
 const OBRAS_ANT=[
-  {tit:'Refacción Centro Comunitario San Roque',ed:'Edición 2015 · Ejecutada desde 2023',muni:null,barrio:'Bº San Roque (ref. Fe y Esperanza) — Zona Central',ubic:'Vicente del Castillo N.º 96 (entre Av. Fco. Ramírez y Brasil)',monto:'$162.656.201,63',mfecha:'Presupuesto registrado',ref:'Paula Orzuza (Presidenta Vecinal)',detalle:'Iniciativa ganadora de la edición 2015 (89 votos), concretada desde 2023 en adelante en esta gestión (no en 2015). Refacción y puesta en valor del centro comunitario, con intervención de la Subsecretaría de Planificación y la Dirección de Proyectos de Construcciones.',fotos:[['sanroque1.jpeg','Centro Comunitario San Roque'],['sanroque2.jpeg','Refacción y entorno'],['sanroque3.jpeg','Detalle de obra'],['sanroque4.jpeg','Espacios intervenidos'],['sanroque5.jpeg','Terminaciones'],['sanroque6.jpeg','Vista general']]},
+  {tit:'Refacción Centro Comunitario San Roque',ed:'Edición 2015 · Ejecutada desde 2023',muni:null,barrio:'Bº San Roque (ref. Fe y Esperanza) — Zona Central',ubic:'Vicente del Castillo N.º 96 (entre Av. Fco. Ramírez y Brasil)',monto:'$162.656.201,63',mfecha:'Presupuesto registrado',ref:'Paula Orzuza (Presidenta Vecinal)',detalle:'Iniciativa ganadora de la edición 2015 (89 votos), concretada desde 2023 en adelante en esta gestión (no en 2015). Refacción y puesta en valor del centro comunitario, con intervención de la Subsecretaría de Planificación y la Dirección de Proyectos de Construcciones.',fotos:[['sanroque1.jpeg','Centro Comunitario San Roque'],['sanroque2.jpeg','Refacción y entorno'],['sanroque3.jpeg','Detalle de obra'],['sanroque4.jpeg','Espacios intervenidos'],['sanroque5.jpeg','Terminaciones'],['sanroque6.jpeg','Vista general'],['BFMQ8090.JPEG','Centro Comunitario San Roque – Vista adicional 1'],['QYBC6205.JPEG','Centro Comunitario San Roque – Vista adicional 2'],['GJXY5216.JPEG','Centro Comunitario San Roque – Vista adicional 3']]},
   {tit:'Salón Comunitario Ángel Puntín',ed:'Edición 2022 · Ejecutada desde 2023',muni:null,barrio:'Bº Ángel Puntín / 20 de Junio — Zona Comunal Sureste',ubic:'Calle Aguaribay y 1346',monto:'$206.555.280,06',mfecha:'Presupuesto ejecutado registrado',ref:'Dir. de Proyectos y Construcción de Obras Urbanas',detalle:'Construcción de salón comunitario (desde el 23/10/2024) en esta gestión. Nota de registro: en la planilla de seguimiento figura como «Salón Comunitario Ángel Puntín» y en el informe de gestión como SUM «Sueño Cumplido» – Bº 20 de Junio.',fotos:[['sc10.jpg','SUM «Sueño Cumplido» – Vista principal'],['sc1.jpg','Salón Comunitario Ángel Puntín'],['sc2.jpeg','Avance de obra'],['sc3.jpeg','Espacio interior'],['sc4.jpeg','Terminaciones'],['sc5.jpeg','Acceso y entorno'],['sc6.jpeg','Detalle constructivo'],['sc7.jpeg','Patio y cerramientos'],['sc8.jpeg','Instalaciones'],['sc9.jpg','Vista general']]},
   {tit:'Cordón Cuneta Barrio Aceitero',ed:'Edición 2022 · Ejecutada desde 2023',muni:null,barrio:'Bº Aceitero / Bajada Grande — Zona Comunal Noroeste',ubic:'Bajada Grande, Calle H / Bº Aceitero (750 m)',monto:'$293.860.754,00',mfecha:'Actualizado a ene. 2025',ref:'Gastón Alfredo Barrera · Empresa De Martín',detalle:'Intervención de la Dirección de Hidráulica (desde 07/02/2025) e inicio el 18/02/2025 en esta gestión. Mejoras: relevamientos domiciliarios, badenes y conductos pluviales, y recuperación del predio comunitario «El Prado de la Cruz».',fotos:[['a1.jpeg','Aceitero / Bajada Grande 1'],['a2.jpeg','Aceitero / Bajada Grande 2'],['a3.jpeg','Aceitero / Bajada Grande 3'],['a4.jpg','Aceitero / Bajada Grande 4'],['a5.jpg','Aceitero / Bajada Grande 5'],['a6.jpg','Aceitero / Bajada Grande 6'],['aceitero1.jpg','Cordón cuneta Bº Aceitero'],['aceitero2.jpg','Bajada Grande y entorno'],['a7.jpg','Aceitero / Bajada Grande 7'],['a8.jpg','Aceitero / Bajada Grande 8'],['a9.jpg','Aceitero / Bajada Grande 9'],['a10.jpg','Aceitero / Bajada Grande 10'],['a11.jpg','Aceitero / Bajada Grande 11']]},
   {tit:'Técnicas Barrio Villa María – Pavimentación',ed:'Edición 2022 · Ejecutada desde 2023',muni:null,barrio:'Bº Villa María — Zona Comunal Oeste',ubic:'Calle Estado de Palestina entre Cura Gil Obligado y Arroyo Antoñico (310 m)',monto:'$348.827.085,96',mfecha:'Actualizado a ene. 2024',ref:'José Alberto Silva · Dir. de Vialidad Urbana',detalle:'Licitación 26/11/2024 y pase a Vialidad Urbana el 27/03/2025 en esta gestión. Mejoras: drenes pluviales y entubados, refuerzo de luminarias, articulaciones cloacales, consolidación de barranca (nota 26/09/2025) y operativos de Salud Animal.',fotos:[['villamaria1.jpg','Pavimentación Bº Villa María'],['villamaria2.jpg','Arroyo Antoñico y entorno'],['villamaria3.jpg','Avance de obra 3'],['villamaria4.jpg','Trabajos de pavimentación 4'],['villamaria5.jpg','Infraestructura y entorno 5'],['villamaria6.jpg','Vista general 6']]},
   {tit:'Cordón Cuneta Zona Vecinal Las Rosas',ed:'Edición 2022 · Ejecutada desde 2023',muni:null,barrio:'Bº Las Rosas — Zona Comunal Este',ubic:'Sector Almafuerte y Francia (~16 cuadras / 1.500–1.600 m)',monto:'$294.957.586,91',mfecha:'Presupuesto registrado',ref:'Sandra Bechelli · Daniel Barón S.A. (Decreto N.º 3343)',detalle:'Seguimiento en Dirección de Hidráulica (desde 11/04/2024) en el marco de esta gestión (2023 en adelante). Mejoras complementarias: badenes en sectores críticos, conductos pluviales y articulación por esfuerzo compartido con vecinos para conexiones de agua potable en calle Londero.',fotos:[['lasrosas1.jpg','Cordón cuneta Bº Las Rosas'],['lasrosas2.jpg','Avance de obra 2'],['lasrosass3.jpg','Trabajos en el barrio 3'],['lasrosas4.jpg','Vista general 4']]},
-  {tit:'Construir Dignidad – Extensión Red de Agua Potable',ed:'Edición 2022 · Ejecutada desde 2023',muni:null,barrio:'Bº San Martín — Zona Comunal Oeste',ubic:'Sector Ameghino y Palestina (3.000 m de red y 240 conexiones)',monto:'$299.275.823,46',mfecha:'Actualizado a jun. 2024',ref:'Roberto Gómez · Subsec. de Infraestructura',detalle:'Ampliación de la red de agua potable (240 conexiones frente a las ~100 previstas originalmente), ejecutada en esta gestión. Mejoras: bomba de refuerzo en calle Ameghino junto a Obras Sanitarias, poda e iluminación en el entorno de la Parroquia Ntra. Sra. de Guadalupe.',fotos:[]}
+  {tit:'Construir Dignidad – Extensión Red de Agua Potable',ed:'Edición 2022 · Ejecutada desde 2023',muni:null,barrio:'Bº San Martín — Zona Comunal Oeste',ubic:'Sector Ameghino y Palestina (3.000 m de red y 240 conexiones)',monto:'$299.275.823,46',mfecha:'Actualizado a jun. 2024',ref:'Roberto Gómez · Subsec. de Infraestructura',detalle:'Ampliación de la red de agua potable (240 conexiones frente a las ~100 previstas originalmente), ejecutada en esta gestión. Mejoras: bomba de refuerzo en calle Ameghino junto a Obras Sanitarias, poda e iluminación en el entorno de la Parroquia Ntra. Sra. de Guadalupe.',fotos:[['GJLB8608.JPEG','Construir Dignidad – Bº San Martín 1'],['EJIZ9772.JPEG','Construir Dignidad – Bº San Martín 2'],['OSWC9961.JPEG','Construir Dignidad – Bº San Martín 3'],['PLPM0750.JPEG','Construir Dignidad – Bº San Martín 4']]}
 ];
 
 const PROGS=[
@@ -415,26 +423,69 @@ const PROGS=[
 const $=(s,e=document)=>e.querySelector(s),$$=(s,e=document)=>[...e.querySelectorAll(s)];
 const money=v=>'$'+v.toLocaleString('es-AR',{minimumFractionDigits:2,maximumFractionDigits:2});
 const fm=v=>v==null?'Por confirmar':money(v);
-const img=(s,c='',prio='auto',eager=false)=>`<img src="${s}" alt="" loading="${eager?'eager':'lazy'}" decoding="async" fetchpriority="${prio}" class="${c}" onerror="this.style.display='none';this.parentNode.classList.add('ph')">`;
+const img=(s,c='',prio='low',eager=false,err='dropSlide(this)')=>`<img src="${s}" alt="" loading="${eager?'eager':'lazy'}" decoding="async" fetchpriority="${prio}" class="${c}" onerror="${err}">`;
 const whenIdle=cb=>('requestIdleCallback'in window)?requestIdleCallback(cb,{timeout:1400}):setTimeout(cb,450);
+function fb(el){
+  const a=(el.dataset.a||'').split('|').filter(Boolean);
+  if(a.length){el.dataset.a=a.slice(1).join('|');el.src=a[0];return}
+  const fig=el.closest('figure');
+  const galWrap=el.closest('.gal-wrap');
+  if(fig&&el.closest('.prog-gallery')){
+    fig.remove();
+    if(galWrap&&!$$('figure',galWrap).length)galWrap.remove();
+    return;
+  }
+  el.style.display='none';
+  if(fig)fig.classList.add('ph');
+}
+function dropSlide(el){
+  const btn=el.closest('.thumbs button');
+  const chap=el.closest('.chap');
+  if(btn){btn.remove();return}
+  if(!chap)return;
+  const st=$('.stage',chap);
+  const ims=st?$$('img',st):[];
+  const idx=ims.indexOf(el);
+  if(idx>=0){
+    const ths=$$('.thumbs button',chap);
+    if(ths[idx])ths[idx].remove();
+    const wasOn=el.classList.contains('on');
+    el.remove();
+    const left=$$('img',st);
+    const leftTh=$$('.thumbs button',chap);
+    if(!left.length){
+      const vis=$('.vis',chap);if(vis)vis.remove();
+      const inn=$('.in',chap);if(inn)inn.classList.add('no-vis');
+      return;
+    }
+    if(wasOn&&!$('.stage img.on',chap)){
+      left[0].classList.add('on');
+      if(leftTh[0])leftTh[0].classList.add('on');
+    }
+    if(left.length<2){
+      $$('.gal-arr',st).forEach(b=>b.remove());
+    }
+  }else{
+    el.remove();
+  }
+}
 const preload=srcs=>{
   const conn=navigator.connection||navigator.mozConnection||navigator.webkitConnection;
   if(conn&&(conn.saveData||/2g|slow-2g/.test(conn.effectiveType||'')))return;
   if(innerWidth<=768)return;
   const list=srcs.filter(Boolean).slice(0,2);let idx=0;const step=()=>{if(idx>=list.length)return;const i=new Image();i.decoding='async';i.src=list[idx++];whenIdle(step)};step()
 };
-
-if('scrollRestoration'in history){history.scrollRestoration='manual'}
 const goTop=()=>{
   if(location.hash)return;
   try{window.scrollTo({top:0,left:0,behavior:'instant'})}catch(_e){window.scrollTo(0,0)}
   document.documentElement.scrollTop=0;
-  if(document.body)document.body.scrollTop=0;
+  document.body.scrollTop=0;
 };
+if('scrollRestoration'in history){history.scrollRestoration='manual'}
 goTop();
 document.addEventListener('DOMContentLoaded',goTop);
 addEventListener('load',()=>{goTop();setTimeout(goTop,80);setTimeout(goTop,250)});
-addEventListener('pageshow',ev=>{if(ev.persisted&&!location.hash)goTop()});
+addEventListener('pageshow',ev=>{if(ev.persisted)goTop()});
 
 // portada desplazable 2x2 con respaldos automáticos y carga prioritaria
 const H=[
@@ -442,7 +493,6 @@ const H=[
   [['cierreeyoparticipo2.png','Encuentro Juvenil','yoparticipo2.png|jardines-del-sur5.jpg'],['yoparticipo2.png','Talleres en Escuelas','yoparticipo3.png|plazaprimerajunta3.jpg'],['puertoviejo1.jpg','Bº Puerto Viejo','puertoviejo2.jpg|puertoviejo3.jpg'],['Vicoer1.jpg','Zona Este y Sureste','Vicoer2.jpg|vicoer3.jpg']],
   [['jardines-del-sur-1.jpg','Comunidad Jardines del Sur','jardines-del-sur6.jpg'],['complejoelsol1.jpeg','Complejo El Sol','complejoelsol2.jpeg|complejoelsol3.jpeg'],['nomenclatura1.jpg','Elegí el Nombre','nomenclatura2.jpg|jardines-del-sur7.jpg'],['plazaprimerajunta4.jpg','Mariano Moreno','plazaprimerajunta5.jpg|plazaprimerajunta6.jpg']]
 ];
-function fb(el){const a=(el.dataset.a||'').split('|').filter(Boolean);if(a.length){el.dataset.a=a.slice(1).join('|');el.src=a[0]}else{el.style.display='none';el.parentNode.classList.add('ph')}}
 const trk=$('#trk');
 trk.innerHTML=H.map((p,pi)=>`<div class="pn">${p.map(([f,c,a=''],fi)=>`<figure><img src="fotos/${f}" alt="${c}" loading="${pi===0?'eager':'lazy'}" decoding="async" fetchpriority="${pi===0&&fi<2?'high':'low'}" data-a="${a.split('|').filter(Boolean).map(x=>'fotos/'+x).join('|')}" onerror="fb(this)"><figcaption>${c}</figcaption></figure>`).join('')}</div>`).join('');
 $('#dots').innerHTML=H.map((_,i)=>`<button class="d" type="button" aria-label="Vista ${i+1}"></button>`).join('');
@@ -468,8 +518,8 @@ function renderObra(o,i,num){
     o.r!=null?`<div class="row r"><span>Reservado</span><b>${fm(o.r)}</b></div>`:''
   ].filter(Boolean).join('');
   return `<article class="chap" id="ob${i+1}" data-c="${o.c}" data-n="${o.n}" style="--acc:${obraCol}"><div class="in${hasFotos?'':' no-vis'}">
-    ${hasFotos?`<div class="vis"><div class="stage" data-i="${i}"><span class="chip">${o.cat}</span>${o.ilus?`<span class="chip-ilus">${o.ilus}</span>`:''}${o.f.map((f,k)=>img('fotos/'+f,k?'':'on',i===0&&k===0?'high':(k===0?'auto':'low'),firstEager&&k===0)).join('')}</div>
-    <div class="thumbs">${o.f.map((f,k)=>`<button type="button" class="${k?'':'on'}" aria-label="Foto ${k+1}" data-k="${k}">${img('fotos/'+f,'','low',false)}</button>`).join('')}</div></div>`:''}
+    ${hasFotos?`<div class="vis"><div class="stage" data-i="${i}"><span class="chip">${o.cat}</span>${o.ilus?`<span class="chip-ilus">${o.ilus}</span>`:''}${o.f.length>1?`<button class="gal-arr prev" type="button" aria-label="Foto anterior">‹</button><button class="gal-arr next" type="button" aria-label="Foto siguiente">›</button>`:''}${o.f.map((f,k)=>img('fotos/'+f,k?'':'on',i===0&&k===0?'high':'low',firstEager&&k===0,'dropSlide(this)')).join('')}</div>
+    <div class="thumbs">${o.f.map((f,k)=>`<button type="button" class="${k?'':'on'}" aria-label="Foto ${k+1}" data-k="${k}">${img('fotos/'+f,'','low',false,'dropSlide(this)')}</button>`).join('')}</div></div>`:''}
     <div class="txt"><span class="chap-num">Obra ${String(num).padStart(2,'0')} / ${String(O.length).padStart(2,'0')}</span><span class="place">${o.pl}</span><h3>${o.t}</h3><p class="exp">${o.ex}</p>${o.muni?`<span class="muni-tag">✓ ${o.muni}</span>`:''}<p style="margin-top:12px">${o.tx}</p>
     ${ledgerRows?`<div class="ledger">${ledgerRows}
     ${tot&&o.u!=null?`<div class="meter" title="Utilizado y reservado"><i style="background:var(--g)" data-w="${o.u/tot*100}"></i><i style="background:var(--m)" data-w="${(o.r||0)/tot*100}"></i></div>`:''}
@@ -488,7 +538,7 @@ $('#obras').innerHTML=
   <div class="prog-list">${OBRAS_ANT.map((p,idx)=>`<article class="prog-card open" style="--acc:var(--b)" id="ant-card-${idx}">
     <div class="prog-head"><div><span class="place" style="color:var(--bd)">${p.ed} · ${p.barrio}</span><h3>${p.tit}</h3><p><b>Ubicación:</b> ${p.ubic} · <b>${p.mfecha}:</b> <strong style="color:var(--ink)">${p.monto}</strong></p></div>
     <button class="prog-toggle" type="button" data-ant="${idx}">Ocultar ficha</button></div>
-    <div class="prog-body"><div class="pdetail"><p><b>Referente / Ejecución:</b> ${p.ref}</p><p>${p.detalle}</p></div>${(p.fotos&&p.fotos.length)?`<div class="prog-gallery" style="margin-top:14px">${p.fotos.map(([f,cap])=>`<figure data-src="fotos/${f}"><img src="fotos/${f}" alt="${cap}" loading="lazy" decoding="async" onerror="fb(this)"><figcaption>${cap}</figcaption></figure>`).join('')}</div>`:''}</div>
+    <div class="prog-body"><div class="pdetail"><p><b>Referente / Ejecución:</b> ${p.ref}</p><p>${p.detalle}</p></div>${(p.fotos&&p.fotos.length)?`<div class="gal-wrap"><button class="gal-arr prev" type="button" aria-label="Foto anterior">‹</button><div class="prog-gallery">${p.fotos.map(([f,cap])=>`<figure data-src="fotos/${f}"><img src="fotos/${f}" alt="${cap}" loading="lazy" decoding="async" fetchpriority="low" onerror="fb(this)"><figcaption>${cap}</figcaption></figure>`).join('')}</div><button class="gal-arr next" type="button" aria-label="Foto siguiente">›</button></div>`:''}</div>
   </article>`).join('')}</div></div></div>`;
 
 // programas desplegados por defecto con galería deslizable (swipe)
@@ -498,21 +548,32 @@ const progLogoSvg=key=>key==='yoparticipo'
 $('#prog-list').innerHTML=PROGS.map((p,idx)=>`<article class="prog-card open" style="--acc:${p.col}" id="prog-${idx}">
   <div class="prog-head"><div><div class="prog-logo">${progLogoSvg(p.logo)}</div><span class="place" style="color:${p.col}">${p.tag}</span><h3>${p.tit}</h3><p>${p.desc}</p></div>
   <button class="prog-toggle" type="button" data-idx="${idx}">Ocultar galería</button></div>
-  <div class="prog-body"><div class="prog-gallery">${p.fotos.map(([f,cap,alt=''],fi)=>`<figure data-src="fotos/${f}"><img src="fotos/${f}" alt="${cap}" loading="${fi<2?'eager':'lazy'}" decoding="async" fetchpriority="${fi<2?'auto':'low'}" data-a="${alt?'fotos/'+alt:''}" onerror="fb(this)"><figcaption>${cap}</figcaption></figure>`).join('')}</div></div>
+  <div class="prog-body"><div class="gal-wrap"><button class="gal-arr prev" type="button" aria-label="Foto anterior">‹</button><div class="prog-gallery">${p.fotos.map(([f,cap,alt=''])=>`<figure data-src="fotos/${f}"><img src="fotos/${f}" alt="${cap}" loading="lazy" decoding="async" fetchpriority="low" data-a="${alt?'fotos/'+alt:''}" onerror="fb(this)"><figcaption>${cap}</figcaption></figure>`).join('')}</div><button class="gal-arr next" type="button" aria-label="Foto siguiente">›</button></div></div>
 </article>`).join('');
 $$('.prog-toggle').forEach(btn=>btn.onclick=()=>{
   const card=$('#prog-'+btn.dataset.idx);
+  if(!card)return;
   const open=card.classList.toggle('open');
   const n=PROGS[btn.dataset.idx].fotos.length;
   btn.textContent=open?'Ocultar galería':`Ver galería de fotos (${n})`;
 });
 $$('.prog-toggle[data-ant]').forEach(btn=>btn.onclick=()=>{
   const card=$('#ant-card-'+btn.dataset.ant);
+  if(!card)return;
   const open=card.classList.toggle('open');
   btn.textContent=open?'Ocultar ficha':'Ver ficha técnica';
 });
-// lightbox para galerías de programas y ediciones anteriores
+// lightbox y flechas de galerías horizontales (.gal-wrap)
 document.addEventListener('click',e=>{
+  const arr=e.target.closest('.gal-wrap .gal-arr');
+  if(arr){
+    e.stopPropagation();
+    const gal=$('.prog-gallery',arr.closest('.gal-wrap'));
+    if(!gal)return;
+    const step=Math.max(260,Math.round(gal.clientWidth*0.78));
+    gal.scrollBy({left:arr.classList.contains('next')?step:-step,behavior:'smooth'});
+    return;
+  }
   const fig=e.target.closest('.prog-gallery figure');
   if(!fig)return;
   const im=$('img',fig);
@@ -554,7 +615,6 @@ function initLeaflet(){
 }
 
 function renderMap(shouldCenter=true){
-  initLeaflet();
   const items=mFilter==='all'?MAP_PTS:MAP_PTS.filter(p=>p.grp===mFilter);
   if(!items.some(p=>p.id===mSelected)&&items.length)mSelected=items[0].id;
   cntEl.textContent=`${items.length} ${items.length===1?'obra mostrada':'obras mostradas'}`;
@@ -599,7 +659,7 @@ function renderMap(shouldCenter=true){
   }
 
   $$('.map-item').forEach(el=>{
-    el.onclick=()=>{mSelected=el.dataset.id;renderMap(true)};
+    el.onclick=()=>{initLeaflet();mSelected=el.dataset.id;renderMap(true)};
   });
 }
 
@@ -607,9 +667,21 @@ $$('#map-filters .mflt').forEach(btn=>btn.onclick=()=>{
   $$('#map-filters .mflt').forEach(b=>b.classList.remove('on'));
   btn.classList.add('on');
   mFilter=btn.dataset.f;
+  initLeaflet();
   renderMap(true);
 });
-renderMap(true);
+renderMap(false);
+const mapSec=$('#mapa-obras');
+if(location.hash==='#mapa-obras'||!('IntersectionObserver'in window)){
+  initLeaflet();renderMap(true);
+}else if(mapSec){
+  const mapIo=new IntersectionObserver(([e])=>{
+    if(!e.isIntersecting)return;
+    initLeaflet();renderMap(true);
+    mapIo.disconnect();
+  },{rootMargin:'280px 0px'});
+  mapIo.observe(mapSec);
+}
 goTop();
 addEventListener('resize',()=>{if(lMap)setTimeout(()=>lMap.invalidateSize(),180)},{passive:true});
 addEventListener('orientationchange',()=>{if(lMap)setTimeout(()=>lMap.invalidateSize(),260)},{passive:true});
@@ -676,12 +748,20 @@ const act=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)retur
 $$('#balance,.chap,#etapa-prev,#mapa-obras,#programas').forEach(s=>act.observe(s));
 
 // galerías: pasan solas cuando la obra está en pantalla
-$$('.chap').forEach(s=>{const st=$('.stage',s);if(!st)return;const im=$$('img',st),th=$$('.thumbs button',s);if(!im.length)return;let k=0,tm=null,vis=false;
- const go=n=>{k=(n+im.length)%im.length;im.forEach((x,j)=>x.classList.toggle('on',j===k));th.forEach((b,j)=>b.classList.toggle('on',j===k))};
- th.forEach((b,j)=>b.onclick=()=>{go(j);clr();run()});
- const run=()=>{if(im.length>1&&vis&&!tm)tm=setInterval(()=>go(k+1),3800)},clr=()=>{clearInterval(tm);tm=null};
+$$('.chap').forEach(s=>{const st=$('.stage',s);if(!st)return;let k=0,tm=null,vis=false;
+ const getImgs=()=>$$('img',st);
+ const getThs=()=>$$('.thumbs button',s);
+ const go=n=>{const im=getImgs(),th=getThs();if(!im.length)return;k=(n+im.length)%im.length;im.forEach((x,j)=>x.classList.toggle('on',j===k));th.forEach((b,j)=>b.classList.toggle('on',j===k))};
+ s.addEventListener('click',e=>{
+   const btn=e.target.closest('.thumbs button');
+   if(btn){const th=getThs();const j=th.indexOf(btn);if(j>=0){go(j);clr();run()}}
+ });
+ const prevBtn=$('.gal-arr.prev',st),nextBtn=$('.gal-arr.next',st);
+ if(prevBtn)prevBtn.onclick=e=>{e.stopPropagation();go(k-1);clr();run()};
+ if(nextBtn)nextBtn.onclick=e=>{e.stopPropagation();go(k+1);clr();run()};
+ const run=()=>{if(getImgs().length>1&&vis&&!tm)tm=setInterval(()=>go(k+1),3800)},clr=()=>{clearInterval(tm);tm=null};
  new IntersectionObserver(([e])=>{vis=e.isIntersecting;vis?run():clr()},{threshold:.25}).observe(s);
- st.onclick=()=>{const src=im[k].src;if(!src)return;$('#lb img').src=src;$('#lb').classList.add('on')}});
+ st.onclick=()=>{const im=getImgs();const src=im[k]&&im[k].src;if(!src)return;$('#lb img').src=src;$('#lb').classList.add('on')}});
 $('#lb').onclick=e=>{if(e.target===$('#lb')||e.target.closest('button'))$('#lb').classList.remove('on')};
 addEventListener('keydown',e=>{if(e.key==='Escape')$('#lb').classList.remove('on')});
 
