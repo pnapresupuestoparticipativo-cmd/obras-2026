@@ -476,18 +476,18 @@ const preload=srcs=>{
   const list=srcs.filter(Boolean).slice(0,2);let idx=0;const step=()=>{if(idx>=list.length)return;const i=new Image();i.decoding='async';i.src=list[idx++];whenIdle(step)};step()
 };
 const goTop=()=>{
-  if(location.hash)return;
   try{window.scrollTo({top:0,left:0,behavior:'instant'})}catch(_e){window.scrollTo(0,0)}
   document.documentElement.scrollTop=0;
   document.body.scrollTop=0;
 };
 if('scrollRestoration'in history){history.scrollRestoration='manual'}
+if(location.hash&&location.hash!=='#inicio'){
+  try{history.replaceState(null,'',location.pathname+location.search)}catch(_e){}
+}
 goTop();
 document.addEventListener('DOMContentLoaded',goTop);
-addEventListener('load',()=>{goTop();setTimeout(goTop,80);setTimeout(goTop,250)});
-addEventListener('pageshow',ev=>{if(ev.persisted)goTop()});
-
-// portada desplazable 2x2 con respaldos automáticos y carga prioritaria
+addEventListener('load',()=>{goTop();setTimeout(goTop,80);setTimeout(goTop,250);setTimeout(goTop,600)});
+addEventListener('pageshow',()=>goTop());
 const H=[
   [['yoparticipo1.jpg','#YoParticipoEnComunidad','jardines-del-sur3.jpg|plazaprimerajunta2.jpg'],['cierreyoparticipo1.png','Cierre Sala Mayo','cierreeyoparticipo1.png|cierreeyoparticipo2.png|jardines-del-sur4.jpg'],['jardines-del-sur0.jpg','Playón Jardines del Sur','jardines-del-sur-1.jpg'],['plazaprimerajunta1.jpg','Plaza Primera Junta','plazaprimerajunta2.jpg']],
   [['cierreeyoparticipo2.png','Encuentro Juvenil','yoparticipo2.png|jardines-del-sur5.jpg'],['yoparticipo2.png','Talleres en Escuelas','yoparticipo3.png|plazaprimerajunta3.jpg'],['puertoviejo1.jpg','Bº Puerto Viejo','puertoviejo2.jpg|puertoviejo3.jpg'],['Vicoer1.jpg','Zona Este y Sureste','Vicoer2.jpg|vicoer3.jpg']],
